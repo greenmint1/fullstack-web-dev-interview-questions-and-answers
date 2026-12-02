@@ -1,6 +1,6 @@
 ---
 name: interview-qa
-description: Create a markdown file of 450 interview questions and answers (150 easy, 150 moderate, 150 advanced) for a specific technology, framework, language, or tool. Use whenever the user asks to add, create, or generate interview questions and answers for a technology, e.g. "add interview questions and answers for DynamoDB".
+description: Create a markdown file of 450 interview questions and answers (150 easy, 150 moderate, 150 advanced) for a specific technology, framework, language, or tool. Use whenever the user asks to add, create, or generate interview questions and answers for a technology, e.g. "add interview questions and answers for DynamoDB". Also use for cross-technology topics: "translate X into Y and Z", "compare X" or "X to natural language".
 ---
 
 # Interview Questions and Answers Generator
@@ -51,6 +51,13 @@ The file must follow this exact structure:
    - `# Advanced Questions (301-450)`
 
 `docs/front-end/frameworks/angular.md` is the reference for this layout.
+
+Translate topics ("translate X into Y and Z") use the same layout, plus:
+
+- File name `translate-<source>-into-<target-a>-<target-b>.md`, in the source technology's folder.
+- Early questions map terms between the technologies in a markdown table (source first, then each target).
+- Later answers give one bold label line per technology (`**MongoDB**`, `**SQL**`, ...), each followed by its own code block, in the same order every time.
+- References: `docs/back-end/db/translate-mongodb-into-sql-bigquery-redis-snowflake-dynamodb-firebase-elasticsearch.md` and `docs/front-end/frameworks/translate-angular-into-react-nextjs-vuejs.md`. Grep one or two answers; don't read large ranges.
 
 ## Step 4: Question format
 
@@ -109,3 +116,4 @@ If `TODO.md` lists the topic, change its `- [ ]` to `- [x]` (for example `sed -i
 
 - Confirm the README entry exists, appears exactly once, and its link path matches the actual file path.
 - Report back with the Q&A file path, the README line that was added or changed, and a one-line summary.
+- Other sessions may be writing Q&A files at the same time. Ignore uncommitted `docs/` files you didn't create: don't touch, commit or report them.
