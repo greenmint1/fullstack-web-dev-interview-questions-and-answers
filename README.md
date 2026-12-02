@@ -1,6 +1,6 @@
 # Full Stack Web Dev Interview Questions and Answers
 
-_Last updated: November 26, 2026_
+_Last updated: December 2, 2026_
 
 A collection of interview questions and answers for full stack web developers. Each file covers one technology or topic and has questions split into three levels: easy, moderate and advanced.
 
@@ -82,6 +82,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Mongoose](docs/back-end/db/mongoose.md)
 - [Prisma ORM](docs/back-end/db/prisma-orm.md)
 - [Redis](docs/back-end/db/redis.md)
+- [Sequelize](docs/back-end/db/sequelize.md)
 - [SQL](docs/back-end/db/sql.md)
 - [Translate MongoDB into SQL, BigQuery, Redis, Snowflake, DynamoDB, Firebase and Elasticsearch](docs/back-end/db/translate-mongodb-into-sql-bigquery-redis-snowflake-dynamodb-firebase-elasticsearch.md)
 
@@ -160,6 +161,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Redux Toolkit](docs/front-end/libs/redux-toolkit.md)
 - [Rollup](docs/front-end/libs/rollup.md)
 - [RxJS](docs/front-end/libs/rxjs.md)
+- [RxJS to Natural Language](docs/front-end/libs/rxjs-to-natural-language.md)
 - [Storybook](docs/front-end/libs/storybook.md)
 - [TanStack Query](docs/front-end/libs/tan-stack-query.md)
 - [Three.js](docs/front-end/libs/three-js.md)
