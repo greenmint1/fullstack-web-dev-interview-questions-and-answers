@@ -260,7 +260,7 @@ These files exist in `docs/` but have no content yet.
 - [ ] Passport.js
 - [ ] Socket.IO
 - [ ] Winston / Pino logging
-- [ ] Sequelize
+- [x] Sequelize
 - [ ] Axios
 - [ ] Joi / class-validator
 - [ ] Apollo Server
