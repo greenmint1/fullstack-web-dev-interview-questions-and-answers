@@ -1,6 +1,6 @@
 # Full Stack Web Dev Interview Questions and Answers
 
-_Last updated: December 2, 2026_
+_Last updated: December 3, 2026_
 
 A collection of interview questions and answers for full stack web developers. Each file covers one technology or topic and has questions split into three levels: easy, moderate and advanced.
 
@@ -66,6 +66,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [AWS](docs/back-end/cloud/aws.md)
 - [AWS Security](docs/back-end/cloud/aws-security.md)
 - [Azure](docs/back-end/cloud/azure.md)
+- [Cloudflare](docs/back-end/cloud/cloudflare.md)
 - [Docker](docs/back-end/cloud/docker.md)
 - [GCP (Google Cloud)](docs/back-end/cloud/gcp.md)
 - [GitHub Actions](docs/back-end/cloud/github-actions.md)

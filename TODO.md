@@ -168,7 +168,7 @@ These files exist in `docs/` but have no content yet.
 - [ ] AWS Lambda and serverless
 - [ ] AWS CDK
 - [ ] Serverless Framework / SST
-- [ ] Cloudflare Workers
+- [x] Cloudflare Workers
 - [ ] Vercel and Netlify
 - [ ] Helm
 - [ ] Pulumi
