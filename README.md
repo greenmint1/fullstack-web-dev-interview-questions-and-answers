@@ -123,6 +123,15 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 ---
 
+### DevOps
+
+- [Deployment Strategies](docs/devops/deployment-strategies.md)
+- [DevOps](docs/devops/devops.md)
+- [Observability](docs/devops/observability.md)
+- [Serverless DevOps](docs/devops/serverless-devops.md)
+
+---
+
 ### Front End
 
 #### Languages
