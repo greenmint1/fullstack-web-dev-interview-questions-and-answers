@@ -172,7 +172,7 @@ These files exist in `docs/` but have no content yet.
 - [ ] Vercel and Netlify
 - [ ] Helm
 - [ ] Pulumi
-- [ ] Observability (Prometheus, Grafana, OpenTelemetry)
+- [x] Observability (Prometheus, Grafana, OpenTelemetry)
 - [ ] GitLab CI
 - [ ] Docker Compose
 - [ ] AWS ECS and Fargate
