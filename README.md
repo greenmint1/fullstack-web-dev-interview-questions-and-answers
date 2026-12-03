@@ -43,6 +43,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 #### Tools
 
 - [AI Workflow and Developer Experience](docs/ai-engineering/tools/ai-workflow-and-developer-experience.md)
+- [Antigravity CLI (agy)](docs/ai-engineering/tools/antigravity-cli.md)
 - [Claude Code](docs/ai-engineering/tools/claude-code.md)
 
 #### Other
@@ -176,6 +177,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [TanStack Query](docs/front-end/libs/tan-stack-query.md)
 - [Three.js](docs/front-end/libs/three-js.md)
 - [Turbopack](docs/front-end/libs/turbopack.md)
+- [Vite](docs/front-end/libs/vite.md)
 - [Webpack](docs/front-end/libs/webpack.md)
 - [Zustand](docs/front-end/libs/zustand.md)
 
@@ -205,9 +207,11 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Design Patterns and System Architecture](docs/mix/design-patterns-system-architecture.md)
 - [Git](docs/mix/git.md)
 - [HTTP Networking](docs/mix/http-networking.md)
+- [Jest](docs/mix/jest.md)
 - [Linux Bash](docs/mix/linux-bash.md)
 - [Load Testing (k6, Artillery)](docs/mix/load-testing-k6-artillery.md)
 - [Monorepos](docs/mix/monorepos.md)
+- [Playwright](docs/mix/playwright.md)
 - [Web Security (OWASP)](docs/mix/web-security-owasp.md)
 
 ---
