@@ -212,6 +212,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Load Testing (k6, Artillery)](docs/mix/load-testing-k6-artillery.md)
 - [Monorepos](docs/mix/monorepos.md)
 - [Playwright](docs/mix/playwright.md)
+- [Solutions Architect](docs/mix/solutions-architect.md)
 - [Web Security (OWASP)](docs/mix/web-security-owasp.md)
 
 ---
