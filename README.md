@@ -72,6 +72,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [GCP (Google Cloud)](docs/back-end/cloud/gcp.md)
 - [GitHub Actions](docs/back-end/cloud/github-actions.md)
 - [Kubernetes](docs/back-end/cloud/kubernetes.md)
+- [Netlify](docs/back-end/cloud/netlify.md)
 - [Terraform](docs/back-end/cloud/terraform.md)
 - [Translate AWS into Azure, GCP and Cloudflare](docs/back-end/cloud/translate-aws-into-azure-gcp-cloudflare.md)
 
