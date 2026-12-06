@@ -166,6 +166,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Angular Popular Libs](docs/front-end/libs/angular-popular-libs.md)
 - [Angular Testing](docs/front-end/libs/angular-testing.md)
 - [esbuild](docs/front-end/libs/esbuild.md)
+- [Formik](docs/front-end/libs/formik.md)
 - [NgRx](docs/front-end/libs/ngrx.md)
 - [React Hook Form](docs/front-end/libs/react-hook-form.md)
 - [React Popular Libs](docs/front-end/libs/react-popular-libs.md)

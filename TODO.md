@@ -358,7 +358,7 @@ These files exist in `docs/` but have no content yet.
 - [ ] SWR
 - [ ] Redux-Saga
 - [ ] XState
-- [ ] Formik
+- [x] Formik
 - [ ] Recharts / Chart.js
 - [ ] GSAP
 - [ ] Immer
