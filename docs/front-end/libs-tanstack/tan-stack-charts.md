@@ -190,22 +190,22 @@ A channel changes with each row. A constant style, such as `stroke` or `fillOpac
 Pass rows to `lineY` and name the fields for `x` and `y`. Give the mark an `id` if you need to refer to it later.
 
 ```ts
-import { defineChart, lineY } from '@tanstack/charts'
-import { scaleLinear } from '@tanstack/charts/scales/linear'
-import { scalePoint } from '@tanstack/charts/scales/point'
+import { defineChart, lineY } from "@tanstack/charts";
+import { scaleLinear } from "@tanstack/charts/scales/linear";
+import { scalePoint } from "@tanstack/charts/scales/point";
 
 const data = [
-  { month: 'Jan', revenue: 42_000 },
-  { month: 'Feb', revenue: 58_000 },
-]
+  { month: "Jan", revenue: 42_000 },
+  { month: "Feb", revenue: 58_000 },
+];
 
 export const chart = defineChart({
-  marks: [lineY(data, { id: 'rev', x: 'month', y: 'revenue' })],
+  marks: [lineY(data, { id: "rev", x: "month", y: "revenue" })],
   scales: {
     x: { scale: () => scalePoint<string>() },
     y: { scale: scaleLinear },
   },
-})
+});
 ```
 
 ## 11: How do you draw bars?
@@ -213,22 +213,22 @@ export const chart = defineChart({
 Use `barY` with a band scale on the x axis. The band scale gives each category a slot and leaves room between bars.
 
 ```ts
-import { defineChart, barY } from '@tanstack/charts'
-import { scaleBand } from '@tanstack/charts/scales/band'
-import { scaleLinear } from '@tanstack/charts/scales/linear'
+import { defineChart, barY } from "@tanstack/charts";
+import { scaleBand } from "@tanstack/charts/scales/band";
+import { scaleLinear } from "@tanstack/charts/scales/linear";
 
 const rows = [
-  { month: 'Jan', value: 12 },
-  { month: 'Feb', value: 18 },
-]
+  { month: "Jan", value: 12 },
+  { month: "Feb", value: 18 },
+];
 
 export const bars = defineChart({
-  marks: [barY(rows, { x: 'month', y: 'value' })],
+  marks: [barY(rows, { x: "month", y: "value" })],
   scales: {
     x: { scale: () => scaleBand().padding(0.2) },
     y: { scale: scaleLinear },
   },
-})
+});
 ```
 
 ## 12: What does the dot mark do?
@@ -256,7 +256,7 @@ The lightweight scales live in subpaths such as `@tanstack/charts/scales/linear`
 Import it from its subpath. The main package does not export it.
 
 ```ts
-import { scaleLinear } from '@tanstack/charts/scales/linear'
+import { scaleLinear } from "@tanstack/charts/scales/linear";
 ```
 
 ## 18: How do you set the scale for each axis?
@@ -295,12 +295,12 @@ Marks draw in the order of the `marks` array. Later marks cover earlier ones. Pu
 `mountChart` draws a chart definition into a DOM element. You pass the element and an options object with the definition, a height and an initial width.
 
 ```ts
-import { mountChart } from '@tanstack/charts'
+import { mountChart } from "@tanstack/charts";
 
-const container = document.querySelector<HTMLElement>('#chart')
-if (!container) throw new Error('Missing #chart container')
+const container = document.querySelector<HTMLElement>("#chart");
+if (!container) throw new Error("Missing #chart container");
 
-mountChart(container, { definition: chart, height: 300, initialWidth: 640 })
+mountChart(container, { definition: chart, height: 300, initialWidth: 640 });
 ```
 
 ## 25: What do height and initialWidth do?
@@ -316,11 +316,11 @@ The chart uses `ResizeObserver` to follow its container width. In a plain DOM ho
 Import the `Chart` component from `@tanstack/charts/react` and pass the definition to it.
 
 ```tsx
-import { Chart } from '@tanstack/charts/react'
-import { chart } from './chart'
+import { Chart } from "@tanstack/charts/react";
+import { chart } from "./chart";
 
 export function Revenue() {
-  return <Chart definition={chart} ariaLabel="Revenue by month" />
+  return <Chart definition={chart} ariaLabel="Revenue by month" />;
 }
 ```
 
@@ -391,16 +391,16 @@ The docs name the grammar of graphics, ggplot2, Vega-Lite and Observable Plot. T
 Each mark takes its own data array as the first argument. You can draw a line from a daily summary and dots from raw events in the same chart. The rows do not need to share a shape.
 
 ```ts
-import { defineChart, dot, lineY } from '@tanstack/charts'
+import { defineChart, dot, lineY } from "@tanstack/charts";
 
 export const activity = defineChart({
   marks: [
-    lineY(summary, { x: 'time', y: 'average' }),
-    dot(events, { x: 'time', y: 'latency' }),
+    lineY(summary, { x: "time", y: "average" }),
+    dot(events, { x: "time", y: "latency" }),
   ],
   scales,
   tooltip,
-})
+});
 ```
 
 ## 42: When do you use an accessor instead of a field name?
@@ -494,17 +494,17 @@ Use the `curveMonotoneX` curve from `d3-shape`, wrapped with `d3Curve`. Monotone
 Import `canvasChartRenderer` from `@tanstack/charts/canvas` and pass it as the `renderer` option of that one mark. The other marks stay in SVG. This is the usual fix when a scatter plot has many points.
 
 ```ts
-import { canvasChartRenderer } from '@tanstack/charts/canvas'
-import { defineChart, dot, lineY } from '@tanstack/charts'
+import { canvasChartRenderer } from "@tanstack/charts/canvas";
+import { defineChart, dot, lineY } from "@tanstack/charts";
 
 export const chart = defineChart({
   marks: [
-    lineY(summary, { x: 'time', y: 'average' }),
-    dot(events, { x: 'time', y: 'latency', renderer: canvasChartRenderer }),
+    lineY(summary, { x: "time", y: "average" }),
+    dot(events, { x: "time", y: "latency", renderer: canvasChartRenderer }),
   ],
   scales,
   tooltip,
-})
+});
 ```
 
 ## 63: When is Canvas a bad choice?
@@ -556,9 +556,9 @@ Build one definition for each view and keep them in a module. Pass the view that
 Wait for the data first, then build the definition from it with `useMemo`, keyed on the query data. Pass the memoized definition to `Chart`. Do not build the definition during render without memoizing it.
 
 ```tsx
-const rows = query.data ?? []
-const definition = useMemo(() => buildChart(rows), [rows])
-return <Chart definition={definition} ariaLabel="Revenue by month" />
+const rows = query.data ?? [];
+const definition = useMemo(() => buildChart(rows), [rows]);
+return <Chart definition={definition} ariaLabel="Revenue by month" />;
 ```
 
 ## 75: When do you use mountChart instead of the React Chart component?

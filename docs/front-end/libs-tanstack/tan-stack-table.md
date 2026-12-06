@@ -172,9 +172,9 @@ It covers v9. The latest npm release at the time of writing is 9.3.1. In v9 the 
 It is the React hook that creates a table instance. You pass it an options object with `features`, `columns` and `data`, and it returns the table object you use for rendering and actions.
 
 ```jsx
-import { useTable } from '@tanstack/react-table'
+import { useTable } from "@tanstack/react-table";
 
-const table = useTable({ features, columns, data })
+const table = useTable({ features, columns, data });
 ```
 
 ## 7: What are the minimum inputs to useTable?
@@ -186,9 +186,9 @@ The v9 hook needs `features`, `columns` and `data`. Every table also needs the f
 It declares which optional features and row model slots the table uses. It returns a features object that you pass to `useTable`. It also keeps type inference working for the registered sort, filter and aggregation functions.
 
 ```js
-import { tableFeatures } from '@tanstack/react-table'
+import { tableFeatures } from "@tanstack/react-table";
 
-const features = tableFeatures({})
+const features = tableFeatures({});
 ```
 
 ## 9: What is a column definition?
@@ -197,9 +197,9 @@ It is a plain object that describes one column. The most common fields are an ac
 
 ```js
 const columns = [
-  { accessorKey: 'name', header: 'Name' },
-  { accessorKey: 'age', header: 'Age' },
-]
+  { accessorKey: "name", header: "Name" },
+  { accessorKey: "age", header: "Age" },
+];
 ```
 
 ## 10: What is accessorKey?
@@ -223,13 +223,13 @@ It is a function that gets the row and returns the value for that column. Use it
 It builds column definitions with the right types, so you do not write them by hand. In TypeScript the helper also infers the value type from the data. The helper has `accessor`, `display`, `group` and `columns` methods.
 
 ```js
-import { createColumnHelper } from '@tanstack/react-table'
+import { createColumnHelper } from "@tanstack/react-table";
 
-const helper = createColumnHelper()
+const helper = createColumnHelper();
 const columns = helper.columns([
-  helper.accessor('name', { header: 'Name' }),
-  helper.accessor('age', { header: 'Age' }),
-])
+  helper.accessor("name", { header: "Name" }),
+  helper.accessor("age", { header: "Age" }),
+]);
 ```
 
 ## 13: What is a display column?
@@ -238,10 +238,12 @@ It is a column that does not read a value from the data. Action buttons, row num
 
 ```js
 const actions = helper.display({
-  id: 'actions',
-  header: 'Actions',
-  cell: ({ row }) => <button onClick={() => remove(row.original)}>Delete</button>,
-})
+  id: "actions",
+  header: "Actions",
+  cell: ({ row }) => (
+    <button onClick={() => remove(row.original)}>Delete</button>
+  ),
+});
 ```
 
 ## 14: What is a group column?
@@ -281,11 +283,11 @@ Call `cell.getValue()` in a custom cell renderer, or let the default renderer sh
 ```jsx
 const columns = [
   {
-    accessorKey: 'price',
-    header: 'Price',
+    accessorKey: "price",
+    header: "Price",
     cell: ({ getValue }) => `$${getValue().toFixed(2)}`,
   },
-]
+];
 ```
 
 ## 21: Why does the data reference need to be stable?
@@ -395,11 +397,11 @@ Give the header an `onClick` that calls `header.column.getToggleSortingHandler()
 <th
   onClick={header.column.getToggleSortingHandler()}
   aria-sort={
-    header.column.getIsSorted() === 'asc'
-      ? 'ascending'
-      : header.column.getIsSorted() === 'desc'
-        ? 'descending'
-        : 'none'
+    header.column.getIsSorted() === "asc"
+      ? "ascending"
+      : header.column.getIsSorted() === "desc"
+        ? "descending"
+        : "none"
   }
 >
   <table.FlexRender header={header} />
@@ -420,15 +422,15 @@ import {
   rowSortingFeature,
   sortFn_alphanumeric,
   tableFeatures,
-} from '@tanstack/react-table'
+} from "@tanstack/react-table";
 
 const features = tableFeatures({
   rowSortingFeature,
   sortedRowModel: createSortedRowModel(),
   sortFns: { alphanumeric: sortFn_alphanumeric },
-})
+});
 
-const columns = [{ accessorKey: 'code', sortFn: 'alphanumeric' }]
+const columns = [{ accessorKey: "code", sortFn: "alphanumeric" }];
 ```
 
 ## 44: How do you write a custom sort function?
@@ -437,7 +439,7 @@ A sort function takes two rows and a column id, and returns a number like a comp
 
 ```js
 const byLength = (rowA, rowB, columnId) =>
-  rowA.getValue(columnId).length - rowB.getValue(columnId).length
+  rowA.getValue(columnId).length - rowB.getValue(columnId).length;
 ```
 
 ## 45: What is enableSortingRemoval?
@@ -458,7 +460,7 @@ Register `columnFilteringFeature` and `globalFilteringFeature`, plus the filtere
 
 ```jsx
 <input
-  value={table.state.globalFilter ?? ''}
+  value={table.state.globalFilter ?? ""}
   onChange={(e) => table.setGlobalFilter(e.target.value)}
 />
 ```
@@ -484,12 +486,12 @@ import {
   createPaginatedRowModel,
   rowPaginationFeature,
   tableFeatures,
-} from '@tanstack/react-table'
+} from "@tanstack/react-table";
 
 const features = tableFeatures({
   rowPaginationFeature,
   paginatedRowModel: createPaginatedRowModel(),
-})
+});
 ```
 
 ## 53: Which methods do you use for paging controls?
@@ -530,7 +532,7 @@ Use `table.getToggleAllRowsSelectedHandler()` for the click. For the checked and
 
 ```js
 const indeterminate =
-  table.getIsSomeRowsSelected() && !table.getIsAllRowsSelected()
+  table.getIsSomeRowsSelected() && !table.getIsAllRowsSelected();
 ```
 
 ## 60: What is the difference between enableRowSelection and enableMultiRowSelection?
@@ -606,7 +608,7 @@ Use a virtualizer such as `useVirtualizer` from `@tanstack/react-virtual`. Give 
 Pass the slice in `state`, and pass its matching setter in the change callback, such as `onPaginationChange`. Keep both together. A callback alone does not keep the table in sync, and a value alone does not update the table when the user acts.
 
 ```jsx
-const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 20 })
+const [pagination, setPagination] = useState({ pageIndex: 0, pageSize: 20 });
 
 const table = useTable({
   features,
@@ -614,7 +616,7 @@ const table = useTable({
   data,
   state: { pagination },
   onPaginationChange: setPagination,
-})
+});
 ```
 
 ## 78: How do you save the table state in the URL?
@@ -653,10 +655,10 @@ Row, cell, column and header methods now live on shared prototypes. Destructurin
 
 ```js
 // breaks in v9
-const { getValue } = row
+const { getValue } = row;
 
 // works
-const value = row.getValue('name')
+const value = row.getValue("name");
 ```
 
 ## 86: What does the switch from left and right to start and end affect?
@@ -692,14 +694,14 @@ In v9 every row must be a record (an object) or an array, to match the stricter 
 Use `constructAggregationFn` and return an object with an `aggregate` function. The function gets a context object instead of the old positional arguments. You can also add a `merge` function for parent rows that combine the results of their children. The old `(columnId, leafRows, childRows)` form is no longer supported.
 
 ```js
-import { constructAggregationFn } from '@tanstack/react-table'
+import { constructAggregationFn } from "@tanstack/react-table";
 
 const averageAge = constructAggregationFn({
   aggregate: ({ rows }) => {
-    const total = rows.reduce((sum, row) => sum + row.getValue('age'), 0)
-    return total / rows.length
+    const total = rows.reduce((sum, row) => sum + row.getValue("age"), 0);
+    return total / rows.length;
   },
-})
+});
 ```
 
 ## 94: What is maxAggregationDepth?
@@ -719,17 +721,17 @@ They are type-only slots. They tell TypeScript which fields the app puts on the 
 Use `constructTable` from `@tanstack/table-core`. It returns a table instance with no adapter. For reactive reads outside a framework, pass the `storeReactivityBindings()` from `@tanstack/table-core/store-reactivity-bindings` as a feature. This is useful for tests, server code and other frameworks.
 
 ```js
-import { constructTable, tableFeatures } from '@tanstack/table-core'
+import { constructTable, tableFeatures } from "@tanstack/table-core";
 
-const features = tableFeatures({})
+const features = tableFeatures({});
 const table = constructTable({
   features,
   columns,
   data,
   getRowId: (row) => row.id,
-})
+});
 
-const names = table.getRowModel().rows.map((row) => row.getValue('name'))
+const names = table.getRowModel().rows.map((row) => row.getValue("name"));
 ```
 
 ## 98: What is the row model pipeline order?
@@ -823,4 +825,3 @@ Virtualize columns as well as rows when a table has too many columns to render a
 ## 120: What should a senior developer check before shipping a table?
 
 Check that the data and columns are stable. Confirm each stage has one owner, either the server or the client. Make sure every controlled slice has an update path. Test sorting, filtering, paging, selection and any pinning or resizing in both text directions. Keep the markup accessible, and confirm the bundle only includes the features you register.
-

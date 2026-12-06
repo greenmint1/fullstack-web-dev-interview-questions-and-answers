@@ -188,9 +188,9 @@ The installation page says React v16.8 or later. Version 16.8 is the release tha
 It exports one value: a constant named `select` set to the string `'select'`. The source file is a placeholder, so you cannot build a component from it yet.
 
 ```js
-import { select } from '@tanstack/select'
+import { select } from "@tanstack/select";
 
-console.log(select) // 'select'
+console.log(select); // 'select'
 ```
 
 ## 12: Why does the React adapter re-export the core package?
@@ -323,7 +323,7 @@ No. It is alpha, the packages are not on npm at the names the docs use, and the 
 Import the named export from `@tanstack/select`. The export is currently a placeholder constant, so this only confirms the package loads. Once the package is published and has real functions, the same import line will bring them in.
 
 ```js
-import { select } from '@tanstack/select'
+import { select } from "@tanstack/select";
 ```
 
 ## 42: How do you import from the React package?
@@ -331,7 +331,7 @@ import { select } from '@tanstack/select'
 Import from `@tanstack/react-select`. The React index re-exports the core, so core names also come through this path. No React hooks are exported yet, so the import only gives you the core re-exports today.
 
 ```js
-import { select } from '@tanstack/react-select'
+import { select } from "@tanstack/react-select";
 ```
 
 ## 43: What does the repo's rule against barrel files mean for adapters?
@@ -375,11 +375,11 @@ Roles and accessible names match what assistive technology sees. A test that fin
 Use `@testing-library/user-event`. Call `await user.keyboard('{ArrowDown}')` to move through options, then `await user.keyboard('{Enter}')` to pick one. Check the selected value after each step.
 
 ```js
-import userEvent from '@testing-library/user-event'
+import userEvent from "@testing-library/user-event";
 
-const user = userEvent.setup()
-await user.click(screen.getByRole('combobox'))
-await user.keyboard('{ArrowDown}{Enter}')
+const user = userEvent.setup();
+await user.click(screen.getByRole("combobox"));
+await user.keyboard("{ArrowDown}{Enter}");
 ```
 
 ## 52: How do you unit test the core constant?
@@ -387,12 +387,12 @@ await user.keyboard('{ArrowDown}{Enter}')
 Use Vitest and check that the value is the string `'select'`. It is a small test, but it proves the package builds and exports what the docs say. It will not cover the behavior you need later.
 
 ```js
-import { expect, test } from 'vitest'
-import { select } from '@tanstack/select'
+import { expect, test } from "vitest";
+import { select } from "@tanstack/select";
 
-test('exports the select constant', () => {
-  expect(select).toBe('select')
-})
+test("exports the select constant", () => {
+  expect(select).toBe("select");
+});
 ```
 
 ## 53: How do you model a combobox state?
@@ -402,14 +402,14 @@ Keep one state object with the open flag, the input text, the highlighted index 
 ```js
 function reducer(state, action) {
   switch (action.type) {
-    case 'open':
-      return { ...state, open: true }
-    case 'close':
-      return { ...state, open: false, active: -1 }
-    case 'move':
-      return { ...state, active: action.index }
+    case "open":
+      return { ...state, open: true };
+    case "close":
+      return { ...state, open: false, active: -1 };
+    case "move":
+      return { ...state, active: action.index };
     default:
-      return state
+      return state;
   }
 }
 ```
@@ -421,11 +421,11 @@ Listen for `pointerdown` on the document. If the target is outside the dropdown 
 ```js
 useEffect(() => {
   function onPointerDown(event) {
-    if (!wrapperRef.current.contains(event.target)) close()
+    if (!wrapperRef.current.contains(event.target)) close();
   }
-  document.addEventListener('pointerdown', onPointerDown)
-  return () => document.removeEventListener('pointerdown', onPointerDown)
-}, [])
+  document.addEventListener("pointerdown", onPointerDown);
+  return () => document.removeEventListener("pointerdown", onPointerDown);
+}, []);
 ```
 
 ## 55: How do you handle the Escape key?
@@ -438,11 +438,11 @@ Track an index. On `ArrowDown`, go to the next index. On `ArrowUp`, go to the pr
 
 ```js
 function next(index, length) {
-  return (index + 1) % length
+  return (index + 1) % length;
 }
 
 function prev(index, length) {
-  return (index - 1 + length) % length
+  return (index - 1 + length) % length;
 }
 ```
 
@@ -461,7 +461,7 @@ Lower-case both the query and the option label, then check whether the label inc
 ```js
 const matches = options.filter((option) =>
   option.label.toLowerCase().includes(query.trim().toLowerCase()),
-)
+);
 ```
 
 ## 60: How do you debounce the search input?
@@ -470,9 +470,9 @@ Wait a short time after the last keystroke before you run the search. A delay of
 
 ```js
 useEffect(() => {
-  const timer = setTimeout(() => setDebouncedQuery(query), 250)
-  return () => clearTimeout(timer)
-}, [query])
+  const timer = setTimeout(() => setDebouncedQuery(query), 250);
+  return () => clearTimeout(timer);
+}, [query]);
 ```
 
 ## 61: How do you load options from an API in React?
@@ -480,17 +480,17 @@ useEffect(() => {
 Use TanStack Query with the search text in the query key. Each new search gets its own cache entry. The fetch runs only when the search changes.
 
 ```js
-import { useQuery } from '@tanstack/react-query'
+import { useQuery } from "@tanstack/react-query";
 
 function useCountries(search) {
   return useQuery({
-    queryKey: ['countries', search],
+    queryKey: ["countries", search],
     queryFn: async () => {
-      const res = await fetch(`/api/countries?q=${encodeURIComponent(search)}`)
-      if (!res.ok) throw new Error('Request failed')
-      return res.json()
+      const res = await fetch(`/api/countries?q=${encodeURIComponent(search)}`);
+      if (!res.ok) throw new Error("Request failed");
+      return res.json();
     },
-  })
+  });
 }
 ```
 
@@ -499,13 +499,13 @@ function useCountries(search) {
 Use `placeholderData: keepPreviousData` in TanStack Query v5. The list stays on screen while the next request runs, so the dropdown does not flash empty on each keystroke.
 
 ```js
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
 useQuery({
-  queryKey: ['countries', search],
+  queryKey: ["countries", search],
   queryFn: () => fetchCountries(search),
   placeholderData: keepPreviousData,
-})
+});
 ```
 
 ## 63: How do you store the values of a multi-select?
@@ -516,7 +516,7 @@ Store an array of selected values. Toggle a value on click: add it if it is miss
 function toggle(values, value) {
   return values.includes(value)
     ? values.filter((v) => v !== value)
-    : [...values, value]
+    : [...values, value];
 }
 ```
 
@@ -545,14 +545,14 @@ Render the message in a live region, such as `role="status"`, so screen readers 
 Use a visible `<label>` with `htmlFor` pointing at the input id, or `aria-labelledby` on the input. In React 18 and later, `useId` gives you a stable id that also works with server rendering.
 
 ```js
-const id = useId()
+const id = useId();
 
 return (
   <>
     <label htmlFor={id}>Country</label>
     <input id={id} role="combobox" />
   </>
-)
+);
 ```
 
 ## 70: How do you put a select inside TanStack Form?
@@ -671,8 +671,8 @@ Virtualize the list so only visible rows exist in the DOM. TanStack Virtual does
 Cancel the previous request when a new query starts. With `fetch`, pass an `AbortSignal`. With TanStack Query, the query key already separates results, so a stale response does not overwrite the newest one.
 
 ```js
-const controller = new AbortController()
-fetch(url, { signal: controller.signal })
+const controller = new AbortController();
+fetch(url, { signal: controller.signal });
 // call controller.abort() when the query changes
 ```
 
@@ -729,7 +729,7 @@ Store the value as an array in the core and treat single-select as a list with a
 Make the option type a generic, so the value type flows from the options to the callback. The `onChange` argument then matches the value type, not a plain `string`. Use `const` type parameters if you want literal types from the option list.
 
 ```ts
-type Option<T> = { value: T; label: string }
+type Option<T> = { value: T; label: string };
 
 function useSelect<T>(options: Option<T>[]) {
   // the value type T flows from options to onChange
@@ -787,4 +787,3 @@ Check the commit dates, open issues, releases and the changeset history. In this
 ## 120: Walk through a design review for a select used in a checkout flow.
 
 Ask what the select must do: country or card type, short or long list, search or not, single or multi. Pick the simplest control that meets the need, such as the native select for a short list. Wrap any library behind your own component, test keyboard and screen reader behavior, validate on the server, and plan for a rollback if the library changes.
-

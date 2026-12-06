@@ -206,16 +206,28 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 - [TanStack AI](docs/front-end/libs-tanstack/tan-stack-ai.md)
 - [TanStack Charts](docs/front-end/libs-tanstack/tan-stack-charts.md)
+- [TanStack CLI](docs/front-end/libs-tanstack/tan-stack-cli.md)
+- [TanStack CMS](docs/front-end/libs-tanstack/tan-stack-cms.md)
+- [TanStack Config](docs/front-end/libs-tanstack/tan-stack-config.md)
 - [TanStack DB](docs/front-end/libs-tanstack/tan-stack-db.md)
+- [TanStack Devtools](docs/front-end/libs-tanstack/tan-stack-devtools.md)
+- [TanStack Docs](docs/front-end/libs-tanstack/tan-stack-docs.md)
 - [TanStack Form](docs/front-end/libs-tanstack/tan-stack-form.md)
+- [TanStack Hotkeys](docs/front-end/libs-tanstack/tan-stack-hotkeys.md)
+- [TanStack Intent](docs/front-end/libs-tanstack/tan-stack-intent.md)
+- [TanStack Oracles](docs/front-end/libs-tanstack/tan-stack-oracles.md)
+- [TanStack Pacer](docs/front-end/libs-tanstack/tan-stack-pacer.md)
 - [TanStack Persist](docs/front-end/libs-tanstack/tan-stack-persist.md)
 - [TanStack Query](docs/front-end/libs-tanstack/tan-stack-query.md)
+- [TanStack Ranger](docs/front-end/libs-tanstack/tan-stack-ranger.md)
 - [TanStack Redact](docs/front-end/libs-tanstack/tan-stack-redact.md)
 - [TanStack Router](docs/front-end/libs-tanstack/tan-stack-router.md)
 - [TanStack Select](docs/front-end/libs-tanstack/tan-stack-select.md)
 - [TanStack Start](docs/front-end/libs-tanstack/tan-stack-start.md)
 - [TanStack Store](docs/front-end/libs-tanstack/tan-stack-store.md)
+- [TanStack Syntax Highlighting](docs/front-end/libs-tanstack/tan-stack-syntax-highlighting.md)
 - [TanStack Table](docs/front-end/libs-tanstack/tan-stack-table.md)
+- [TanStack Virtual](docs/front-end/libs-tanstack/tan-stack-virtual.md)
 
 #### Other
 
