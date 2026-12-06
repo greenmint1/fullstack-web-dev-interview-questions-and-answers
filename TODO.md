@@ -354,7 +354,7 @@ These files exist in `docs/` but have no content yet.
 - [ ] Apollo Client
 - [ ] Biome
 - [x] TanStack Router
-- [ ] TanStack Table
+- [x] TanStack Table
 - [ ] SWR
 - [ ] Redux-Saga
 - [ ] XState

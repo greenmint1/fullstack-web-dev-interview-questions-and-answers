@@ -10,7 +10,8 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 ## Topics
 
-### AI Engineering
+<details>
+<summary><h3>AI Engineering</h3></summary>
 
 #### APIs
 
@@ -58,9 +59,12 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Prompt Engineering Patterns](docs/ai-engineering/other/prompt-engineering-patterns.md)
 - [Structured Output & Tool Calling](docs/ai-engineering/other/structured-output-and-tool-calling.md)
 
+</details>
+
 ---
 
-### Back End
+<details>
+<summary><h3>Back End</h3></summary>
 
 #### Cloud
 
@@ -125,18 +129,24 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Security](docs/back-end/other/security.md)
 - [Virtual Machine](docs/back-end/other/virtual-machine.md)
 
+</details>
+
 ---
 
-### DevOps
+<details>
+<summary><h3>DevOps</h3></summary>
 
 - [Deployment Strategies](docs/devops/deployment-strategies.md)
 - [DevOps](docs/devops/devops.md)
 - [Observability](docs/devops/observability.md)
 - [Serverless DevOps](docs/devops/serverless-devops.md)
 
+</details>
+
 ---
 
-### Front End
+<details>
+<summary><h3>Front End</h3></summary>
 
 #### Languages
 
@@ -195,14 +205,17 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 #### Libs (TanStack)
 
 - [TanStack AI](docs/front-end/libs-tanstack/tan-stack-ai.md)
+- [TanStack Charts](docs/front-end/libs-tanstack/tan-stack-charts.md)
 - [TanStack DB](docs/front-end/libs-tanstack/tan-stack-db.md)
 - [TanStack Form](docs/front-end/libs-tanstack/tan-stack-form.md)
 - [TanStack Persist](docs/front-end/libs-tanstack/tan-stack-persist.md)
 - [TanStack Query](docs/front-end/libs-tanstack/tan-stack-query.md)
 - [TanStack Redact](docs/front-end/libs-tanstack/tan-stack-redact.md)
 - [TanStack Router](docs/front-end/libs-tanstack/tan-stack-router.md)
+- [TanStack Select](docs/front-end/libs-tanstack/tan-stack-select.md)
 - [TanStack Start](docs/front-end/libs-tanstack/tan-stack-start.md)
 - [TanStack Store](docs/front-end/libs-tanstack/tan-stack-store.md)
+- [TanStack Table](docs/front-end/libs-tanstack/tan-stack-table.md)
 
 #### Other
 
@@ -220,9 +233,12 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Web Vitals](docs/front-end/other/web-vitals.md)
 - [Web Workers & Browser Concurrency](docs/front-end/other/web-workers-and-browser-concurrency.md)
 
+</details>
+
 ---
 
-### Mix
+<details>
+<summary><h3>Mix</h3></summary>
 
 - [Blockchain](docs/mix/blockchain.md)
 - [CI/CD Pipelines](docs/mix/ci-cd-pipelines.md)
@@ -240,9 +256,12 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Solutions Architect](docs/mix/solutions-architect.md)
 - [Web Security (OWASP)](docs/mix/web-security-owasp.md)
 
+</details>
+
 ---
 
-### Optimization
+<details>
+<summary><h3>Optimization</h3></summary>
 
 - [Angular](docs/optimization/angular.md)
 - [CSS](docs/optimization/css.md)
@@ -253,11 +272,16 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [React](docs/optimization/react.md)
 - [SQL](docs/optimization/sql.md)
 
+</details>
+
 ---
 
-### Courses
+<details>
+<summary><h3>Courses</h3></summary>
 
 - [Udemy](https://www.udemy.com)
 - [Claude Academy](https://academy.claude.com/courses)
+
+</details>
 
 ---
