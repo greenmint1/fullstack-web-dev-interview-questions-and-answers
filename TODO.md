@@ -248,7 +248,7 @@ These files exist in `docs/` but have no content yet.
 - [ ] Elixir
 - [ ] Ruby
 - [ ] Scala
-- [ ] Node.js error handling
+- [x] Node.js error handling
 - [ ] Node.js child processes
 - [ ] Node.js diagnostics (perf_hooks, inspector, diagnostics_channel)
 - [ ] Node.js built-in test runner
@@ -313,7 +313,7 @@ These files exist in `docs/` but have no content yet.
 - [ ] Lit
 - [ ] Alpine.js
 - [ ] htmx
-- [ ] TanStack Start
+- [x] TanStack Start
 - [ ] Analog
 - [ ] Gatsby
 - [ ] Ember.js

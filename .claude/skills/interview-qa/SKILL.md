@@ -14,7 +14,7 @@ If the user asks for a different count (for example "50 easy, 50 medium and 50 a
 - Place the file in the folder that best matches the technology's category. All category folders live inside `docs/`. Category folders: `docs/front-end/`, `docs/back-end/`, `docs/ai-engineering/`, `docs/optimization/`, `docs/mix/`. Use `docs/mix/` only if nothing else fits. Create a new category folder only if the user asks, and always inside `docs/`.
 - The folder structure must mirror the `README.md` categorization. Every `####` subcategory in the README has a matching kebab-case subfolder under its `###` category folder, for example `#### Cloud` under `### Back End` maps to `docs/back-end/cloud/`, and `#### Libs` under `### Front End` maps to `docs/front-end/libs/`. Current subfolders:
   - `docs/back-end/`: `cloud/`, `languages/`, `frameworks/`, `libs/`, `other/`
-  - `docs/front-end/`: `languages/`, `frameworks/`, `libs/`, `other/`
+  - `docs/front-end/`: `languages/`, `frameworks/`, `libs/`, `libs-angular/`, `libs-react/`, `libs-tanstack/`, `other/`
   - `docs/ai-engineering/`: `apis/`, `agents/`, `frameworks/`, `rag/`, `tools/`, `other/`
 - If a category has subcategories, put the file in the matching subfolder, never directly in the category folder. Use `other/` only if no other subcategory fits.
 - If the README gets a new subcategory (or a category gets subcategories for the first time), create the matching subfolder, move the files listed under it there, and update their README links so the folders and the README stay in sync.

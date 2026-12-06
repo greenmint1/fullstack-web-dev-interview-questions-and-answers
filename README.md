@@ -117,6 +117,8 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Apache Kafka](docs/back-end/other/apache-kafka.md)
 - [Caching Strategies](docs/back-end/other/caching-strategies.md)
 - [Debugging](docs/back-end/other/debugging.md)
+- [Node.js Error Handling](docs/back-end/other/nodejs-error-handling.md)
+- [Node.js Exception Handling](docs/back-end/other/nodejs-exception-handling.md)
 - [Event-Driven Architecture and CQRS](docs/back-end/other/event-driven-architecture-and-cqrs.md)
 - [Payments Integration (Stripe)](docs/back-end/other/payments-integration-stripe.md)
 - [RabbitMQ](docs/back-end/other/rabbitmq.md)
@@ -164,32 +166,49 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 #### Libs
 
-- [Angular Popular Libs](docs/front-end/libs/angular-popular-libs.md)
-- [Angular Testing](docs/front-end/libs/angular-testing.md)
 - [esbuild](docs/front-end/libs/esbuild.md)
-- [Formik](docs/front-end/libs/formik.md)
-- [NgRx](docs/front-end/libs/ngrx.md)
-- [React Hook Form](docs/front-end/libs/react-hook-form.md)
-- [React Popular Libs](docs/front-end/libs/react-popular-libs.md)
-- [React Router DOM](docs/front-end/libs/react-router-dom.md)
-- [React Testing](docs/front-end/libs/react-testing.md)
-- [Redux Toolkit](docs/front-end/libs/redux-toolkit.md)
 - [Rollup](docs/front-end/libs/rollup.md)
 - [RxJS](docs/front-end/libs/rxjs.md)
 - [RxJS to Natural Language](docs/front-end/libs/rxjs-to-natural-language.md)
 - [Storybook](docs/front-end/libs/storybook.md)
-- [TanStack Form](docs/front-end/libs/tan-stack-form.md)
-- [TanStack Query](docs/front-end/libs/tan-stack-query.md)
-- [TanStack Router](docs/front-end/libs/tan-stack-router.md)
 - [Three.js](docs/front-end/libs/three-js.md)
 - [Turbopack](docs/front-end/libs/turbopack.md)
 - [Vite](docs/front-end/libs/vite.md)
 - [Webpack](docs/front-end/libs/webpack.md)
-- [Zustand](docs/front-end/libs/zustand.md)
+
+#### Libs (Angular)
+
+- [Angular Popular Libs](docs/front-end/libs-angular/angular-popular-libs.md)
+- [Angular Testing](docs/front-end/libs-angular/angular-testing.md)
+- [NgRx](docs/front-end/libs-angular/ngrx.md)
+
+#### Libs (React)
+
+- [Formik](docs/front-end/libs-react/formik.md)
+- [React Hook Form](docs/front-end/libs-react/react-hook-form.md)
+- [React Popular Libs](docs/front-end/libs-react/react-popular-libs.md)
+- [React Router DOM](docs/front-end/libs-react/react-router-dom.md)
+- [React Testing](docs/front-end/libs-react/react-testing.md)
+- [Redux Toolkit](docs/front-end/libs-react/redux-toolkit.md)
+- [Zustand](docs/front-end/libs-react/zustand.md)
+
+#### Libs (TanStack)
+
+- [TanStack AI](docs/front-end/libs-tanstack/tan-stack-ai.md)
+- [TanStack DB](docs/front-end/libs-tanstack/tan-stack-db.md)
+- [TanStack Form](docs/front-end/libs-tanstack/tan-stack-form.md)
+- [TanStack Persist](docs/front-end/libs-tanstack/tan-stack-persist.md)
+- [TanStack Query](docs/front-end/libs-tanstack/tan-stack-query.md)
+- [TanStack Redact](docs/front-end/libs-tanstack/tan-stack-redact.md)
+- [TanStack Router](docs/front-end/libs-tanstack/tan-stack-router.md)
+- [TanStack Start](docs/front-end/libs-tanstack/tan-stack-start.md)
+- [TanStack Store](docs/front-end/libs-tanstack/tan-stack-store.md)
 
 #### Other
 
 - [Browser Event Loop](docs/front-end/other/browser-event-loop.md)
+- [Browser JavaScript Error Handling](docs/front-end/other/browser-javascript-error-handling.md)
+- [Browser JavaScript Exception Handling](docs/front-end/other/browser-javascript-exception-handling.md)
 - [Chrome DevTools](docs/front-end/other/chrome-devtools.md)
 - [Debugging](docs/front-end/other/debugging.md)
 - [How Google Chrome Browser Works](docs/front-end/other/how-google-chrome-browser-works.md)
