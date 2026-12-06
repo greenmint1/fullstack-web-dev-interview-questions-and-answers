@@ -1,6 +1,6 @@
 # Full Stack Web Dev Interview Questions and Answers
 
-_Last updated: December 3, 2026_
+_Last updated: December 6, 2026_
 
 A collection of interview questions and answers for full stack web developers. Each file covers one technology or topic and has questions split into three levels: easy, moderate and advanced.
 
@@ -167,14 +167,18 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Angular Testing](docs/front-end/libs/angular-testing.md)
 - [esbuild](docs/front-end/libs/esbuild.md)
 - [NgRx](docs/front-end/libs/ngrx.md)
+- [React Hook Form](docs/front-end/libs/react-hook-form.md)
 - [React Popular Libs](docs/front-end/libs/react-popular-libs.md)
+- [React Router DOM](docs/front-end/libs/react-router-dom.md)
 - [React Testing](docs/front-end/libs/react-testing.md)
 - [Redux Toolkit](docs/front-end/libs/redux-toolkit.md)
 - [Rollup](docs/front-end/libs/rollup.md)
 - [RxJS](docs/front-end/libs/rxjs.md)
 - [RxJS to Natural Language](docs/front-end/libs/rxjs-to-natural-language.md)
 - [Storybook](docs/front-end/libs/storybook.md)
+- [TanStack Form](docs/front-end/libs/tan-stack-form.md)
 - [TanStack Query](docs/front-end/libs/tan-stack-query.md)
+- [TanStack Router](docs/front-end/libs/tan-stack-router.md)
 - [Three.js](docs/front-end/libs/three-js.md)
 - [Turbopack](docs/front-end/libs/turbopack.md)
 - [Vite](docs/front-end/libs/vite.md)

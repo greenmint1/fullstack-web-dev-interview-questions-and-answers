@@ -345,7 +345,7 @@ These files exist in `docs/` but have no content yet.
 
 - [ ] Jotai
 - [ ] MobX
-- [ ] React Hook Form
+- [x] React Hook Form
 - [ ] Framer Motion
 - [ ] D3.js
 - [ ] shadcn/ui and Radix
@@ -353,7 +353,7 @@ These files exist in `docs/` but have no content yet.
 - [ ] Vitest
 - [ ] Apollo Client
 - [ ] Biome
-- [ ] TanStack Router
+- [x] TanStack Router
 - [ ] TanStack Table
 - [ ] SWR
 - [ ] Redux-Saga
