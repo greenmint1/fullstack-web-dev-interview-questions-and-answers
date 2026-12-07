@@ -26,9 +26,9 @@ These files exist in `docs/` but have no content yet.
 - [ ] [mix/package-managers.md](docs/mix/package-managers.md)
 - [ ] [mix/regular-expressions.md](docs/mix/regular-expressions.md)
 - [ ] [mix/websockets.md](docs/mix/websockets.md)
-- [ ] [optimization/browser-javascript.md](docs/optimization/browser-javascript.md)
+- [x] [optimization/browser-javascript.md](docs/optimization/browser-javascript.md)
 - [ ] [optimization/mongodb.md](docs/optimization/mongodb.md)
-- [ ] [optimization/nextjs.md](docs/optimization/nextjs.md)
+- [x] [optimization/nextjs.md](docs/optimization/nextjs.md)
 - [ ] [optimization/nodejs.md](docs/optimization/nodejs.md)
 
 ## AI engineering

@@ -1,6 +1,6 @@
 # Full Stack Web Dev Interview Questions and Answers
 
-_Last updated: December 6, 2026_
+_Last updated: December 7, 2026_
 
 A collection of interview questions and answers for full stack web developers. Each file covers one technology or topic and has questions split into three levels: easy, moderate and advanced.
 
@@ -276,13 +276,29 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 <summary><h3>Optimization</h3></summary>
 
 - [Angular](docs/optimization/angular.md)
+- [Animation and Rendering Performance](docs/optimization/animation-and-rendering-performance.md)
+- [API Performance (REST and GraphQL)](docs/optimization/api-performance-rest-and-graphql.md)
+- [Browser JavaScript](docs/optimization/browser-javascript.md)
+- [Bundle Size and Code Splitting](docs/optimization/bundle-size-and-code-splitting.md)
+- [Caching Optimization](docs/optimization/caching-optimization.md)
+- [Cloud Cost Optimization](docs/optimization/cloud-cost-optimization.md)
 - [CSS](docs/optimization/css.md)
+- [Docker](docs/optimization/docker.md)
+- [DynamoDB](docs/optimization/dynamodb.md)
 - [Full Stack Web App Optimization and Debugging](docs/optimization/fullstack-web-app-optimization-and-debugging.md)
+- [Images, Fonts and Media](docs/optimization/images-fonts-and-media.md)
 - [Memory Leaks](docs/optimization/memory-leaks.md)
+- [Message Queues (Kafka, RabbitMQ, BullMQ)](docs/optimization/message-queues-kafka-rabbitmq-bullmq.md)
 - [MongoDB](docs/optimization/mongodb.md)
+- [Network and HTTP Performance](docs/optimization/network-and-http-performance.md)
+- [Next.js](docs/optimization/nextjs.md)
 - [Node.js](docs/optimization/nodejs.md)
 - [React](docs/optimization/react.md)
+- [Redis](docs/optimization/redis.md)
+- [Rendering Strategies](docs/optimization/rendering-strategies.md)
+- [Serverless and AWS Lambda](docs/optimization/serverless-aws-lambda.md)
 - [SQL](docs/optimization/sql.md)
+- [TypeScript Compile and Build Performance](docs/optimization/typescript-compile-and-build-performance.md)
 
 </details>
 
