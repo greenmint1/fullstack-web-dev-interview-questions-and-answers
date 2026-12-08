@@ -306,9 +306,9 @@ These files exist in `docs/` but have no content yet.
 - [ ] Remix / React Router v7
 - [ ] Qwik
 - [ ] Angular Signals
-- [ ] Expo
+- [x] Expo
 - [ ] Electron / Tauri
-- [ ] Ionic
+- [x] Ionic
 - [ ] Preact
 - [ ] Lit
 - [ ] Alpine.js

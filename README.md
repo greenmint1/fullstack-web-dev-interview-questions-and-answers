@@ -1,6 +1,6 @@
 # Full Stack Web Dev Interview Questions and Answers
 
-_Last updated: December 7, 2026_
+_Last updated: December 8, 2026_
 
 A collection of interview questions and answers for full stack web developers. Each file covers one technology or topic and has questions split into three levels: easy, moderate and advanced.
 
@@ -165,6 +165,9 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Angular](docs/front-end/frameworks/angular.md)
 - [Angular Micro Frontend](docs/front-end/frameworks/angular-microfrontend.md)
 - [Angular Security](docs/front-end/frameworks/angular-security.md)
+- [Electron](docs/front-end/frameworks/electron.md)
+- [Expo (React Native)](docs/front-end/frameworks/expo.md)
+- [Ionic](docs/front-end/frameworks/ionic.md)
 - [Next.js](docs/front-end/frameworks/nextjs.md)
 - [React](docs/front-end/frameworks/react.md)
 - [React Micro Frontend](docs/front-end/frameworks/react-microfrontend.md)
