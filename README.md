@@ -104,14 +104,19 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 #### Languages
 
 - [GraphQL](docs/back-end/languages/graphql.md)
+- [Python](docs/back-end/languages/python.md)
+- [Translate Node.js into Python](docs/back-end/languages/translate-nodejs-into-python.md)
+
+#### Node.js
+
 - [Node.js](docs/back-end/languages/nodejs.md)
 - [Node.js Event Loop](docs/back-end/languages/nodejs-event-loop.md)
 - [Node.js Microservices](docs/back-end/languages/nodejs-microservices.md)
 - [Node.js Security](docs/back-end/languages/nodejs-security.md)
 - [Node.js Streams and Buffers](docs/back-end/languages/nodejs-streams-and-buffers.md)
 - [Node.js Worker Threads and Clustering](docs/back-end/languages/nodejs-worker-threads-and-clustering.md)
-- [Python](docs/back-end/languages/python.md)
-- [Translate Node.js into Python](docs/back-end/languages/translate-nodejs-into-python.md)
+- [Node.js Error Handling](docs/back-end/other/nodejs-error-handling.md)
+- [Node.js Exception Handling](docs/back-end/other/nodejs-exception-handling.md)
 
 #### Frameworks
 
@@ -130,8 +135,6 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Caching Strategies](docs/back-end/other/caching-strategies.md)
 - [Debugging](docs/back-end/other/debugging.md)
 - [Event-Driven Architecture and CQRS](docs/back-end/other/event-driven-architecture-and-cqrs.md)
-- [Node.js Error Handling](docs/back-end/other/nodejs-error-handling.md)
-- [Node.js Exception Handling](docs/back-end/other/nodejs-exception-handling.md)
 - [Payments Integration (Stripe)](docs/back-end/other/payments-integration-stripe.md)
 - [RabbitMQ](docs/back-end/other/rabbitmq.md)
 - [Security](docs/back-end/other/security.md)
@@ -161,29 +164,38 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [CSS](docs/front-end/languages/css.md)
 - [CSS Animations](docs/front-end/languages/css-animations.md)
 - [HTML](docs/front-end/languages/html.md)
+- [TypeScript](docs/front-end/languages/typescript.md)
+- [WebAssembly (WASM)](docs/front-end/languages/web-assembly.md)
+
+#### JavaScript
+
 - [JavaScript](docs/front-end/languages/javascript.md)
 - [JavaScript Algorithms](docs/front-end/languages/javascript-algorithms.md)
 - [JavaScript Data Structures](docs/front-end/languages/javascript-data-structures.md)
 - [JavaScript Design Patterns](docs/front-end/languages/javascript-design-patterns.md)
-- [TypeScript](docs/front-end/languages/typescript.md)
-- [WebAssembly (WASM)](docs/front-end/languages/web-assembly.md)
 
 #### Frameworks
 
-- [Angular](docs/front-end/frameworks/angular.md)
-- [Angular Micro Frontend](docs/front-end/frameworks/angular-microfrontend.md)
-- [Angular Security](docs/front-end/frameworks/angular-security.md)
 - [Electron](docs/front-end/frameworks/electron.md)
 - [Expo (React Native)](docs/front-end/frameworks/expo.md)
 - [Ionic](docs/front-end/frameworks/ionic.md)
 - [Next.js](docs/front-end/frameworks/nextjs.md)
-- [React](docs/front-end/frameworks/react.md)
-- [React Micro Frontend](docs/front-end/frameworks/react-microfrontend.md)
 - [React Native](docs/front-end/frameworks/react-native.md)
-- [React Security](docs/front-end/frameworks/react-security.md)
 - [Tailwind CSS](docs/front-end/frameworks/tailwindcss.md)
 - [Tailwind CSS Responsive UI](docs/front-end/frameworks/tailwindcss-responsive-ui.md)
 - [Translate Angular into React, Next.js and Vue.js](docs/front-end/frameworks/translate-angular-into-react-nextjs-vuejs.md)
+
+#### Angular
+
+- [Angular](docs/front-end/frameworks/angular.md)
+- [Angular Micro Frontend](docs/front-end/frameworks/angular-microfrontend.md)
+- [Angular Security](docs/front-end/frameworks/angular-security.md)
+
+#### React
+
+- [React](docs/front-end/frameworks/react.md)
+- [React Micro Frontend](docs/front-end/frameworks/react-microfrontend.md)
+- [React Security](docs/front-end/frameworks/react-security.md)
 
 #### Libs
 

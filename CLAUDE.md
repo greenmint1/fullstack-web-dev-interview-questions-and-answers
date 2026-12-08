@@ -50,6 +50,7 @@ Interview questions and answers for full stack web developers. Each file in `doc
 
 - The main language of this repo is JavaScript & Node.js. Whenever a topic needs code examples and the programming language has to be chosen (for example, Redis, Docker, AWS SDKs, databases or algorithms), write them in JavaScript and Node.js, unless the topic itself is a specific language (for example, Python or Go).
 - Whenever any content in this repo is added or updated, update the `_Last updated: <Month> <Day>, <Year>_` line at the top of [README.md](README.md) to the current date (for example, `_Last updated: October 29, 2026_`).
+- When one subject (for example, React or Node.js) has 3 or more Q&A files within the same area of `docs/` (for example, `docs/front-end/`), give it its own `#### <Subject>` sub-section in that area of [README.md](README.md) and move its links there, the same as `#### Libs (React)`. Check this whenever a Q&A file is added.
 - Whenever any questions and answers markdown file (for example, [docs/front-end/other/web-vitals.md](docs/front-end/other/web-vitals.md)) is added or updated in any way, it must have the same `_Last updated: <Month> <Day>, <Year>_` line at the beginning, set to the current date. Put it right after the `#` title, separated by blank lines, the same as in [README.md](README.md). If the file does not have the line yet, add it.
 
 ## Commands
