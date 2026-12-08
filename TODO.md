@@ -173,14 +173,14 @@ These files exist in `docs/` but have no content yet.
 - [ ] Helm
 - [ ] Pulumi
 - [x] Observability (Prometheus, Grafana, OpenTelemetry)
-- [ ] GitLab CI
-- [ ] Docker Compose
+- [x] GitLab CI
+- [x] Docker Compose
 - [ ] AWS ECS and Fargate
 - [ ] AWS API Gateway
 - [ ] AWS SQS and SNS
-- [ ] AWS EventBridge and Step Functions
+- [x] AWS EventBridge and Step Functions
 - [ ] AWS IAM
-- [ ] AWS S3
+- [x] AWS S3
 - [ ] AWS CloudFormation
 - [ ] Argo CD and GitOps
 - [ ] Ansible

@@ -68,17 +68,25 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 #### Cloud
 
-- [AWS](docs/back-end/cloud/aws.md)
-- [AWS Security](docs/back-end/cloud/aws-security.md)
 - [Azure](docs/back-end/cloud/azure.md)
 - [Cloudflare](docs/back-end/cloud/cloudflare.md)
+- [Cloudflare Workers](docs/back-end/cloud/cloudflare-workers.md)
 - [Docker](docs/back-end/cloud/docker.md)
+- [Docker Compose](docs/back-end/cloud/docker-compose.md)
 - [GCP (Google Cloud)](docs/back-end/cloud/gcp.md)
 - [GitHub Actions](docs/back-end/cloud/github-actions.md)
+- [GitLab CI](docs/back-end/cloud/gitlab-ci.md)
 - [Kubernetes](docs/back-end/cloud/kubernetes.md)
 - [Netlify](docs/back-end/cloud/netlify.md)
 - [Terraform](docs/back-end/cloud/terraform.md)
-- [Translate AWS into Azure, GCP and Cloudflare](docs/back-end/cloud/translate-aws-into-azure-gcp-cloudflare.md)
+
+#### AWS
+
+- [AWS](docs/back-end/aws/aws.md)
+- [AWS EventBridge and Step Functions](docs/back-end/aws/aws-eventbridge-and-step-functions.md)
+- [AWS S3](docs/back-end/aws/aws-s3.md)
+- [AWS Security](docs/back-end/aws/aws-security.md)
+- [Translate AWS into Azure, GCP and Cloudflare](docs/back-end/aws/translate-aws-into-azure-gcp-cloudflare.md)
 
 #### DB
 
