@@ -317,39 +317,39 @@ These files exist in `docs/` but have no content yet.
 
 ## Mix
 
-- [ ] Docker for developers
-- [ ] System design interviews
-- [ ] Data structures and algorithms (language-agnostic)
-- [ ] Testing strategy (unit, integration, e2e, contract)
-- [ ] Agile and Scrum
-- [ ] DNS and TLS
-- [ ] OAuth 2.0 and OpenID Connect
-- [ ] Behavioral interview questions
-- [ ] Networking fundamentals (TCP/IP, UDP, OSI)
-- [ ] Cryptography basics (hashing, encryption, signing)
-- [ ] Concurrency concepts (threads, locks, race conditions)
-- [ ] Big-O and complexity analysis
-- [ ] Design docs and RFCs
-- [ ] Technical leadership and mentoring
-- [ ] Estimation and planning
-- [ ] Incident management and postmortems
-- [ ] Open source licensing
-- [ ] Semantic versioning and release management
-- [ ] Vim / Neovim
-- [ ] VS Code
-- [ ] tmux and terminal productivity
-- [ ] Make and task runners
-- [ ] Unicode and character encodings
-- [ ] Time zones and date handling
-- [ ] Accessibility law and compliance (WCAG, ADA, EAA)
-- [ ] Privacy and GDPR for developers
-- [ ] Functional vs object-oriented programming
-- [ ] Mocha / Chai
-- [ ] Contract testing (Pact)
-- [ ] Mutation testing (Stryker)
-- [ ] Technical debt management
-- [ ] Live coding and take-home interviews
-- [ ] Architecture diagrams (C4, UML)
+- [x] Docker for developers
+- [x] System design interviews
+- [x] Data structures and algorithms (language-agnostic)
+- [x] Testing strategy (unit, integration, e2e, contract)
+- [x] Agile and Scrum
+- [x] DNS and TLS
+- [x] OAuth 2.0 and OpenID Connect
+- [x] Behavioral interview questions
+- [x] Networking fundamentals (TCP/IP, UDP, OSI)
+- [x] Cryptography basics (hashing, encryption, signing)
+- [x] Concurrency concepts (threads, locks, race conditions)
+- [x] Big-O and complexity analysis
+- [x] Design docs and RFCs
+- [x] Technical leadership and mentoring
+- [x] Estimation and planning
+- [x] Incident management and postmortems
+- [x] Open source licensing
+- [x] Semantic versioning and release management
+- [x] Vim / Neovim
+- [x] VS Code
+- [x] tmux and terminal productivity
+- [x] Make and task runners
+- [x] Unicode and character encodings
+- [x] Time zones and date handling
+- [x] Accessibility law and compliance (WCAG, ADA, EAA)
+- [x] Privacy and GDPR for developers
+- [x] Functional vs object-oriented programming
+- [x] Mocha / Chai
+- [x] Contract testing (Pact)
+- [x] Mutation testing (Stryker)
+- [x] Technical debt management
+- [x] Live coding and take-home interviews
+- [x] Architecture diagrams (C4, UML)
 
 ## Optimization
 
