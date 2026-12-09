@@ -224,29 +224,29 @@ These files exist in `docs/` but have no content yet.
 
 - [ ] Svelte / SvelteKit
 - [ ] SolidJS
-- [ ] Nuxt
-- [ ] Astro
-- [ ] Remix / React Router v7
-- [ ] Qwik
-- [ ] Angular Signals
-- [ ] Electron / Tauri
-- [ ] Preact
-- [ ] Lit
-- [ ] Alpine.js
-- [ ] htmx
-- [ ] Analog
-- [ ] Gatsby
-- [ ] Ember.js
-- [ ] Capacitor
-- [ ] Flutter
+- [x] Nuxt
+- [x] Astro
+- [x] Remix / React Router v7
+- [x] Qwik
+- [x] Angular Signals
+- [x] Electron / Tauri
+- [x] Preact
+- [x] Lit
+- [x] Alpine.js
+- [x] htmx
+- [x] Analog
+- [x] Gatsby
+- [x] Ember.js
+- [x] Capacitor
+- [x] Flutter
 
 ### languages
 
-- [ ] SCSS / Sass
-- [ ] CSS Grid and Flexbox
-- [ ] Modern CSS (container queries, `:has()`, cascade layers)
-- [ ] TypeScript advanced types
-- [ ] JavaScript async (Promises, async iterators)
+- [x] SCSS / Sass
+- [x] CSS Grid and Flexbox
+- [x] Modern CSS (container queries, `:has()`, cascade layers)
+- [x] TypeScript advanced types
+- [x] JavaScript async (Promises, async iterators)
 - [x] ES modules and module systems
 - [x] SVG
 - [x] Canvas API

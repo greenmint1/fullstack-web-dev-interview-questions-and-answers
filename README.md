@@ -282,6 +282,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 - [HTML](docs/front-end/languages/html.md)
 - [TypeScript](docs/front-end/languages/typescript.md)
+- [TypeScript Advanced Types](docs/front-end/languages/typescript-advanced-types.md)
 - [WebAssembly (WASM)](docs/front-end/languages/web-assembly.md)
 
 #### JavaScript
@@ -289,6 +290,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [ES Modules and Module Systems](docs/front-end/languages/es-modules-and-module-systems.md)
 - [JavaScript](docs/front-end/languages/javascript.md)
 - [JavaScript Algorithms](docs/front-end/languages/javascript-algorithms.md)
+- [JavaScript Async (Promises, Async Iterators)](docs/front-end/languages/javascript-async.md)
 - [JavaScript Data Structures](docs/front-end/languages/javascript-data-structures.md)
 - [JavaScript Design Patterns](docs/front-end/languages/javascript-design-patterns.md)
 - [JavaScript Functional Programming](docs/front-end/languages/javascript-functional-programming.md)
@@ -302,17 +304,34 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 - [CSS](docs/front-end/languages/css.md)
 - [CSS Animations](docs/front-end/languages/css-animations.md)
+- [CSS Grid and Flexbox](docs/front-end/languages/css-grid-and-flexbox.md)
 - [CSS-in-JS (styled-components, Emotion)](docs/front-end/libs/css-in-js-styled-components-emotion.md)
 - [CSS Modules](docs/front-end/languages/css-modules.md)
+- [Modern CSS (Container Queries, :has(), Cascade Layers)](docs/front-end/languages/modern-css.md)
 - [PostCSS](docs/front-end/libs/postcss.md)
+- [SCSS and Sass](docs/front-end/languages/scss-and-sass.md)
 
 #### Frameworks
 
+- [Alpine.js](docs/front-end/frameworks/alpine-js.md)
+- [Analog](docs/front-end/frameworks/analog.md)
+- [Astro](docs/front-end/frameworks/astro.md)
+- [Capacitor](docs/front-end/frameworks/capacitor.md)
 - [Electron](docs/front-end/frameworks/electron.md)
+- [Electron and Tauri](docs/front-end/frameworks/electron-and-tauri.md)
+- [Ember.js](docs/front-end/frameworks/ember-js.md)
 - [Expo (React Native)](docs/front-end/frameworks/expo.md)
+- [Flutter](docs/front-end/frameworks/flutter.md)
+- [Gatsby](docs/front-end/frameworks/gatsby.md)
+- [htmx](docs/front-end/frameworks/htmx.md)
 - [Ionic](docs/front-end/frameworks/ionic.md)
+- [Lit](docs/front-end/frameworks/lit.md)
 - [Next.js](docs/front-end/frameworks/nextjs.md)
+- [Nuxt](docs/front-end/frameworks/nuxt.md)
+- [Preact](docs/front-end/frameworks/preact.md)
+- [Qwik](docs/front-end/frameworks/qwik.md)
 - [React Native](docs/front-end/frameworks/react-native.md)
+- [Remix and React Router v7](docs/front-end/frameworks/remix-and-react-router-v7.md)
 - [Tailwind CSS](docs/front-end/frameworks/tailwindcss.md)
 - [Tailwind CSS Responsive UI](docs/front-end/frameworks/tailwindcss-responsive-ui.md)
 - [Translate Angular into React, Next.js and Vue.js](docs/front-end/frameworks/translate-angular-into-react-nextjs-vuejs.md)
@@ -322,6 +341,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Angular](docs/front-end/frameworks/angular.md)
 - [Angular Micro Frontend](docs/front-end/frameworks/angular-microfrontend.md)
 - [Angular Security](docs/front-end/frameworks/angular-security.md)
+- [Angular Signals](docs/front-end/frameworks/angular-signals.md)
 
 #### React
 
