@@ -33,7 +33,7 @@ These files exist in `docs/` but have no content yet.
 
 ### cloud
 
-- [ ] Vercel and Netlify
+- [ ] Vercel
 - [ ] Pulumi
 - [ ] Ansible
 - [ ] Service mesh (Istio, Linkerd)
