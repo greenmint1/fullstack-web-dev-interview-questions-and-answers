@@ -242,18 +242,31 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 #### Languages
 
-- [CSS](docs/front-end/languages/css.md)
-- [CSS Animations](docs/front-end/languages/css-animations.md)
 - [HTML](docs/front-end/languages/html.md)
 - [TypeScript](docs/front-end/languages/typescript.md)
 - [WebAssembly (WASM)](docs/front-end/languages/web-assembly.md)
 
 #### JavaScript
 
+- [ES Modules and Module Systems](docs/front-end/languages/es-modules-and-module-systems.md)
 - [JavaScript](docs/front-end/languages/javascript.md)
 - [JavaScript Algorithms](docs/front-end/languages/javascript-algorithms.md)
 - [JavaScript Data Structures](docs/front-end/languages/javascript-data-structures.md)
 - [JavaScript Design Patterns](docs/front-end/languages/javascript-design-patterns.md)
+- [JavaScript Functional Programming](docs/front-end/languages/javascript-functional-programming.md)
+- [JavaScript Iterators and Generators](docs/front-end/languages/javascript-iterators-and-generators.md)
+- [JavaScript Memory Management and Garbage Collection](docs/front-end/languages/javascript-memory-management-and-garbage-collection.md)
+- [JavaScript Proxy and Reflect](docs/front-end/languages/javascript-proxy-and-reflect.md)
+- [New JavaScript Features (ES2024 to ES2026)](docs/front-end/languages/new-javascript-features-es2024-es2026.md)
+- [Temporal API and Dates in JavaScript](docs/front-end/languages/temporal-api-and-dates-in-javascript.md)
+
+#### CSS
+
+- [CSS](docs/front-end/languages/css.md)
+- [CSS Animations](docs/front-end/languages/css-animations.md)
+- [CSS-in-JS (styled-components, Emotion)](docs/front-end/libs/css-in-js-styled-components-emotion.md)
+- [CSS Modules](docs/front-end/languages/css-modules.md)
+- [PostCSS](docs/front-end/libs/postcss.md)
 
 #### Frameworks
 
@@ -361,6 +374,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Browser JavaScript Exception Handling](docs/front-end/other/browser-javascript-exception-handling.md)
 - [Browser Rendering Pipeline (Reflow, Repaint, Compositing)](docs/front-end/other/browser-rendering-pipeline.md)
 - [Browser Storage (Cookies, localStorage, IndexedDB)](docs/front-end/other/browser-storage-cookies-localstorage-indexeddb.md)
+- [Canvas API](docs/front-end/other/canvas-api.md)
 - [Chrome DevTools](docs/front-end/other/chrome-devtools.md)
 - [Client-Side Routing](docs/front-end/other/client-side-routing.md)
 - [Cross-Browser Compatibility and Polyfills](docs/front-end/other/cross-browser-compatibility-and-polyfills.md)
@@ -387,6 +401,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Security](docs/front-end/other/security.md)
 - [SEO (Search Engine Optimization)](docs/front-end/other/seo.md)
 - [State Management Patterns](docs/front-end/other/state-management-patterns.md)
+- [SVG](docs/front-end/other/svg.md)
 - [View Transitions API](docs/front-end/other/view-transitions-api.md)
 - [Virtualized Lists and Infinite Scroll](docs/front-end/other/virtualized-lists-and-infinite-scroll.md)
 - [Web Accessibility](docs/front-end/other/web-accessibility.md)
@@ -394,6 +409,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Web Fonts and Typography](docs/front-end/other/web-fonts-and-typography.md)
 - [Web Push Notifications](docs/front-end/other/web-push-notifications.md)
 - [Web Vitals](docs/front-end/other/web-vitals.md)
+- [WebGL and WebGPU](docs/front-end/other/webgl-and-webgpu.md)
 - [Web Workers & Browser Concurrency](docs/front-end/other/web-workers-and-browser-concurrency.md)
 - [WebRTC](docs/front-end/other/webrtc.md)
 

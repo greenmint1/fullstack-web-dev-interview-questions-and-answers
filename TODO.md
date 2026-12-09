@@ -247,19 +247,19 @@ These files exist in `docs/` but have no content yet.
 - [ ] Modern CSS (container queries, `:has()`, cascade layers)
 - [ ] TypeScript advanced types
 - [ ] JavaScript async (Promises, async iterators)
-- [ ] ES modules and module systems
-- [ ] SVG
-- [ ] Canvas API
-- [ ] WebGL / WebGPU
-- [ ] JavaScript functional programming
-- [ ] PostCSS
-- [ ] CSS-in-JS (styled-components, Emotion)
-- [ ] CSS Modules
-- [ ] JavaScript Proxy and Reflect
-- [ ] JavaScript iterators and generators
-- [ ] JavaScript memory management and garbage collection
-- [ ] Temporal API and dates in JavaScript
-- [ ] New JavaScript features (ES2024–ES2026)
+- [x] ES modules and module systems
+- [x] SVG
+- [x] Canvas API
+- [x] WebGL / WebGPU
+- [x] JavaScript functional programming
+- [x] PostCSS
+- [x] CSS-in-JS (styled-components, Emotion)
+- [x] CSS Modules
+- [x] JavaScript Proxy and Reflect
+- [x] JavaScript iterators and generators
+- [x] JavaScript memory management and garbage collection
+- [x] Temporal API and dates in JavaScript
+- [x] New JavaScript features (ES2024–ES2026)
 
 ### libs
 
