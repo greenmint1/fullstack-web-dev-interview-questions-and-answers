@@ -29,14 +29,16 @@ Check the file against the standard structure and record every deviation:
 
 1. `# <Technology> Interview Questions and Answers` as the H1 title.
 2. An intro paragraph stating the question count, the difficulty split, and the targeted version.
-3. `## Table of Contents` linking to the three sections:
-   - `[Easy Questions (1-150)](#easy-questions-1-150)`
-   - `[Moderate Questions (151-300)](#moderate-questions-151-300)`
-   - `[Advanced Questions (301-450)](#advanced-questions-301-450)`
-4. Three `###` sections in this order: Easy (1-150), Moderate (151-300), Advanced (301-450).
-5. Questions use the format `**N: Question text?**` followed by the answer.
-6. Numbering runs continuously from 1 to 450 with no gaps, duplicates, or restarts.
-7. Exactly 150 questions per section, and each number falls in its section's range.
+   Files have N questions per section (3N in total). Read N from the `# Easy Questions (1-N)` header; new files use N = 50, older ones often 150.
+
+3. `## Table of Contents` linking to the three sections, then a `###` list per section linking to every question, then `---`:
+   - `[Easy Questions (1-N)](#easy-questions-1-n)`
+   - `[Moderate Questions (N+1-2N)](#moderate-questions-n1-2n)`
+   - `[Advanced Questions (2N+1-3N)](#advanced-questions-2n1-3n)`
+4. Three `#` sections in this order: `# Easy Questions (1-N)`, `# Moderate Questions (N+1-2N)`, `# Advanced Questions (2N+1-3N)`.
+5. Questions use the format `## N: Question text?` followed by the answer.
+6. Numbering runs continuously from 1 to 3N with no gaps, duplicates, or restarts.
+7. Exactly N questions per section, and each number falls in its section's range.
 8. All code fences are opened and closed, with a correct language tag.
 9. Every table of contents link matches an actual header anchor.
 
@@ -70,7 +72,7 @@ In fix mode:
 
 - Make the smallest edit that fixes each problem. Do not rewrite answers that are already correct, and do not change style or tone for its own sake.
 - **Never renumber.** Every question keeps its number. When a duplicate or invalid question must go, replace it in place with a new, distinct question of the same difficulty on an uncovered topic, using the same number.
-- When a question is in the wrong difficulty section, swap it with a question of the right level, or replace it, so each section still holds exactly 150 and numbering stays continuous.
+- When a question is in the wrong difficulty section, swap it with a question of the right level, or replace it, so each section still holds exactly N and numbering stays continuous.
 - Update the intro paragraph if the targeted version changed.
 - Fix broken table of contents links and unclosed code fences.
 - Edit in batches and re-read each batch after editing to confirm the markdown is still valid.
@@ -82,7 +84,7 @@ In fix mode:
 
 ## Step 8: Final verification and report
 
-After editing, re-verify the structure checks from Step 3 (450 questions, 150 per section, numbering 1-450, working table of contents links, closed code fences).
+After editing, re-verify the structure checks from Step 3 (3N questions, N per section, numbering 1-3N, working table of contents links, closed code fences).
 
 Then report to the user:
 

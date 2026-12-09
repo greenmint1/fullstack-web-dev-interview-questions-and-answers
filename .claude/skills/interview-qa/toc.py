@@ -5,7 +5,7 @@ Usage:
   python3 .claude/skills/interview-qa/toc.py <file.md>           # rebuild TOC, then verify
   python3 .claude/skills/interview-qa/toc.py --check <file.md>   # verify only
   add --per-section N to force N questions per section (default: read N from
-  the "# Easy Questions (1-N)" header, else 150; 50 gives 1-50/51-100/101-150)
+  the "# Easy Questions (1-N)" header, else 50; 50 gives 1-50/51-100/101-150)
 
 Rebuild replaces everything between "## Table of Contents" and the first
 "# Easy Questions (1-N)" header. It is safe to run repeatedly.
@@ -19,7 +19,7 @@ TOTAL = 0
 
 
 def configure(n):
-    """Set the three sections to n questions each (150 gives 1-150/151-300/301-450)."""
+    """Set the three sections to n questions each (50 gives 1-50/51-100/101-150)."""
     global SECTIONS, TOTAL
     SECTIONS = [
         (f"{label} Questions ({i * n + 1}-{(i + 1) * n})", i * n + 1, (i + 1) * n)
@@ -30,7 +30,7 @@ def configure(n):
 
 def detect_per_section(path):
     m = re.search(r"^# Easy Questions \(1-(\d+)\)\s*$", open(path, encoding="utf-8").read(), re.M)
-    return int(m.group(1)) if m else 150
+    return int(m.group(1)) if m else 50
 
 # Words that make text read as AI-generated. Checked as whole words in prose,
 # ignoring code blocks, `inline code` and "quoted strings".
