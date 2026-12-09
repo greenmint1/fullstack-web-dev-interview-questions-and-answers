@@ -171,7 +171,26 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 #### Libs
 
+- [Apollo Server](docs/back-end/libs/apollo-server.md)
+- [Axios](docs/back-end/libs/axios.md)
 - [BullMQ](docs/back-end/libs/bullmq.md)
+- [Commander and Yargs (CLI Tools)](docs/back-end/libs/commander-and-yargs.md)
+- [date-fns and Day.js](docs/back-end/libs/date-fns-and-dayjs.md)
+- [dotenv and Config Management](docs/back-end/libs/dotenv-and-config-management.md)
+- [Helmet and CORS](docs/back-end/libs/helmet-and-cors.md)
+- [Joi and class-validator](docs/back-end/libs/joi-and-class-validator.md)
+- [jsonwebtoken and jose](docs/back-end/libs/jsonwebtoken-and-jose.md)
+- [Lodash](docs/back-end/libs/lodash.md)
+- [Multer and Busboy](docs/back-end/libs/multer-and-busboy.md)
+- [node-cron and Agenda](docs/back-end/libs/node-cron-and-agenda.md)
+- [Nodemailer](docs/back-end/libs/nodemailer.md)
+- [Passport.js](docs/back-end/libs/passport-js.md)
+- [Puppeteer](docs/back-end/libs/puppeteer.md)
+- [Sharp (Image Processing)](docs/back-end/libs/sharp.md)
+- [Socket.IO](docs/back-end/libs/socket-io.md)
+- [Undici and Native fetch](docs/back-end/libs/undici-and-native-fetch.md)
+- [Winston and Pino Logging](docs/back-end/libs/winston-and-pino-logging.md)
+- [Zod](docs/back-end/libs/zod.md)
 
 #### Other
 

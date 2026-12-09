@@ -222,25 +222,25 @@ These files exist in `docs/` but have no content yet.
 
 ### libs
 
-- [ ] Zod
-- [ ] Passport.js
-- [ ] Socket.IO
-- [ ] Winston / Pino logging
-- [ ] Axios
-- [ ] Joi / class-validator
-- [ ] Apollo Server
-- [ ] node-cron / Agenda
-- [ ] Sharp (image processing)
-- [ ] Nodemailer
-- [ ] jsonwebtoken / jose
-- [ ] Multer / Busboy
-- [ ] Helmet and CORS
-- [ ] dotenv and config management
-- [ ] Undici and native fetch
-- [ ] date-fns / Day.js
-- [ ] Lodash
-- [ ] Puppeteer
-- [ ] Commander / Yargs (CLI tools)
+- [x] Zod
+- [x] Passport.js
+- [x] Socket.IO
+- [x] Winston / Pino logging
+- [x] Axios
+- [x] Joi / class-validator
+- [x] Apollo Server
+- [x] node-cron / Agenda
+- [x] Sharp (image processing)
+- [x] Nodemailer
+- [x] jsonwebtoken / jose
+- [x] Multer / Busboy
+- [x] Helmet and CORS
+- [x] dotenv and config management
+- [x] Undici and native fetch
+- [x] date-fns / Day.js
+- [x] Lodash
+- [x] Puppeteer
+- [x] Commander / Yargs (CLI tools)
 
 ### other
 
