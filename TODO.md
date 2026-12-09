@@ -119,24 +119,24 @@ These files exist in `docs/` but have no content yet.
 
 ### rag
 
-- [ ] Chunking strategies
-- [ ] Embedding models
-- [ ] Hybrid search (BM25 + vectors)
-- [ ] Re-ranking
-- [ ] GraphRAG and knowledge graphs
-- [ ] Agentic RAG
-- [ ] RAG evaluation (RAGAS)
-- [ ] Document parsing and ingestion pipelines
-- [ ] pgvector
-- [ ] Query rewriting and HyDE
-- [ ] Multimodal RAG
-- [ ] Long context vs RAG
-- [ ] Contextual retrieval
-- [ ] Metadata filtering and access control in RAG
-- [ ] Incremental indexing and knowledge freshness
-- [ ] Elasticsearch / OpenSearch vector search
-- [ ] Pinecone
-- [ ] Qdrant / Weaviate / Chroma
+- [x] Chunking strategies
+- [x] Embedding models
+- [x] Hybrid search (BM25 + vectors)
+- [x] Re-ranking
+- [x] GraphRAG and knowledge graphs
+- [x] Agentic RAG
+- [x] RAG evaluation (RAGAS)
+- [x] Document parsing and ingestion pipelines
+- [x] pgvector
+- [x] Query rewriting and HyDE
+- [x] Multimodal RAG
+- [x] Long context vs RAG
+- [x] Contextual retrieval
+- [x] Metadata filtering and access control in RAG
+- [x] Incremental indexing and knowledge freshness
+- [x] Elasticsearch / OpenSearch vector search
+- [x] Pinecone
+- [x] Qdrant / Weaviate / Chroma
 
 ### tools
 

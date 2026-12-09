@@ -75,7 +75,25 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 #### RAG
 
+- [Agentic RAG](docs/ai-engineering/rag/agentic-rag.md)
+- [Chunking Strategies](docs/ai-engineering/rag/chunking-strategies.md)
+- [Contextual Retrieval](docs/ai-engineering/rag/contextual-retrieval.md)
+- [Document Parsing and Ingestion Pipelines](docs/ai-engineering/rag/document-parsing-and-ingestion-pipelines.md)
+- [Elasticsearch / OpenSearch Vector Search](docs/ai-engineering/rag/elasticsearch-opensearch-vector-search.md)
+- [Embedding Models](docs/ai-engineering/rag/embedding-models.md)
+- [GraphRAG and Knowledge Graphs](docs/ai-engineering/rag/graphrag-and-knowledge-graphs.md)
+- [Hybrid Search (BM25 + Vectors)](docs/ai-engineering/rag/hybrid-search-bm25-and-vectors.md)
+- [Incremental Indexing and Knowledge Freshness](docs/ai-engineering/rag/incremental-indexing-and-knowledge-freshness.md)
+- [Long Context vs RAG](docs/ai-engineering/rag/long-context-vs-rag.md)
+- [Metadata Filtering and Access Control in RAG](docs/ai-engineering/rag/metadata-filtering-and-access-control-in-rag.md)
+- [Multimodal RAG](docs/ai-engineering/rag/multimodal-rag.md)
+- [pgvector](docs/ai-engineering/rag/pgvector.md)
+- [Pinecone](docs/ai-engineering/rag/pinecone.md)
+- [Qdrant / Weaviate / Chroma](docs/ai-engineering/rag/qdrant-weaviate-chroma.md)
+- [Query Rewriting and HyDE](docs/ai-engineering/rag/query-rewriting-and-hyde.md)
 - [RAG Architecture](docs/ai-engineering/rag/rag-architecture.md)
+- [RAG Evaluation (RAGAS)](docs/ai-engineering/rag/rag-evaluation-ragas.md)
+- [Re-ranking](docs/ai-engineering/rag/re-ranking.md)
 
 #### Tools
 
