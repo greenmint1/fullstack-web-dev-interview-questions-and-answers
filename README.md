@@ -47,8 +47,26 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 #### Frameworks
 
+- [Agno](docs/ai-engineering/frameworks/agno.md)
 - [AI Agent Frameworks](docs/ai-engineering/frameworks/ai-agent-frameworks.md)
+- [AutoGen and Microsoft Agent Framework](docs/ai-engineering/frameworks/autogen-microsoft-agent-framework.md)
+- [Claude Agent SDK](docs/ai-engineering/frameworks/claude-agent-sdk.md)
+- [CrewAI](docs/ai-engineering/frameworks/crewai.md)
+- [DSPy](docs/ai-engineering/frameworks/dspy.md)
+- [Google Agent Development Kit (ADK)](docs/ai-engineering/frameworks/google-adk.md)
+- [Haystack](docs/ai-engineering/frameworks/haystack.md)
+- [Instructor](docs/ai-engineering/frameworks/instructor.md)
 - [LangChain](docs/ai-engineering/frameworks/langchain.md)
+- [LangChain.js](docs/ai-engineering/frameworks/langchain-js.md)
+- [LangGraph](docs/ai-engineering/frameworks/langgraph.md)
+- [LiteLLM](docs/ai-engineering/frameworks/litellm.md)
+- [Mastra](docs/ai-engineering/frameworks/mastra.md)
+- [OpenAI Agents SDK](docs/ai-engineering/frameworks/openai-agents-sdk.md)
+- [Outlines and Guided Generation](docs/ai-engineering/frameworks/outlines-and-guided-generation.md)
+- [Pydantic AI](docs/ai-engineering/frameworks/pydantic-ai.md)
+- [Semantic Kernel](docs/ai-engineering/frameworks/semantic-kernel.md)
+- [Smolagents](docs/ai-engineering/frameworks/smolagents.md)
+- [vLLM](docs/ai-engineering/frameworks/vllm.md)
 - [Vercel AI SDK](docs/ai-engineering/frameworks/vercel-ai-sdk.md)
 
 #### Front End

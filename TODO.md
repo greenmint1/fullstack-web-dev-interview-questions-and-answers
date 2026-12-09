@@ -75,24 +75,24 @@ These files exist in `docs/` but have no content yet.
 
 ### frameworks
 
-- [ ] LangGraph
-- [ ] CrewAI
-- [ ] AutoGen / Microsoft Agent Framework
-- [ ] DSPy
-- [ ] Haystack
-- [ ] Semantic Kernel
-- [ ] Pydantic AI
-- [ ] Mastra
-- [ ] OpenAI Agents SDK
-- [ ] Claude Agent SDK
-- [ ] LangChain.js
-- [ ] Google Agent Development Kit (ADK)
-- [ ] Smolagents
-- [ ] Instructor
-- [ ] Outlines and guided generation
-- [ ] vLLM
-- [ ] LiteLLM
-- [ ] Agno
+- [x] LangGraph
+- [x] CrewAI
+- [x] AutoGen / Microsoft Agent Framework
+- [x] DSPy
+- [x] Haystack
+- [x] Semantic Kernel
+- [x] Pydantic AI
+- [x] Mastra
+- [x] OpenAI Agents SDK
+- [x] Claude Agent SDK
+- [x] LangChain.js
+- [x] Google Agent Development Kit (ADK)
+- [x] Smolagents
+- [x] Instructor
+- [x] Outlines and guided generation
+- [x] vLLM
+- [x] LiteLLM
+- [x] Agno
 
 ### other
 
