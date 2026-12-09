@@ -286,34 +286,34 @@ These files exist in `docs/` but have no content yet.
 
 ### other
 
-- [ ] Browser storage (cookies, localStorage, IndexedDB)
-- [ ] Browser rendering pipeline (reflow, repaint, compositing)
-- [ ] Design systems
-- [ ] Front-end architecture and folder structure
-- [ ] Forms and validation
-- [ ] Image and media optimization
-- [ ] Web APIs (Intersection Observer, Fetch, Streams)
-- [ ] Micro-interactions and UX
-- [ ] Front-end observability (Sentry, RUM)
-- [ ] Feature flags and A/B testing
-- [ ] Client-side routing
-- [ ] State management patterns
-- [ ] Rendering strategies (CSR, SSR, SSG, ISR)
-- [ ] Hydration and islands architecture
-- [ ] Web fonts and typography
-- [ ] Dark mode and theming
-- [ ] Drag and drop
-- [ ] Virtualized lists and infinite scroll
-- [ ] Offline-first and sync (CRDTs)
-- [ ] Web Push notifications
-- [ ] WebRTC
-- [ ] Device APIs (Clipboard, File System Access, Geolocation)
-- [ ] View Transitions API
-- [ ] Cross-browser compatibility and polyfills
-- [ ] HTML email development
-- [ ] Browser extensions
-- [ ] Front-end system design
-- [ ] Micro-frontends with Module Federation
+- [x] Browser storage (cookies, localStorage, IndexedDB)
+- [x] Browser rendering pipeline (reflow, repaint, compositing)
+- [x] Design systems
+- [x] Front-end architecture and folder structure
+- [x] Forms and validation
+- [x] Image and media optimization
+- [x] Web APIs (Intersection Observer, Fetch, Streams)
+- [x] Micro-interactions and UX
+- [x] Front-end observability (Sentry, RUM)
+- [x] Feature flags and A/B testing
+- [x] Client-side routing
+- [x] State management patterns
+- [x] Rendering strategies (CSR, SSR, SSG, ISR)
+- [x] Hydration and islands architecture
+- [x] Web fonts and typography
+- [x] Dark mode and theming
+- [x] Drag and drop
+- [x] Virtualized lists and infinite scroll
+- [x] Offline-first and sync (CRDTs)
+- [x] Web Push notifications
+- [x] WebRTC
+- [x] Device APIs (Clipboard, File System Access, Geolocation)
+- [x] View Transitions API
+- [x] Cross-browser compatibility and polyfills
+- [x] HTML email development
+- [x] Browser extensions
+- [x] Front-end system design
+- [x] Micro-frontends with Module Federation
 
 ## Mix
 
