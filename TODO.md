@@ -33,9 +33,6 @@ These files exist in `docs/` but have no content yet.
 
 ### cloud
 
-- [ ] Vercel
-- [ ] Pulumi
-- [ ] Ansible
 - [ ] Service mesh (Istio, Linkerd)
 - [ ] Fly.io / Railway / Render
 

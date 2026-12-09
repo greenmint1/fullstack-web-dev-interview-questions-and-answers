@@ -16,6 +16,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 #### APIs
 
 - [Anthropic Messages API: Prompt Caching and Batching](docs/ai-engineering/apis/anthropic-prompt-caching-and-batching.md)
+- [Ansible](docs/ai-engineering/apis/ansible.md)
 - [AWS Bedrock](docs/ai-engineering/apis/aws-bedrock.md)
 - [Azure OpenAI](docs/ai-engineering/apis/azure-openai.md)
 - [Batch APIs and Async Inference](docs/ai-engineering/apis/batch-apis-and-async-inference.md)
@@ -35,8 +36,10 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [OpenAI API](docs/ai-engineering/apis/openai-api.md)
 - [OpenAI Responses API](docs/ai-engineering/apis/openai-responses-api.md)
 - [OpenRouter and LLM Gateways](docs/ai-engineering/apis/openrouter-and-llm-gateways.md)
+- [Pulumi](docs/ai-engineering/apis/pulumi.md)
 - [Speech APIs (Whisper, TTS, Realtime Voice)](docs/ai-engineering/apis/speech-apis.md)
 - [Streaming (SSE) and Handling LLM Rate Limits](docs/ai-engineering/apis/streaming-and-llm-rate-limits.md)
+- [Vercel](docs/ai-engineering/apis/vercel.md)
 - [xAI Grok API](docs/ai-engineering/apis/xai-grok-api.md)
 
 #### Agents
