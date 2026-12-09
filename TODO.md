@@ -33,24 +33,24 @@ These files exist in `docs/` but have no content yet.
 
 ### agents
 
-- [ ] Multi-agent orchestration (supervisor, swarm, handoffs)
-- [ ] Agent memory (short-term, long-term, episodic)
-- [ ] Agent planning and reasoning (ReAct, Plan-and-Execute, Reflexion)
-- [ ] Computer use and browser agents
-- [ ] Agent-to-agent (A2A) protocol
-- [ ] Human-in-the-loop and approval flows
-- [ ] Agent sandboxing and code execution
-- [ ] Agent observability and tracing
-- [ ] Long-running and durable agents (Temporal, Inngest)
-- [ ] Agent skills and plugin systems
-- [ ] Tool design for agents (schemas, error messages)
-- [ ] Agent evaluation and benchmarks (SWE-bench, τ-bench)
-- [ ] Agent guardrails and permission models
-- [ ] Coding agents architecture
-- [ ] Voice agents
-- [ ] Agent state management and checkpoints
-- [ ] Agent cost control and budget limits
-- [ ] Subagents and context isolation
+- [x] Multi-agent orchestration (supervisor, swarm, handoffs)
+- [x] Agent memory (short-term, long-term, episodic)
+- [x] Agent planning and reasoning (ReAct, Plan-and-Execute, Reflexion)
+- [x] Computer use and browser agents
+- [x] Agent-to-agent (A2A) protocol
+- [x] Human-in-the-loop and approval flows
+- [x] Agent sandboxing and code execution
+- [x] Agent observability and tracing
+- [x] Long-running and durable agents (Temporal, Inngest)
+- [x] Agent skills and plugin systems
+- [x] Tool design for agents (schemas, error messages)
+- [x] Agent evaluation and benchmarks (SWE-bench, τ-bench)
+- [x] Agent guardrails and permission models
+- [x] Coding agents architecture
+- [x] Voice agents
+- [x] Agent state management and checkpoints
+- [x] Agent cost control and budget limits
+- [x] Subagents and context isolation
 
 ### apis
 
@@ -96,26 +96,26 @@ These files exist in `docs/` but have no content yet.
 
 ### other
 
-- [ ] LLM evaluation and evals
-- [ ] LLM observability (Langfuse, LangSmith, Helicone)
-- [ ] Tokenization and context windows
-- [ ] Hallucination detection and mitigation
-- [ ] Responsible AI and bias
-- [ ] Context engineering
-- [ ] Reasoning models and extended thinking
-- [ ] LLM caching strategies (semantic cache, prompt cache)
-- [ ] AI product UX patterns (streaming UI, generative UI)
-- [ ] Model distillation and quantization
-- [ ] Transformer architecture basics
-- [ ] Embeddings and vector math (cosine similarity)
-- [ ] Synthetic data generation
-- [ ] LLM data privacy and regulation (GDPR, EU AI Act)
-- [ ] Multilingual LLM apps
-- [ ] Prompt versioning and management
-- [ ] Testing non-deterministic AI features
-- [ ] Mixture of experts and model architectures
-- [ ] Small language models (SLMs)
-- [ ] LLM benchmarks and leaderboards
+- [x] LLM evaluation and evals
+- [x] LLM observability (Langfuse, LangSmith, Helicone)
+- [x] Tokenization and context windows
+- [x] Hallucination detection and mitigation
+- [x] Responsible AI and bias
+- [x] Context engineering
+- [x] Reasoning models and extended thinking
+- [x] LLM caching strategies (semantic cache, prompt cache)
+- [x] AI product UX patterns (streaming UI, generative UI)
+- [x] Model distillation and quantization
+- [x] Transformer architecture basics
+- [x] Embeddings and vector math (cosine similarity)
+- [x] Synthetic data generation
+- [x] LLM data privacy and regulation (GDPR, EU AI Act)
+- [x] Multilingual LLM apps
+- [x] Prompt versioning and management
+- [x] Testing non-deterministic AI features
+- [x] Mixture of experts and model architectures
+- [x] Small language models (SLMs)
+- [x] LLM benchmarks and leaderboards
 
 ### rag
 
@@ -140,24 +140,24 @@ These files exist in `docs/` but have no content yet.
 
 ### tools
 
-- [ ] GitHub Copilot
-- [ ] Cursor
-- [ ] OpenAI Codex CLI
-- [ ] Gemini CLI
-- [ ] Windsurf
-- [ ] v0 / Bolt / Lovable
-- [ ] Jupyter notebooks for AI work
-- [ ] Ollama
-- [ ] AI code review tools
-- [ ] Spec-driven development with AI
-- [ ] Aider
-- [ ] Cline / Roo Code
-- [ ] Continue.dev
-- [ ] Zed AI
-- [ ] JetBrains AI Assistant / Junie
-- [ ] Amazon Q Developer
-- [ ] Claude Desktop and MCP clients
-- [ ] AI-assisted testing tools
+- [x] GitHub Copilot
+- [x] Cursor
+- [x] OpenAI Codex CLI
+- [x] Gemini CLI
+- [x] Windsurf
+- [x] v0 / Bolt / Lovable
+- [x] Jupyter notebooks for AI work
+- [x] Ollama
+- [x] AI code review tools
+- [x] Spec-driven development with AI
+- [x] Aider
+- [x] Cline / Roo Code
+- [x] Continue.dev
+- [x] Zed AI
+- [x] JetBrains AI Assistant / Junie
+- [x] Amazon Q Developer
+- [x] Claude Desktop and MCP clients
+- [x] AI-assisted testing tools
 
 ## Back-end
 
@@ -247,73 +247,73 @@ These files exist in `docs/` but have no content yet.
 - [ ] Modern CSS (container queries, `:has()`, cascade layers)
 - [ ] TypeScript advanced types
 - [ ] JavaScript async (Promises, async iterators)
-- [ ] ES modules and module systems
-- [ ] SVG
-- [ ] Canvas API
-- [ ] WebGL / WebGPU
-- [ ] JavaScript functional programming
-- [ ] PostCSS
-- [ ] CSS-in-JS (styled-components, Emotion)
-- [ ] CSS Modules
-- [ ] JavaScript Proxy and Reflect
-- [ ] JavaScript iterators and generators
-- [ ] JavaScript memory management and garbage collection
-- [ ] Temporal API and dates in JavaScript
-- [ ] New JavaScript features (ES2024–ES2026)
+- [x] ES modules and module systems
+- [x] SVG
+- [x] Canvas API
+- [x] WebGL / WebGPU
+- [x] JavaScript functional programming
+- [x] PostCSS
+- [x] CSS-in-JS (styled-components, Emotion)
+- [x] CSS Modules
+- [x] JavaScript Proxy and Reflect
+- [x] JavaScript iterators and generators
+- [x] JavaScript memory management and garbage collection
+- [x] Temporal API and dates in JavaScript
+- [x] New JavaScript features (ES2024–ES2026)
 
 ### libs
 
-- [ ] Jotai
-- [ ] MobX
-- [ ] Framer Motion
-- [ ] D3.js
-- [ ] shadcn/ui and Radix
-- [ ] Material UI
-- [ ] Vitest
-- [ ] Apollo Client
-- [ ] Biome
-- [ ] SWR
-- [ ] Redux-Saga
-- [ ] XState
-- [ ] Recharts / Chart.js
-- [ ] GSAP
-- [ ] Immer
-- [ ] Chakra UI
-- [ ] Ant Design
-- [ ] Babel
-- [ ] Prettier
-- [ ] Mock Service Worker (MSW)
+- [x] Jotai
+- [x] MobX
+- [x] Framer Motion
+- [x] D3.js
+- [x] shadcn/ui and Radix
+- [x] Material UI
+- [x] Vitest
+- [x] Apollo Client
+- [x] Biome
+- [x] SWR
+- [x] Redux-Saga
+- [x] XState
+- [x] Recharts / Chart.js
+- [x] GSAP
+- [x] Immer
+- [x] Chakra UI
+- [x] Ant Design
+- [x] Babel
+- [x] Prettier
+- [x] Mock Service Worker (MSW)
 
 ### other
 
-- [ ] Browser storage (cookies, localStorage, IndexedDB)
-- [ ] Browser rendering pipeline (reflow, repaint, compositing)
-- [ ] Design systems
-- [ ] Front-end architecture and folder structure
-- [ ] Forms and validation
-- [ ] Image and media optimization
-- [ ] Web APIs (Intersection Observer, Fetch, Streams)
-- [ ] Micro-interactions and UX
-- [ ] Front-end observability (Sentry, RUM)
-- [ ] Feature flags and A/B testing
-- [ ] Client-side routing
-- [ ] State management patterns
-- [ ] Rendering strategies (CSR, SSR, SSG, ISR)
-- [ ] Hydration and islands architecture
-- [ ] Web fonts and typography
-- [ ] Dark mode and theming
-- [ ] Drag and drop
-- [ ] Virtualized lists and infinite scroll
-- [ ] Offline-first and sync (CRDTs)
-- [ ] Web Push notifications
-- [ ] WebRTC
-- [ ] Device APIs (Clipboard, File System Access, Geolocation)
-- [ ] View Transitions API
-- [ ] Cross-browser compatibility and polyfills
-- [ ] HTML email development
-- [ ] Browser extensions
-- [ ] Front-end system design
-- [ ] Micro-frontends with Module Federation
+- [x] Browser storage (cookies, localStorage, IndexedDB)
+- [x] Browser rendering pipeline (reflow, repaint, compositing)
+- [x] Design systems
+- [x] Front-end architecture and folder structure
+- [x] Forms and validation
+- [x] Image and media optimization
+- [x] Web APIs (Intersection Observer, Fetch, Streams)
+- [x] Micro-interactions and UX
+- [x] Front-end observability (Sentry, RUM)
+- [x] Feature flags and A/B testing
+- [x] Client-side routing
+- [x] State management patterns
+- [x] Rendering strategies (CSR, SSR, SSG, ISR)
+- [x] Hydration and islands architecture
+- [x] Web fonts and typography
+- [x] Dark mode and theming
+- [x] Drag and drop
+- [x] Virtualized lists and infinite scroll
+- [x] Offline-first and sync (CRDTs)
+- [x] Web Push notifications
+- [x] WebRTC
+- [x] Device APIs (Clipboard, File System Access, Geolocation)
+- [x] View Transitions API
+- [x] Cross-browser compatibility and polyfills
+- [x] HTML email development
+- [x] Browser extensions
+- [x] Front-end system design
+- [x] Micro-frontends with Module Federation
 
 ## Mix
 
@@ -353,27 +353,27 @@ These files exist in `docs/` but have no content yet.
 
 ## Optimization
 
-- [ ] PostgreSQL
-- [ ] Redis
-- [ ] Vue.js
-- [ ] Images and media
-- [ ] Bundle size
-- [ ] API performance
-- [ ] Docker images
-- [ ] Kubernetes resource tuning
-- [ ] AWS cost optimization
-- [ ] MySQL
-- [ ] Elasticsearch
-- [ ] GraphQL performance (N+1, DataLoader)
-- [ ] Critical rendering path
-- [ ] HTTP caching
-- [ ] Mobile web performance
-- [ ] React Native performance
-- [ ] Python performance
-- [ ] Serverless cold starts
-- [ ] Lighthouse and performance budgets
-- [ ] Database connection pooling
-- [ ] Animation performance
-- [ ] Express / Fastify throughput
-- [ ] CI pipeline speed
-- [ ] Kafka performance tuning
+- [x] PostgreSQL
+- [x] Redis
+- [x] Vue.js
+- [x] Images and media
+- [x] Bundle size
+- [x] API performance
+- [x] Docker images
+- [x] Kubernetes resource tuning
+- [x] AWS cost optimization
+- [x] MySQL
+- [x] Elasticsearch
+- [x] GraphQL performance (N+1, DataLoader)
+- [x] Critical rendering path
+- [x] HTTP caching
+- [x] Mobile web performance
+- [x] React Native performance
+- [x] Python performance
+- [x] Serverless cold starts
+- [x] Lighthouse and performance budgets
+- [x] Database connection pooling
+- [x] Animation performance
+- [x] Express / Fastify throughput
+- [x] CI pipeline speed
+- [x] Kafka performance tuning
