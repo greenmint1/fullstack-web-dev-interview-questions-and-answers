@@ -271,7 +271,7 @@ These files exist in `docs/` but have no content yet.
 - [ ] Podman
 - [ ] Kustomize
 - [ ] Kubernetes operators and CRDs
-- [ ] CircleCI
+- [x] CircleCI
 - [ ] Dev containers and Codespaces
 - [ ] Chaos engineering
 - [ ] SRE (SLIs, SLOs, error budgets)
