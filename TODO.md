@@ -96,26 +96,26 @@ These files exist in `docs/` but have no content yet.
 
 ### other
 
-- [ ] LLM evaluation and evals
-- [ ] LLM observability (Langfuse, LangSmith, Helicone)
-- [ ] Tokenization and context windows
-- [ ] Hallucination detection and mitigation
-- [ ] Responsible AI and bias
-- [ ] Context engineering
-- [ ] Reasoning models and extended thinking
-- [ ] LLM caching strategies (semantic cache, prompt cache)
-- [ ] AI product UX patterns (streaming UI, generative UI)
-- [ ] Model distillation and quantization
-- [ ] Transformer architecture basics
-- [ ] Embeddings and vector math (cosine similarity)
-- [ ] Synthetic data generation
-- [ ] LLM data privacy and regulation (GDPR, EU AI Act)
-- [ ] Multilingual LLM apps
-- [ ] Prompt versioning and management
-- [ ] Testing non-deterministic AI features
-- [ ] Mixture of experts and model architectures
-- [ ] Small language models (SLMs)
-- [ ] LLM benchmarks and leaderboards
+- [x] LLM evaluation and evals
+- [x] LLM observability (Langfuse, LangSmith, Helicone)
+- [x] Tokenization and context windows
+- [x] Hallucination detection and mitigation
+- [x] Responsible AI and bias
+- [x] Context engineering
+- [x] Reasoning models and extended thinking
+- [x] LLM caching strategies (semantic cache, prompt cache)
+- [x] AI product UX patterns (streaming UI, generative UI)
+- [x] Model distillation and quantization
+- [x] Transformer architecture basics
+- [x] Embeddings and vector math (cosine similarity)
+- [x] Synthetic data generation
+- [x] LLM data privacy and regulation (GDPR, EU AI Act)
+- [x] Multilingual LLM apps
+- [x] Prompt versioning and management
+- [x] Testing non-deterministic AI features
+- [x] Mixture of experts and model architectures
+- [x] Small language models (SLMs)
+- [x] LLM benchmarks and leaderboards
 
 ### rag
 
