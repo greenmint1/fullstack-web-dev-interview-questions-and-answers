@@ -199,25 +199,18 @@ These files exist in `docs/` but have no content yet.
 - [ ] Hono
 - [ ] AdonisJS
 - [ ] Spring Boot
-- [ ] Laravel
 - [ ] tRPC
 - [ ] Ruby on Rails
 - [ ] Nitro / H3
 - [ ] Elysia
 - [ ] LoopBack
 - [ ] Gin (Go)
-- [ ] ASP.NET Core
 - [ ] Phoenix (Elixir)
 - [ ] Strapi
 
 ### languages
 
-- [ ] Java
-- [ ] C# / .NET
-- [ ] Kotlin
-- [ ] PHP
 - [ ] Elixir
-- [ ] Scala
 - [ ] Python type hints and mypy
 
 ### libs
