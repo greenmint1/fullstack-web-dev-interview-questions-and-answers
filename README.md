@@ -336,8 +336,10 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 - [Deployment Strategies](docs/devops/deployment-strategies.md)
 - [DevOps](docs/devops/devops.md)
+- [GitHub CodeQL](docs/devops/github-codeql.md)
 - [Observability](docs/devops/observability.md)
 - [Serverless DevOps](docs/devops/serverless-devops.md)
+- [SonarQube](docs/devops/sonarqube.md)
 
 </details>
 
