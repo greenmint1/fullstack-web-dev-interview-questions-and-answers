@@ -1,6 +1,6 @@
 # Full Stack Web Dev Interview Questions and Answers
 
-_Last updated: December 8, 2026_
+_Last updated: December 9, 2026_
 
 A collection of interview questions and answers for full stack web developers. Each file covers one technology or topic and has questions split into three levels: easy, moderate and advanced.
 
@@ -68,6 +68,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 #### Cloud
 
+- [Argo CD and GitOps](docs/back-end/cloud/argo-cd-and-gitops.md)
 - [Azure](docs/back-end/cloud/azure.md)
 - [Cloudflare](docs/back-end/cloud/cloudflare.md)
 - [Cloudflare Workers](docs/back-end/cloud/cloudflare-workers.md)
@@ -76,23 +77,33 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [GCP (Google Cloud)](docs/back-end/cloud/gcp.md)
 - [GitHub Actions](docs/back-end/cloud/github-actions.md)
 - [GitLab CI](docs/back-end/cloud/gitlab-ci.md)
+- [Helm](docs/back-end/cloud/helm.md)
+- [Jenkins](docs/back-end/cloud/jenkins.md)
 - [Kubernetes](docs/back-end/cloud/kubernetes.md)
 - [Netlify](docs/back-end/cloud/netlify.md)
+- [Serverless Framework and SST](docs/back-end/cloud/serverless-framework-and-sst.md)
 - [Terraform](docs/back-end/cloud/terraform.md)
 
 #### AWS
 
 - [AWS](docs/back-end/aws/aws.md)
+- [AWS API Gateway](docs/back-end/aws/aws-api-gateway.md)
+- [AWS CDK](docs/back-end/aws/aws-cdk.md)
+- [AWS CloudFormation](docs/back-end/aws/aws-cloudformation.md)
+- [AWS ECS and Fargate](docs/back-end/aws/aws-ecs-and-fargate.md)
 - [AWS EventBridge and Step Functions](docs/back-end/aws/aws-eventbridge-and-step-functions.md)
+- [AWS IAM](docs/back-end/aws/aws-iam.md)
+- [AWS Lambda and Serverless](docs/back-end/aws/aws-lambda-and-serverless.md)
 - [AWS S3](docs/back-end/aws/aws-s3.md)
 - [AWS Security](docs/back-end/aws/aws-security.md)
+- [AWS SQS and SNS](docs/back-end/aws/aws-sqs-and-sns.md)
+- [DynamoDB](docs/back-end/aws/dynamodb.md)
+- [DynamoDB DAX](docs/back-end/aws/dynamodb-dax.md)
 - [Translate AWS into Azure, GCP and Cloudflare](docs/back-end/aws/translate-aws-into-azure-gcp-cloudflare.md)
 
 #### DB
 
 - [Comparing DBs](docs/back-end/db/comparing-dbs.md)
-- [DynamoDB](docs/back-end/db/dynamodb.md)
-- [DynamoDB DAX](docs/back-end/db/dynamodb-dax.md)
 - [MongoDB](docs/back-end/db/mongodb.md)
 - [Mongoose](docs/back-end/db/mongoose.md)
 - [Prisma ORM](docs/back-end/db/prisma-orm.md)

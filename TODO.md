@@ -26,9 +26,7 @@ These files exist in `docs/` but have no content yet.
 - [ ] [mix/package-managers.md](docs/mix/package-managers.md)
 - [ ] [mix/regular-expressions.md](docs/mix/regular-expressions.md)
 - [ ] [mix/websockets.md](docs/mix/websockets.md)
-- [x] [optimization/browser-javascript.md](docs/optimization/browser-javascript.md)
 - [ ] [optimization/mongodb.md](docs/optimization/mongodb.md)
-- [x] [optimization/nextjs.md](docs/optimization/nextjs.md)
 - [ ] [optimization/nodejs.md](docs/optimization/nodejs.md)
 
 ## AI engineering
@@ -165,28 +163,11 @@ These files exist in `docs/` but have no content yet.
 
 ### cloud
 
-- [ ] AWS Lambda and serverless
-- [ ] AWS CDK
-- [ ] Serverless Framework / SST
-- [x] Cloudflare Workers
 - [ ] Vercel and Netlify
-- [ ] Helm
 - [ ] Pulumi
-- [x] Observability (Prometheus, Grafana, OpenTelemetry)
-- [x] GitLab CI
-- [x] Docker Compose
-- [ ] AWS ECS and Fargate
-- [ ] AWS API Gateway
-- [ ] AWS SQS and SNS
-- [x] AWS EventBridge and Step Functions
-- [ ] AWS IAM
-- [x] AWS S3
-- [ ] AWS CloudFormation
-- [ ] Argo CD and GitOps
 - [ ] Ansible
 - [ ] Service mesh (Istio, Linkerd)
 - [ ] Fly.io / Railway / Render
-- [ ] Jenkins
 
 ### db
 
@@ -248,7 +229,6 @@ These files exist in `docs/` but have no content yet.
 - [ ] Elixir
 - [ ] Ruby
 - [ ] Scala
-- [x] Node.js error handling
 - [ ] Node.js child processes
 - [ ] Node.js diagnostics (perf_hooks, inspector, diagnostics_channel)
 - [ ] Node.js built-in test runner
@@ -260,7 +240,6 @@ These files exist in `docs/` but have no content yet.
 - [ ] Passport.js
 - [ ] Socket.IO
 - [ ] Winston / Pino logging
-- [x] Sequelize
 - [ ] Axios
 - [ ] Joi / class-validator
 - [ ] Apollo Server
@@ -306,14 +285,11 @@ These files exist in `docs/` but have no content yet.
 - [ ] Remix / React Router v7
 - [ ] Qwik
 - [ ] Angular Signals
-- [x] Expo
 - [ ] Electron / Tauri
-- [x] Ionic
 - [ ] Preact
 - [ ] Lit
 - [ ] Alpine.js
 - [ ] htmx
-- [x] TanStack Start
 - [ ] Analog
 - [ ] Gatsby
 - [ ] Ember.js
@@ -345,7 +321,6 @@ These files exist in `docs/` but have no content yet.
 
 - [ ] Jotai
 - [ ] MobX
-- [x] React Hook Form
 - [ ] Framer Motion
 - [ ] D3.js
 - [ ] shadcn/ui and Radix
@@ -353,12 +328,9 @@ These files exist in `docs/` but have no content yet.
 - [ ] Vitest
 - [ ] Apollo Client
 - [ ] Biome
-- [x] TanStack Router
-- [x] TanStack Table
 - [ ] SWR
 - [ ] Redux-Saga
 - [ ] XState
-- [x] Formik
 - [ ] Recharts / Chart.js
 - [ ] GSAP
 - [ ] Immer
