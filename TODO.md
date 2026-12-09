@@ -353,27 +353,27 @@ These files exist in `docs/` but have no content yet.
 
 ## Optimization
 
-- [ ] PostgreSQL
-- [ ] Redis
-- [ ] Vue.js
-- [ ] Images and media
-- [ ] Bundle size
-- [ ] API performance
-- [ ] Docker images
-- [ ] Kubernetes resource tuning
-- [ ] AWS cost optimization
-- [ ] MySQL
-- [ ] Elasticsearch
-- [ ] GraphQL performance (N+1, DataLoader)
-- [ ] Critical rendering path
-- [ ] HTTP caching
-- [ ] Mobile web performance
-- [ ] React Native performance
-- [ ] Python performance
-- [ ] Serverless cold starts
-- [ ] Lighthouse and performance budgets
-- [ ] Database connection pooling
-- [ ] Animation performance
-- [ ] Express / Fastify throughput
-- [ ] CI pipeline speed
-- [ ] Kafka performance tuning
+- [x] PostgreSQL
+- [x] Redis
+- [x] Vue.js
+- [x] Images and media
+- [x] Bundle size
+- [x] API performance
+- [x] Docker images
+- [x] Kubernetes resource tuning
+- [x] AWS cost optimization
+- [x] MySQL
+- [x] Elasticsearch
+- [x] GraphQL performance (N+1, DataLoader)
+- [x] Critical rendering path
+- [x] HTTP caching
+- [x] Mobile web performance
+- [x] React Native performance
+- [x] Python performance
+- [x] Serverless cold starts
+- [x] Lighthouse and performance budgets
+- [x] Database connection pooling
+- [x] Animation performance
+- [x] Express / Fastify throughput
+- [x] CI pipeline speed
+- [x] Kafka performance tuning
