@@ -116,6 +116,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Prisma ORM](docs/back-end/db/prisma-orm.md)
 - [Redis](docs/back-end/db/redis.md)
 - [Sequelize](docs/back-end/db/sequelize.md)
+- [SQL Window Functions and CTEs](docs/back-end/db/sql-window-functions-and-ctes.md)
 - [SQL](docs/back-end/db/sql.md)
 - [SQLite](docs/back-end/db/sqlite.md)
 - [Supabase](docs/back-end/db/supabase.md)
@@ -130,13 +131,19 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 #### Languages
 
+- [Go](docs/back-end/languages/go.md)
 - [GraphQL](docs/back-end/languages/graphql.md)
-- [Python](docs/back-end/languages/python.md)
+- [gRPC and Protocol Buffers](docs/back-end/languages/grpc-and-protocol-buffers.md)
+- [Ruby](docs/back-end/languages/ruby.md)
+- [Rust](docs/back-end/languages/rust.md)
 - [Translate Node.js into Python](docs/back-end/languages/translate-nodejs-into-python.md)
 
 #### Node.js
 
 - [Node.js](docs/back-end/languages/nodejs.md)
+- [Node.js Built-in Test Runner](docs/back-end/languages/nodejs-test-runner.md)
+- [Node.js Child Processes](docs/back-end/languages/nodejs-child-processes.md)
+- [Node.js Diagnostics (perf_hooks, inspector, diagnostics_channel)](docs/back-end/languages/nodejs-diagnostics.md)
 - [Node.js Event Loop](docs/back-end/languages/nodejs-event-loop.md)
 - [Node.js Microservices](docs/back-end/languages/nodejs-microservices.md)
 - [Node.js Security](docs/back-end/languages/nodejs-security.md)
@@ -145,12 +152,22 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Node.js Error Handling](docs/back-end/other/nodejs-error-handling.md)
 - [Node.js Exception Handling](docs/back-end/other/nodejs-exception-handling.md)
 
+#### Python
+
+- [Python](docs/back-end/languages/python.md)
+- [Python asyncio](docs/back-end/languages/python-asyncio.md)
+- [Django](docs/back-end/frameworks/django.md)
+- [FastAPI](docs/back-end/frameworks/fastapi.md)
+- [Flask](docs/back-end/frameworks/flask.md)
+
 #### Frameworks
 
 - [Express.js](docs/back-end/frameworks/express-js.md)
 - [Fastify](docs/back-end/frameworks/fastify.md)
+- [Koa](docs/back-end/frameworks/koa.md)
 - [NestJS](docs/back-end/frameworks/nestjs.md)
 - [NestJS Security](docs/back-end/frameworks/nestjs-security.md)
+- [Payload CMS](docs/back-end/frameworks/payload-cms.md)
 
 #### Libs
 

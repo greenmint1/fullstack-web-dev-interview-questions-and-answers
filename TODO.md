@@ -197,11 +197,7 @@ These files exist in `docs/` but have no content yet.
 ### frameworks
 
 - [ ] Hono
-- [ ] Koa
 - [ ] AdonisJS
-- [ ] Django
-- [ ] FastAPI
-- [ ] Flask
 - [ ] Spring Boot
 - [ ] Laravel
 - [ ] tRPC
@@ -213,25 +209,15 @@ These files exist in `docs/` but have no content yet.
 - [ ] ASP.NET Core
 - [ ] Phoenix (Elixir)
 - [ ] Strapi
-- [ ] Payload CMS
 
 ### languages
 
-- [ ] Go
 - [ ] Java
 - [ ] C# / .NET
-- [ ] Rust
-- [ ] SQL window functions and CTEs
-- [ ] Python asyncio
-- [ ] gRPC and Protocol Buffers
 - [ ] Kotlin
 - [ ] PHP
 - [ ] Elixir
-- [ ] Ruby
 - [ ] Scala
-- [ ] Node.js child processes
-- [ ] Node.js diagnostics (perf_hooks, inspector, diagnostics_channel)
-- [ ] Node.js built-in test runner
 - [ ] Python type hints and mypy
 
 ### libs
