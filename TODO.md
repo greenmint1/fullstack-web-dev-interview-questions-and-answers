@@ -33,24 +33,24 @@ These files exist in `docs/` but have no content yet.
 
 ### agents
 
-- [ ] Multi-agent orchestration (supervisor, swarm, handoffs)
-- [ ] Agent memory (short-term, long-term, episodic)
-- [ ] Agent planning and reasoning (ReAct, Plan-and-Execute, Reflexion)
-- [ ] Computer use and browser agents
-- [ ] Agent-to-agent (A2A) protocol
-- [ ] Human-in-the-loop and approval flows
-- [ ] Agent sandboxing and code execution
-- [ ] Agent observability and tracing
-- [ ] Long-running and durable agents (Temporal, Inngest)
-- [ ] Agent skills and plugin systems
-- [ ] Tool design for agents (schemas, error messages)
-- [ ] Agent evaluation and benchmarks (SWE-bench, τ-bench)
-- [ ] Agent guardrails and permission models
-- [ ] Coding agents architecture
-- [ ] Voice agents
-- [ ] Agent state management and checkpoints
-- [ ] Agent cost control and budget limits
-- [ ] Subagents and context isolation
+- [x] Multi-agent orchestration (supervisor, swarm, handoffs)
+- [x] Agent memory (short-term, long-term, episodic)
+- [x] Agent planning and reasoning (ReAct, Plan-and-Execute, Reflexion)
+- [x] Computer use and browser agents
+- [x] Agent-to-agent (A2A) protocol
+- [x] Human-in-the-loop and approval flows
+- [x] Agent sandboxing and code execution
+- [x] Agent observability and tracing
+- [x] Long-running and durable agents (Temporal, Inngest)
+- [x] Agent skills and plugin systems
+- [x] Tool design for agents (schemas, error messages)
+- [x] Agent evaluation and benchmarks (SWE-bench, τ-bench)
+- [x] Agent guardrails and permission models
+- [x] Coding agents architecture
+- [x] Voice agents
+- [x] Agent state management and checkpoints
+- [x] Agent cost control and budget limits
+- [x] Subagents and context isolation
 
 ### apis
 

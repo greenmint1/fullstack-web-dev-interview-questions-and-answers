@@ -23,8 +23,26 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 #### Agents
 
+- [Agent Cost Control and Budget Limits](docs/ai-engineering/agents/agent-cost-control-and-budget-limits.md)
+- [Agent Evaluation and Benchmarks](docs/ai-engineering/agents/agent-evaluation-and-benchmarks.md)
+- [Agent Guardrails and Permission Models](docs/ai-engineering/agents/agent-guardrails-and-permission-models.md)
+- [Agent Memory](docs/ai-engineering/agents/agent-memory.md)
+- [Agent Observability and Tracing](docs/ai-engineering/agents/agent-observability-and-tracing.md)
+- [Agent Planning and Reasoning](docs/ai-engineering/agents/agent-planning-and-reasoning.md)
+- [Agent Sandboxing and Code Execution](docs/ai-engineering/agents/agent-sandboxing-and-code-execution.md)
+- [Agent Skills and Plugin Systems](docs/ai-engineering/agents/agent-skills-and-plugin-systems.md)
+- [Agent State Management and Checkpoints](docs/ai-engineering/agents/agent-state-management-and-checkpoints.md)
+- [Agent-to-Agent (A2A) Protocol](docs/ai-engineering/agents/a2a-protocol.md)
 - [AI Agent Architecture](docs/ai-engineering/agents/ai-agent-architecture.md)
+- [Coding Agents Architecture](docs/ai-engineering/agents/coding-agents-architecture.md)
+- [Computer Use and Browser Agents](docs/ai-engineering/agents/computer-use-and-browser-agents.md)
+- [Human-in-the-Loop and Approval Flows](docs/ai-engineering/agents/human-in-the-loop.md)
+- [Long-Running and Durable Agents](docs/ai-engineering/agents/long-running-and-durable-agents.md)
 - [MCP (Model Context Protocol)](docs/ai-engineering/agents/mcp.md)
+- [Multi-Agent Orchestration](docs/ai-engineering/agents/multi-agent-orchestration.md)
+- [Subagents and Context Isolation](docs/ai-engineering/agents/subagents-and-context-isolation.md)
+- [Tool Design for Agents](docs/ai-engineering/agents/tool-design-for-agents.md)
+- [Voice Agents](docs/ai-engineering/agents/voice-agents.md)
 - [WebMCP](docs/ai-engineering/agents/web-mcp.md)
 
 #### Frameworks
