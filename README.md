@@ -15,11 +15,18 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 #### APIs
 
+- [AWS Bedrock](docs/ai-engineering/apis/aws-bedrock.md)
+- [Azure OpenAI](docs/ai-engineering/apis/azure-openai.md)
 - [Chrome Built-in AI APIs](docs/ai-engineering/apis/chrome-built-in-ai-apis.md)
 - [Claude API](docs/ai-engineering/apis/claude-api.md)
+- [Cohere API (Command, Rerank)](docs/ai-engineering/apis/cohere-api.md)
 - [Gemini API](docs/ai-engineering/apis/gemini-api.md)
+- [Mistral API](docs/ai-engineering/apis/mistral-api.md)
 - [Multimodal AI](docs/ai-engineering/apis/multimodal-ai.md)
 - [OpenAI API](docs/ai-engineering/apis/openai-api.md)
+- [OpenAI Responses API](docs/ai-engineering/apis/openai-responses-api.md)
+- [OpenRouter and LLM Gateways](docs/ai-engineering/apis/openrouter-and-llm-gateways.md)
+- [xAI Grok API](docs/ai-engineering/apis/xai-grok-api.md)
 
 #### Agents
 

@@ -55,20 +55,20 @@ These files exist in `docs/` but have no content yet.
 ### apis
 
 - [ ] Anthropic Messages API: prompt caching and batching
-- [ ] AWS Bedrock
-- [ ] Azure OpenAI
+- [x] AWS Bedrock
+- [x] Azure OpenAI
 - [ ] Google Vertex AI
-- [ ] Mistral API
+- [x] Mistral API
 - [ ] Embeddings APIs
 - [ ] Speech APIs (Whisper, TTS, Realtime voice)
 - [ ] Image generation APIs
-- [ ] OpenRouter and LLM gateways
+- [x] OpenRouter and LLM gateways
 - [ ] Streaming (SSE) and handling LLM rate limits
-- [ ] OpenAI Responses API
-- [ ] xAI Grok API
+- [x] OpenAI Responses API
+- [x] xAI Grok API
 - [ ] DeepSeek API
 - [ ] Groq and Cerebras fast inference APIs
-- [ ] Cohere API (Command, Rerank)
+- [x] Cohere API (Command, Rerank)
 - [ ] Hugging Face Inference API
 - [ ] Batch APIs and async inference
 - [ ] Moderation APIs
