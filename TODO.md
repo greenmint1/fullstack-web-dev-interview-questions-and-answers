@@ -173,26 +173,26 @@ These files exist in `docs/` but have no content yet.
 
 - [ ] PostgreSQL
 - [ ] MySQL
-- [ ] Elasticsearch / OpenSearch
-- [ ] Cassandra
-- [ ] Supabase
-- [ ] Firebase / Firestore
-- [ ] Drizzle ORM
-- [ ] TypeORM
+- [x] Elasticsearch / OpenSearch
+- [x] Cassandra
+- [x] Supabase
+- [x] Firebase / Firestore
+- [x] Drizzle ORM
+- [x] TypeORM
 - [ ] Neo4j
-- [ ] Database indexing and transactions (isolation levels, MVCC)
-- [ ] SQLite
-- [ ] MariaDB
+- [x] Database indexing and transactions (isolation levels, MVCC)
+- [x] SQLite
+- [x] MariaDB
 - [ ] ClickHouse
-- [ ] CockroachDB and distributed SQL
+- [x] CockroachDB and distributed SQL
 - [ ] PlanetScale / Vitess
 - [ ] Neon (serverless Postgres)
 - [ ] TimescaleDB and time-series databases
 - [ ] Knex.js
 - [ ] Kysely
-- [ ] Database sharding and replication
-- [ ] Database migration strategies
-- [ ] MongoDB aggregation pipeline
+- [x] Database sharding and replication
+- [x] Database migration strategies
+- [x] MongoDB aggregation pipeline
 
 ### frameworks
 

@@ -103,13 +103,29 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 #### DB
 
+- [Cassandra](docs/back-end/db/cassandra.md)
+- [CockroachDB and Distributed SQL](docs/back-end/db/cockroachdb-and-distributed-sql.md)
 - [Comparing DBs](docs/back-end/db/comparing-dbs.md)
-- [MongoDB](docs/back-end/db/mongodb.md)
-- [Mongoose](docs/back-end/db/mongoose.md)
+- [Database Indexing and Transactions](docs/back-end/db/database-indexing-and-transactions.md)
+- [Database Migration Strategies](docs/back-end/db/database-migration-strategies.md)
+- [Database Sharding and Replication](docs/back-end/db/database-sharding-and-replication.md)
+- [Drizzle ORM](docs/back-end/db/drizzle-orm.md)
+- [Elasticsearch and OpenSearch](docs/back-end/db/elasticsearch-and-opensearch.md)
+- [Firebase and Firestore](docs/back-end/db/firebase-and-firestore.md)
+- [MariaDB](docs/back-end/db/mariadb.md)
 - [Prisma ORM](docs/back-end/db/prisma-orm.md)
 - [Redis](docs/back-end/db/redis.md)
 - [Sequelize](docs/back-end/db/sequelize.md)
 - [SQL](docs/back-end/db/sql.md)
+- [SQLite](docs/back-end/db/sqlite.md)
+- [Supabase](docs/back-end/db/supabase.md)
+- [TypeORM](docs/back-end/db/typeorm.md)
+
+#### MongoDB
+
+- [MongoDB](docs/back-end/db/mongodb.md)
+- [MongoDB Aggregation Pipeline](docs/back-end/db/mongodb-aggregation-pipeline.md)
+- [Mongoose](docs/back-end/db/mongoose.md)
 - [Translate MongoDB into SQL, BigQuery, Redis, Snowflake, DynamoDB, Firebase and Elasticsearch](docs/back-end/db/translate-mongodb-into-sql-bigquery-redis-snowflake-dynamodb-firebase-elasticsearch.md)
 
 #### Languages
