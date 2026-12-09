@@ -263,26 +263,26 @@ These files exist in `docs/` but have no content yet.
 
 ### libs
 
-- [ ] Jotai
-- [ ] MobX
-- [ ] Framer Motion
-- [ ] D3.js
-- [ ] shadcn/ui and Radix
-- [ ] Material UI
-- [ ] Vitest
-- [ ] Apollo Client
-- [ ] Biome
-- [ ] SWR
-- [ ] Redux-Saga
-- [ ] XState
-- [ ] Recharts / Chart.js
-- [ ] GSAP
-- [ ] Immer
-- [ ] Chakra UI
-- [ ] Ant Design
-- [ ] Babel
-- [ ] Prettier
-- [ ] Mock Service Worker (MSW)
+- [x] Jotai
+- [x] MobX
+- [x] Framer Motion
+- [x] D3.js
+- [x] shadcn/ui and Radix
+- [x] Material UI
+- [x] Vitest
+- [x] Apollo Client
+- [x] Biome
+- [x] SWR
+- [x] Redux-Saga
+- [x] XState
+- [x] Recharts / Chart.js
+- [x] GSAP
+- [x] Immer
+- [x] Chakra UI
+- [x] Ant Design
+- [x] Babel
+- [x] Prettier
+- [x] Mock Service Worker (MSW)
 
 ### other
 

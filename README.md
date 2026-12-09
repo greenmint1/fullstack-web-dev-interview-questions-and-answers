@@ -262,7 +262,15 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 #### Libs
 
+- [Babel](docs/front-end/libs/babel.md)
+- [Biome](docs/front-end/libs/biome.md)
+- [D3.js](docs/front-end/libs/d3-js.md)
 - [esbuild](docs/front-end/libs/esbuild.md)
+- [GSAP](docs/front-end/libs/gsap.md)
+- [Immer](docs/front-end/libs/immer.md)
+- [Mock Service Worker (MSW)](docs/front-end/libs/msw.md)
+- [Prettier](docs/front-end/libs/prettier.md)
+- [Recharts and Chart.js](docs/front-end/libs/recharts-chart-js.md)
 - [Rollup](docs/front-end/libs/rollup.md)
 - [RxJS](docs/front-end/libs/rxjs.md)
 - [RxJS to Natural Language](docs/front-end/libs/rxjs-to-natural-language.md)
@@ -270,7 +278,9 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Three.js](docs/front-end/libs/three-js.md)
 - [Turbopack](docs/front-end/libs/turbopack.md)
 - [Vite](docs/front-end/libs/vite.md)
+- [Vitest](docs/front-end/libs/vitest.md)
 - [Webpack](docs/front-end/libs/webpack.md)
+- [XState](docs/front-end/libs/xstate.md)
 
 #### Libs (Angular)
 
@@ -280,12 +290,22 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 #### Libs (React)
 
+- [Ant Design](docs/front-end/libs-react/ant-design.md)
+- [Apollo Client](docs/front-end/libs-react/apollo-client.md)
+- [Chakra UI](docs/front-end/libs-react/chakra-ui.md)
 - [Formik](docs/front-end/libs-react/formik.md)
+- [Framer Motion](docs/front-end/libs-react/framer-motion.md)
+- [Jotai](docs/front-end/libs-react/jotai.md)
+- [Material UI](docs/front-end/libs-react/material-ui.md)
+- [MobX](docs/front-end/libs-react/mobx.md)
 - [React Hook Form](docs/front-end/libs-react/react-hook-form.md)
 - [React Popular Libs](docs/front-end/libs-react/react-popular-libs.md)
 - [React Router DOM](docs/front-end/libs-react/react-router-dom.md)
 - [React Testing](docs/front-end/libs-react/react-testing.md)
 - [Redux Toolkit](docs/front-end/libs-react/redux-toolkit.md)
+- [Redux-Saga](docs/front-end/libs-react/redux-saga.md)
+- [shadcn/ui and Radix](docs/front-end/libs-react/shadcn-ui-and-radix.md)
+- [SWR](docs/front-end/libs-react/swr.md)
 - [Zustand](docs/front-end/libs-react/zustand.md)
 
 #### Libs (TanStack)
