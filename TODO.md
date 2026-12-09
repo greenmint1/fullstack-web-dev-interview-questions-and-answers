@@ -29,22 +29,6 @@ These files exist in `docs/` but have no content yet.
 - [ ] [optimization/mongodb.md](docs/optimization/mongodb.md)
 - [ ] [optimization/nodejs.md](docs/optimization/nodejs.md)
 
-## AI engineering
-
-### apis
-
-- [ ] Anthropic Messages API: prompt caching and batching
-- [ ] Google Vertex AI
-- [ ] Embeddings APIs
-- [ ] Speech APIs (Whisper, TTS, Realtime voice)
-- [ ] Image generation APIs
-- [ ] Streaming (SSE) and handling LLM rate limits
-- [ ] DeepSeek API
-- [ ] Groq and Cerebras fast inference APIs
-- [ ] Hugging Face Inference API
-- [ ] Batch APIs and async inference
-- [ ] Moderation APIs
-
 ## Back-end
 
 ### cloud

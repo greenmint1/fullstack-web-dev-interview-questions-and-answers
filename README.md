@@ -15,17 +15,28 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 #### APIs
 
+- [Anthropic Messages API: Prompt Caching and Batching](docs/ai-engineering/apis/anthropic-prompt-caching-and-batching.md)
 - [AWS Bedrock](docs/ai-engineering/apis/aws-bedrock.md)
 - [Azure OpenAI](docs/ai-engineering/apis/azure-openai.md)
+- [Batch APIs and Async Inference](docs/ai-engineering/apis/batch-apis-and-async-inference.md)
 - [Chrome Built-in AI APIs](docs/ai-engineering/apis/chrome-built-in-ai-apis.md)
 - [Claude API](docs/ai-engineering/apis/claude-api.md)
 - [Cohere API (Command, Rerank)](docs/ai-engineering/apis/cohere-api.md)
+- [DeepSeek API](docs/ai-engineering/apis/deepseek-api.md)
+- [Embeddings APIs](docs/ai-engineering/apis/embeddings-apis.md)
 - [Gemini API](docs/ai-engineering/apis/gemini-api.md)
+- [Google Vertex AI](docs/ai-engineering/apis/google-vertex-ai.md)
+- [Groq and Cerebras Fast Inference APIs](docs/ai-engineering/apis/groq-and-cerebras.md)
+- [Hugging Face Inference API](docs/ai-engineering/apis/hugging-face-inference-api.md)
+- [Image Generation APIs](docs/ai-engineering/apis/image-generation-apis.md)
 - [Mistral API](docs/ai-engineering/apis/mistral-api.md)
+- [Moderation APIs](docs/ai-engineering/apis/moderation-apis.md)
 - [Multimodal AI](docs/ai-engineering/apis/multimodal-ai.md)
 - [OpenAI API](docs/ai-engineering/apis/openai-api.md)
 - [OpenAI Responses API](docs/ai-engineering/apis/openai-responses-api.md)
 - [OpenRouter and LLM Gateways](docs/ai-engineering/apis/openrouter-and-llm-gateways.md)
+- [Speech APIs (Whisper, TTS, Realtime Voice)](docs/ai-engineering/apis/speech-apis.md)
+- [Streaming (SSE) and Handling LLM Rate Limits](docs/ai-engineering/apis/streaming-and-llm-rate-limits.md)
 - [xAI Grok API](docs/ai-engineering/apis/xai-grok-api.md)
 
 #### Agents
