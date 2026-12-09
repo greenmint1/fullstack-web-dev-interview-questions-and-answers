@@ -140,24 +140,24 @@ These files exist in `docs/` but have no content yet.
 
 ### tools
 
-- [ ] GitHub Copilot
-- [ ] Cursor
-- [ ] OpenAI Codex CLI
-- [ ] Gemini CLI
-- [ ] Windsurf
-- [ ] v0 / Bolt / Lovable
-- [ ] Jupyter notebooks for AI work
-- [ ] Ollama
-- [ ] AI code review tools
-- [ ] Spec-driven development with AI
-- [ ] Aider
-- [ ] Cline / Roo Code
-- [ ] Continue.dev
-- [ ] Zed AI
-- [ ] JetBrains AI Assistant / Junie
-- [ ] Amazon Q Developer
-- [ ] Claude Desktop and MCP clients
-- [ ] AI-assisted testing tools
+- [x] GitHub Copilot
+- [x] Cursor
+- [x] OpenAI Codex CLI
+- [x] Gemini CLI
+- [x] Windsurf
+- [x] v0 / Bolt / Lovable
+- [x] Jupyter notebooks for AI work
+- [x] Ollama
+- [x] AI code review tools
+- [x] Spec-driven development with AI
+- [x] Aider
+- [x] Cline / Roo Code
+- [x] Continue.dev
+- [x] Zed AI
+- [x] JetBrains AI Assistant / Junie
+- [x] Amazon Q Developer
+- [x] Claude Desktop and MCP clients
+- [x] AI-assisted testing tools
 
 ## Back-end
 

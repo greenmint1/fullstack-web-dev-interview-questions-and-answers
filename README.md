@@ -61,9 +61,27 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 #### Tools
 
+- [AI-Assisted Testing Tools](docs/ai-engineering/tools/ai-assisted-testing-tools.md)
+- [AI Code Review Tools](docs/ai-engineering/tools/ai-code-review-tools.md)
 - [AI Workflow and Developer Experience](docs/ai-engineering/tools/ai-workflow-and-developer-experience.md)
+- [Aider](docs/ai-engineering/tools/aider.md)
+- [Amazon Q Developer](docs/ai-engineering/tools/amazon-q-developer.md)
 - [Antigravity CLI (agy)](docs/ai-engineering/tools/antigravity-cli.md)
 - [Claude Code](docs/ai-engineering/tools/claude-code.md)
+- [Claude Desktop and MCP Clients](docs/ai-engineering/tools/claude-desktop-and-mcp-clients.md)
+- [Cline and Roo Code](docs/ai-engineering/tools/cline-and-roo-code.md)
+- [Continue.dev](docs/ai-engineering/tools/continue-dev.md)
+- [Cursor](docs/ai-engineering/tools/cursor.md)
+- [Gemini CLI](docs/ai-engineering/tools/gemini-cli.md)
+- [GitHub Copilot](docs/ai-engineering/tools/github-copilot.md)
+- [JetBrains AI Assistant and Junie](docs/ai-engineering/tools/jetbrains-ai-assistant-and-junie.md)
+- [Jupyter Notebooks for AI Work](docs/ai-engineering/tools/jupyter-notebooks-for-ai.md)
+- [Ollama](docs/ai-engineering/tools/ollama.md)
+- [OpenAI Codex CLI](docs/ai-engineering/tools/openai-codex-cli.md)
+- [Spec-Driven Development with AI](docs/ai-engineering/tools/spec-driven-development-with-ai.md)
+- [v0, Bolt and Lovable](docs/ai-engineering/tools/v0-bolt-lovable.md)
+- [Windsurf](docs/ai-engineering/tools/windsurf.md)
+- [Zed AI](docs/ai-engineering/tools/zed-ai.md)
 
 #### Other
 
