@@ -35,6 +35,20 @@ These files exist in `docs/` but have no content yet.
 
 - [ ] Service mesh (Istio, Linkerd)
 - [ ] Fly.io / Railway / Render
+- [ ] AWS RDS and Aurora
+- [ ] AWS CloudFront
+- [ ] AWS Route 53
+- [ ] AWS VPC and networking
+- [ ] AWS EC2 and Auto Scaling
+- [ ] AWS EKS
+- [ ] AWS Cognito
+- [ ] AWS CloudWatch and X-Ray
+- [ ] AWS Kinesis
+- [ ] AWS AppSync and Amplify
+- [ ] Azure Functions
+- [ ] Google Cloud Run
+- [ ] Cloudflare D1, R2 and KV
+- [ ] Cloudflare Durable Objects
 
 ### db
 
@@ -47,6 +61,24 @@ These files exist in `docs/` but have no content yet.
 - [ ] TimescaleDB and time-series databases
 - [ ] Knex.js
 - [ ] Kysely
+- [ ] Snowflake
+- [ ] BigQuery
+- [ ] DuckDB
+- [ ] Amazon Redshift
+- [ ] Azure Cosmos DB
+- [ ] ScyllaDB
+- [ ] CouchDB and PouchDB
+- [ ] SurrealDB
+- [ ] Turso and libSQL
+- [ ] Memcached
+- [ ] Valkey
+- [ ] InfluxDB
+- [ ] Meilisearch and Typesense
+- [ ] Algolia
+- [ ] Convex
+- [ ] MikroORM
+- [ ] Change data capture (Debezium)
+- [ ] Query plans and EXPLAIN
 
 ### frameworks
 
@@ -61,11 +93,56 @@ These files exist in `docs/` but have no content yet.
 - [ ] Gin (Go)
 - [ ] Phoenix (Elixir)
 - [ ] Strapi
+- [ ] Hapi
+- [ ] Sails.js
+- [ ] Feathers.js
+- [ ] Meteor
+- [ ] Encore.ts
+- [ ] Moleculer
+- [ ] Laravel
+- [ ] Symfony
+- [ ] ASP.NET Core
+- [ ] Quarkus
+- [ ] Micronaut
+- [ ] Ktor
+- [ ] Fiber (Go)
+- [ ] Echo (Go)
+- [ ] Axum (Rust)
+- [ ] Actix Web (Rust)
 
 ### languages
 
 - [ ] Elixir
 - [ ] Python type hints and mypy
+- [ ] Java
+- [ ] Kotlin
+- [ ] C#
+- [ ] PHP
+- [ ] Scala
+- [ ] Swift
+- [ ] Dart
+- [ ] Zig
+- [ ] Go concurrency (goroutines and channels)
+- [ ] Rust async and Tokio
+- [ ] Python packaging (uv, Poetry, pip)
+- [ ] Java virtual threads (Project Loom)
+
+### libs
+
+- [ ] ioredis
+- [ ] node-postgres (pg)
+- [ ] Better Auth
+- [ ] Auth.js (NextAuth)
+- [ ] Clerk
+- [ ] pg-boss
+- [ ] Inngest
+- [ ] Trigger.dev
+- [ ] Temporal workflows
+- [ ] OpenTelemetry JS SDK
+- [ ] Valibot and ArkType
+- [ ] Ky and Got
+- [ ] Execa and zx
+- [ ] GraphQL Yoga and Pothos
 
 ### other
 
@@ -84,6 +161,22 @@ These files exist in `docs/` but have no content yet.
 - [ ] Saga pattern and distributed transactions
 - [ ] Hexagonal architecture and DDD
 - [ ] Secrets management (Vault, AWS Secrets Manager)
+- [ ] OpenAPI and Swagger
+- [ ] JSON Schema
+- [ ] API gateway and BFF pattern
+- [ ] Circuit breakers and resilience patterns
+- [ ] Consistent hashing
+- [ ] Leader election and distributed locks
+- [ ] Transactional outbox pattern
+- [ ] Pagination strategies (offset, cursor, keyset)
+- [ ] Session management
+- [ ] Password hashing (bcrypt, scrypt, Argon2)
+- [ ] Geospatial data and queries
+- [ ] Audit logging
+- [ ] PDF generation
+- [ ] Twelve-factor app
+- [ ] Graceful shutdown and health checks
+- [ ] Notification system design (email, SMS, push)
 
 ## Front-end
 
@@ -91,3 +184,131 @@ These files exist in `docs/` but have no content yet.
 
 - [ ] Svelte / SvelteKit
 - [ ] SolidJS
+- [ ] jQuery
+- [ ] Backbone.js
+- [ ] Stencil
+- [ ] Marko
+- [ ] Fresh (Deno)
+- [ ] Waku
+- [ ] RedwoodJS
+- [ ] NativeScript
+- [ ] Inertia.js
+- [ ] Eleventy (11ty)
+
+### libs
+
+- [ ] Pinia
+- [ ] Vue Router
+- [ ] VueUse
+- [ ] Valtio
+- [ ] Nanostores
+- [ ] Mantine
+- [ ] Headless UI
+- [ ] React Aria
+- [ ] Bootstrap
+- [ ] Leaflet and Mapbox GL
+- [ ] ECharts
+- [ ] AG Grid
+- [ ] Tiptap and ProseMirror
+- [ ] Monaco Editor and CodeMirror
+
+### other
+
+- [ ] Content Security Policy and Trusted Types
+- [ ] Subresource Integrity
+- [ ] WebAuthn and passkeys
+- [ ] Web Payments API
+- [ ] Broadcast Channel and cross-tab communication
+- [ ] Popover API and the dialog element
+- [ ] Navigation API
+- [ ] Speculation Rules API
+- [ ] Web Animations API
+- [ ] Resize and Mutation Observer
+- [ ] Keyboard navigation and focus management
+- [ ] ARIA patterns and widgets
+- [ ] CSS architecture (BEM, ITCSS, utility-first)
+- [ ] Rich text editing and contenteditable
+- [ ] Visual regression testing (Chromatic, Percy)
+- [ ] Touch, pointer and gesture events
+
+## AI engineering
+
+- [ ] Langfuse
+- [ ] Arize Phoenix
+- [ ] Promptfoo
+- [ ] DeepEval
+- [ ] Milvus
+- [ ] LanceDB
+- [ ] MongoDB Atlas Vector Search
+- [ ] Redis vector search
+- [ ] Firebase Genkit
+- [ ] BAML
+- [ ] CopilotKit and AG-UI protocol
+- [ ] assistant-ui
+- [ ] Streamlit and Gradio
+- [ ] Browser Use and Stagehand
+- [ ] Letta (MemGPT)
+- [ ] Replicate
+- [ ] Together AI and Fireworks AI
+- [ ] Perplexity Sonar API
+- [ ] AWS SageMaker
+- [ ] Transformers.js and ONNX Runtime Web
+- [ ] WebLLM
+- [ ] llama.cpp and GGUF
+- [ ] LoRA, QLoRA and PEFT
+- [ ] RLHF, DPO and preference tuning
+- [ ] Speculative decoding and inference optimization
+- [ ] Text-to-SQL
+
+## DevOps
+
+- [ ] Prometheus
+- [ ] Grafana
+- [ ] ELK stack and Loki
+- [ ] Datadog
+- [ ] Sentry
+- [ ] OpenTelemetry Collector
+- [ ] Podman
+- [ ] Kustomize
+- [ ] Kubernetes operators and CRDs
+- [ ] CircleCI
+- [ ] Dev containers and Codespaces
+- [ ] Chaos engineering
+- [ ] SRE (SLIs, SLOs, error budgets)
+- [ ] Dependabot and Renovate
+
+## Mix
+
+- [ ] Selenium and WebdriverIO
+- [ ] Testcontainers
+- [ ] Property-based testing (fast-check)
+- [ ] Test doubles (mocks, stubs, spies, Sinon)
+- [ ] Supertest and API testing
+- [ ] Postman, Bruno and API clients
+- [ ] curl and HTTPie
+- [ ] SSH and remote servers
+- [ ] Zsh and shell customization
+- [ ] Docs-as-code (Markdown, MDX, Docusaurus)
+- [ ] Technical writing for engineers
+- [ ] Remote work and async communication
+- [ ] Salary negotiation and offers
+- [ ] Dynamic programming
+- [ ] Graph algorithms
+- [ ] Recursion and backtracking
+- [ ] Computer architecture basics (CPU, memory, caches)
+- [ ] System design case studies (URL shortener, chat, news feed)
+
+## Optimization
+
+- [ ] ORM performance and the N+1 problem
+- [ ] Third-party scripts and tag managers
+- [ ] INP and interaction responsiveness
+- [ ] Svelte
+- [ ] Go and pprof
+- [ ] JVM tuning and garbage collection
+- [ ] Cassandra
+- [ ] ClickHouse
+- [ ] SQLite
+- [ ] Electron
+- [ ] Vite and webpack build speed
+- [ ] Flutter
