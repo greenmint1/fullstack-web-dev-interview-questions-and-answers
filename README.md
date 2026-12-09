@@ -176,41 +176,6 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 <details>
 <summary><h3>Back End</h3></summary>
 
-#### Cloud
-
-- [Argo CD and GitOps](docs/back-end/cloud/argo-cd-and-gitops.md)
-- [Azure](docs/back-end/cloud/azure.md)
-- [Cloudflare](docs/back-end/cloud/cloudflare.md)
-- [Cloudflare Workers](docs/back-end/cloud/cloudflare-workers.md)
-- [Docker](docs/back-end/cloud/docker.md)
-- [Docker Compose](docs/back-end/cloud/docker-compose.md)
-- [GCP (Google Cloud)](docs/back-end/cloud/gcp.md)
-- [GitHub Actions](docs/back-end/cloud/github-actions.md)
-- [GitLab CI](docs/back-end/cloud/gitlab-ci.md)
-- [Helm](docs/back-end/cloud/helm.md)
-- [Jenkins](docs/back-end/cloud/jenkins.md)
-- [Kubernetes](docs/back-end/cloud/kubernetes.md)
-- [Netlify](docs/back-end/cloud/netlify.md)
-- [Serverless Framework and SST](docs/back-end/cloud/serverless-framework-and-sst.md)
-- [Terraform](docs/back-end/cloud/terraform.md)
-
-#### AWS
-
-- [AWS](docs/back-end/aws/aws.md)
-- [AWS API Gateway](docs/back-end/aws/aws-api-gateway.md)
-- [AWS CDK](docs/back-end/aws/aws-cdk.md)
-- [AWS CloudFormation](docs/back-end/aws/aws-cloudformation.md)
-- [AWS ECS and Fargate](docs/back-end/aws/aws-ecs-and-fargate.md)
-- [AWS EventBridge and Step Functions](docs/back-end/aws/aws-eventbridge-and-step-functions.md)
-- [AWS IAM](docs/back-end/aws/aws-iam.md)
-- [AWS Lambda and Serverless](docs/back-end/aws/aws-lambda-and-serverless.md)
-- [AWS S3](docs/back-end/aws/aws-s3.md)
-- [AWS Security](docs/back-end/aws/aws-security.md)
-- [AWS SQS and SNS](docs/back-end/aws/aws-sqs-and-sns.md)
-- [DynamoDB](docs/back-end/aws/dynamodb.md)
-- [DynamoDB DAX](docs/back-end/aws/dynamodb-dax.md)
-- [Translate AWS into Azure, GCP and Cloudflare](docs/back-end/aws/translate-aws-into-azure-gcp-cloudflare.md)
-
 #### DB
 
 - [Cassandra](docs/back-end/db/cassandra.md)
@@ -312,6 +277,48 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [RabbitMQ](docs/back-end/other/rabbitmq.md)
 - [Security](docs/back-end/other/security.md)
 - [Virtual Machine](docs/back-end/other/virtual-machine.md)
+
+</details>
+
+---
+
+<details>
+<summary><h3>Cloud</h3></summary>
+
+#### AWS
+
+- [AWS](docs/cloud/aws/aws.md)
+- [AWS API Gateway](docs/cloud/aws/aws-api-gateway.md)
+- [AWS CDK](docs/cloud/aws/aws-cdk.md)
+- [AWS CloudFormation](docs/cloud/aws/aws-cloudformation.md)
+- [AWS ECS and Fargate](docs/cloud/aws/aws-ecs-and-fargate.md)
+- [AWS EventBridge and Step Functions](docs/cloud/aws/aws-eventbridge-and-step-functions.md)
+- [AWS IAM](docs/cloud/aws/aws-iam.md)
+- [AWS Lambda and Serverless](docs/cloud/aws/aws-lambda-and-serverless.md)
+- [AWS S3](docs/cloud/aws/aws-s3.md)
+- [AWS Security](docs/cloud/aws/aws-security.md)
+- [AWS SQS and SNS](docs/cloud/aws/aws-sqs-and-sns.md)
+- [DynamoDB](docs/cloud/aws/dynamodb.md)
+- [DynamoDB DAX](docs/cloud/aws/dynamodb-dax.md)
+- [Translate AWS into Azure, GCP and Cloudflare](docs/cloud/aws/translate-aws-into-azure-gcp-cloudflare.md)
+
+#### Other
+
+- [Argo CD and GitOps](docs/cloud/other/argo-cd-and-gitops.md)
+- [Azure](docs/cloud/other/azure.md)
+- [Cloudflare](docs/cloud/other/cloudflare.md)
+- [Cloudflare Workers](docs/cloud/other/cloudflare-workers.md)
+- [Docker](docs/cloud/other/docker.md)
+- [Docker Compose](docs/cloud/other/docker-compose.md)
+- [GCP (Google Cloud)](docs/cloud/other/gcp.md)
+- [GitHub Actions](docs/cloud/other/github-actions.md)
+- [GitLab CI](docs/cloud/other/gitlab-ci.md)
+- [Helm](docs/cloud/other/helm.md)
+- [Jenkins](docs/cloud/other/jenkins.md)
+- [Kubernetes](docs/cloud/other/kubernetes.md)
+- [Netlify](docs/cloud/other/netlify.md)
+- [Serverless Framework and SST](docs/cloud/other/serverless-framework-and-sst.md)
+- [Terraform](docs/cloud/other/terraform.md)
 
 </details>
 
