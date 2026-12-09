@@ -173,26 +173,13 @@ These files exist in `docs/` but have no content yet.
 
 - [ ] PostgreSQL
 - [ ] MySQL
-- [x] Elasticsearch / OpenSearch
-- [x] Cassandra
-- [x] Supabase
-- [x] Firebase / Firestore
-- [x] Drizzle ORM
-- [x] TypeORM
 - [ ] Neo4j
-- [x] Database indexing and transactions (isolation levels, MVCC)
-- [x] SQLite
-- [x] MariaDB
 - [ ] ClickHouse
-- [x] CockroachDB and distributed SQL
 - [ ] PlanetScale / Vitess
 - [ ] Neon (serverless Postgres)
 - [ ] TimescaleDB and time-series databases
 - [ ] Knex.js
 - [ ] Kysely
-- [x] Database sharding and replication
-- [x] Database migration strategies
-- [x] MongoDB aggregation pipeline
 
 ### frameworks
 
@@ -212,28 +199,6 @@ These files exist in `docs/` but have no content yet.
 
 - [ ] Elixir
 - [ ] Python type hints and mypy
-
-### libs
-
-- [x] Zod
-- [x] Passport.js
-- [x] Socket.IO
-- [x] Winston / Pino logging
-- [x] Axios
-- [x] Joi / class-validator
-- [x] Apollo Server
-- [x] node-cron / Agenda
-- [x] Sharp (image processing)
-- [x] Nodemailer
-- [x] jsonwebtoken / jose
-- [x] Multer / Busboy
-- [x] Helmet and CORS
-- [x] dotenv and config management
-- [x] Undici and native fetch
-- [x] date-fns / Day.js
-- [x] Lodash
-- [x] Puppeteer
-- [x] Commander / Yargs (CLI tools)
 
 ### other
 
