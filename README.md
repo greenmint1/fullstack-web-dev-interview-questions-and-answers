@@ -1,6 +1,6 @@
 # Full Stack Web Dev Interview Questions and Answers
 
-_Last updated: December 9, 2026_
+_Last updated: December 11, 2026_
 
 A collection of interview questions and answers for full stack web developers. Each file covers one technology or topic and has questions split into three levels: easy, moderate and advanced.
 
@@ -457,6 +457,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Jotai](docs/front-end/libs-react/jotai.md)
 - [Material UI](docs/front-end/libs-react/material-ui.md)
 - [MobX](docs/front-end/libs-react/mobx.md)
+- [nuqs](docs/front-end/libs-react/nuqs.md)
 - [React Hook Form](docs/front-end/libs-react/react-hook-form.md)
 - [React Popular Libs](docs/front-end/libs-react/react-popular-libs.md)
 - [React Router DOM](docs/front-end/libs-react/react-router-dom.md)
