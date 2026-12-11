@@ -85,7 +85,7 @@ These files exist in `docs/` but have no content yet.
 - [ ] Hono
 - [ ] AdonisJS
 - [ ] Spring Boot
-- [ ] tRPC
+- [x] tRPC
 - [ ] Ruby on Rails
 - [ ] Nitro / H3
 - [ ] Elysia
@@ -131,14 +131,14 @@ These files exist in `docs/` but have no content yet.
 
 - [ ] ioredis
 - [ ] node-postgres (pg)
-- [ ] Better Auth
+- [x] Better Auth
 - [ ] Auth.js (NextAuth)
 - [ ] Clerk
 - [ ] pg-boss
 - [ ] Inngest
 - [ ] Trigger.dev
 - [ ] Temporal workflows
-- [ ] OpenTelemetry JS SDK
+- [x] OpenTelemetry JS SDK
 - [ ] Valibot and ArkType
 - [ ] Ky and Got
 - [ ] Execa and zx
