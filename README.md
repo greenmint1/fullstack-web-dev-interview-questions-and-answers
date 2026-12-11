@@ -125,6 +125,7 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [Amazon Q Developer](docs/ai-engineering/tools/amazon-q-developer.md)
 - [Antigravity CLI (agy)](docs/ai-engineering/tools/antigravity-cli.md)
 - [Claude Code](docs/ai-engineering/tools/claude-code.md)
+- [Claude Code Skills](docs/ai-engineering/tools/claude-code-skills.md)
 - [Claude Desktop and MCP Clients](docs/ai-engineering/tools/claude-desktop-and-mcp-clients.md)
 - [Cline and Roo Code](docs/ai-engineering/tools/cline-and-roo-code.md)
 - [Continue.dev](docs/ai-engineering/tools/continue-dev.md)
