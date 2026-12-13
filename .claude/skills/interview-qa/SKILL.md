@@ -11,12 +11,13 @@ If the user asks for a different count (for example "150 easy, 150 medium and 15
 
 ## Step 1: Pick the file location and name
 
-- Place the file in the folder that best matches the technology's category. All category folders live inside `docs/`. Category folders: `docs/front-end/`, `docs/back-end/`, `docs/cloud/`, `docs/devops/`, `docs/ai-engineering/`, `docs/optimization/`, `docs/mix/`. Use `docs/mix/` only if nothing else fits. Create a new category folder only if the user asks, and always inside `docs/`.
+- Place the file in the folder that best matches the technology's category. All category folders live inside `docs/`. Category folders: `docs/front-end/`, `docs/back-end/`, `docs/cloud/`, `docs/devops/`, `docs/ai-engineering/`, `docs/optimization/`, `docs/system-design/`, `docs/mix/`. Use `docs/mix/` only if nothing else fits. Create a new category folder only if the user asks, and always inside `docs/`.
 - The folder structure must mirror the `README.md` categorization. Every `####` subcategory in the README has a matching kebab-case subfolder under its `###` category folder, for example `#### AWS` under `### Cloud` maps to `docs/cloud/aws/`, and `#### Libs` under `### Front End` maps to `docs/front-end/libs/`. Current subfolders:
   - `docs/back-end/`: `db/`, `languages/`, `frameworks/`, `libs/`, `other/`
   - `docs/cloud/`: `aws/`, `other/`
   - `docs/front-end/`: `languages/`, `frameworks/`, `libs/`, `libs-angular/`, `libs-react/`, `libs-tanstack/`, `other/`
   - `docs/ai-engineering/`: `apis/`, `agents/`, `frameworks/`, `rag/`, `tools/`, `other/`
+  - `docs/system-design/`: `back-end/`, `data-and-infrastructure/`, `front-end/`
 - If a category has subcategories, put the file in the matching subfolder, never directly in the category folder. Use `other/` only if no other subcategory fits.
 - If the README gets a new subcategory (or a category gets subcategories for the first time), create the matching subfolder, move the files listed under it there, and update their README links so the folders and the README stay in sync.
 - Name the file in lowercase kebab-case: `dynamodb.md`, `react-unit-testing.md`, `redux-toolkit.md`.

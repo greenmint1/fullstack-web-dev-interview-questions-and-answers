@@ -1,6 +1,6 @@
 # Full Stack Web Dev Interview Questions and Answers
 
-_Last updated: December 11, 2026_
+_Last updated: December 13, 2026_
 
 A collection of interview questions and answers for full stack web developers. Each file covers one technology or topic and has questions split into three levels: easy, moderate and advanced.
 
@@ -659,6 +659,54 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [SQL](docs/optimization/sql.md)
 - [TypeScript Compile and Build Performance](docs/optimization/typescript-compile-and-build-performance.md)
 - [Vue.js](docs/optimization/vuejs.md)
+
+</details>
+
+---
+
+<details>
+<summary><h3>System Design</h3></summary>
+
+#### Back End
+
+- [Authentication and Authorization (OAuth 2.0, OIDC, JWT, RBAC)](docs/system-design/back-end/authentication-and-authorization.md)
+- [Background Jobs and Schedulers](docs/system-design/back-end/background-jobs-and-schedulers.md)
+- [Go](docs/system-design/back-end/go.md)
+- [gRPC and Microservices](docs/system-design/back-end/grpc-and-microservices.md)
+- [GraphQL](docs/system-design/back-end/graphql.md)
+- [NestJS](docs/system-design/back-end/nestjs.md)
+- [Node.js](docs/system-design/back-end/nodejs.md)
+- [Python (FastAPI and Django)](docs/system-design/back-end/python-fastapi-and-django.md)
+- [REST APIs](docs/system-design/back-end/rest-apis.md)
+- [Serverless (AWS Lambda)](docs/system-design/back-end/serverless-aws-lambda.md)
+
+#### Data and Infrastructure
+
+- [AWS](docs/system-design/data-and-infrastructure/aws.md)
+- [Cassandra](docs/system-design/data-and-infrastructure/cassandra.md)
+- [CDN and Edge](docs/system-design/data-and-infrastructure/cdn-and-edge.md)
+- [Docker and Kubernetes](docs/system-design/data-and-infrastructure/docker-and-kubernetes.md)
+- [DynamoDB](docs/system-design/data-and-infrastructure/dynamodb.md)
+- [Elasticsearch](docs/system-design/data-and-infrastructure/elasticsearch.md)
+- [Kafka](docs/system-design/data-and-infrastructure/kafka.md)
+- [Message Queues (RabbitMQ, SQS, BullMQ)](docs/system-design/data-and-infrastructure/message-queues-rabbitmq-sqs-bullmq.md)
+- [MongoDB](docs/system-design/data-and-infrastructure/mongodb.md)
+- [Observability (OpenTelemetry, Prometheus)](docs/system-design/data-and-infrastructure/observability.md)
+- [Redis](docs/system-design/data-and-infrastructure/redis.md)
+- [SQL](docs/system-design/data-and-infrastructure/sql.md)
+
+#### Front End
+
+- [Angular](docs/system-design/front-end/angular.md)
+- [Design Systems and Component Libraries](docs/system-design/front-end/design-systems-and-component-libraries.md)
+- [Micro-frontends (Module Federation)](docs/system-design/front-end/micro-frontends.md)
+- [Next.js](docs/system-design/front-end/nextjs.md)
+- [PWA and Service Workers](docs/system-design/front-end/pwa-and-service-workers.md)
+- [React](docs/system-design/front-end/react.md)
+- [React Native](docs/system-design/front-end/react-native.md)
+- [Real-time UIs (WebSockets, SSE, WebRTC)](docs/system-design/front-end/real-time-uis.md)
+- [State Management (Redux, Zustand, TanStack Query)](docs/system-design/front-end/state-management.md)
+- [Vue.js and Nuxt](docs/system-design/front-end/vuejs-and-nuxt.md)
 
 </details>
 
