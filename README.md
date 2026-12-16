@@ -1,6 +1,6 @@
 # Full Stack Web Dev Interview Questions and Answers
 
-_Last updated: December 13, 2026_
+_Last updated: December 16, 2026_
 
 A collection of interview questions and answers for full stack web developers. Each file covers one technology or topic and has questions split into three levels: easy, moderate and advanced.
 
@@ -311,6 +311,16 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [DynamoDB](docs/cloud/aws/dynamodb.md)
 - [DynamoDB DAX](docs/cloud/aws/dynamodb-dax.md)
 - [Translate AWS into Azure, GCP and Cloudflare](docs/cloud/aws/translate-aws-into-azure-gcp-cloudflare.md)
+
+#### Databricks
+
+- [Apache Spark on Databricks](docs/cloud/databricks/spark-on-databricks.md)
+- [Databricks AI/BI Dashboards and Genie](docs/cloud/databricks/databricks-dashboards.md)
+- [Databricks Data Pipelines (Lakeflow)](docs/cloud/databricks/databricks-pipelines.md)
+- [Databricks SQL and Platform](docs/cloud/databricks/databricks-sql-and-platform.md)
+- [Delta Lake](docs/cloud/databricks/delta-lake.md)
+- [LLMs on Databricks (Mosaic AI)](docs/cloud/databricks/databricks-llms.md)
+- [Unity Catalog and Data Governance](docs/cloud/databricks/unity-catalog.md)
 
 #### Other
 
