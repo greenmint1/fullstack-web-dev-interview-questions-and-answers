@@ -1,8 +1,8 @@
 # React Interview Questions and Answers
 
-_Last updated: October 28, 2026_
+_Last updated: December 22, 2026_
 
-450 React interview questions with answers, split into three levels: 150 easy, 150 moderate and 150 advanced. The answers are based on React 19 (including the 19.1 and 19.2 releases), so they use the current APIs: `createRoot`, hooks, Actions, `use`, `ref` as a prop, Server Components, the React Compiler and so on. Code examples are included where they help.
+450 React interview questions with answers, split into three levels: 150 easy, 150 moderate and 150 advanced. The answers are based on React 19 (including the 19.1 and 19.2 releases), so they use the current APIs: `createRoot`, hooks, Actions, `use`, `ref` as a prop, Server Components, the React Compiler and so on. Code examples are included where they help and are written in TypeScript (`.tsx`).
 
 If you spot a mistake or something that is out of date, feel free to open an issue or a pull request.
 
@@ -504,7 +504,7 @@ At the time of writing it is React 19. React 19.0 came out in December 2024, and
 
 JSX is a syntax extension for JavaScript that looks like HTML. It lets you write markup inside your JavaScript code.
 
-```jsx
+```tsx
 function Greeting() {
   const name = "Anna";
   return <h1>Hello, {name}!</h1>;
@@ -517,7 +517,7 @@ Browsers don't understand JSX, so a compiler like Babel, SWC or esbuild turns it
 
 No. JSX is just a nicer way to write calls to create elements. You could write the same thing without it:
 
-```jsx
+```tsx
 import { createElement } from "react";
 
 function Greeting() {
@@ -531,7 +531,7 @@ In practice almost everyone uses JSX because it is much easier to read.
 
 With the modern JSX transform (React 17 and later), this:
 
-```jsx
+```tsx
 const el = <h1 className="title">Hi</h1>;
 ```
 
@@ -552,7 +552,7 @@ The old JSX transform turned JSX into `React.createElement(...)`, so `React` had
 
 A component is a JavaScript function that returns markup (JSX). It's a reusable piece of UI that can have its own logic and state.
 
-```jsx
+```tsx
 function Button() {
   return <button>Click me</button>;
 }
@@ -571,9 +571,9 @@ function App() {
 
 Class components are ES6 classes that extend `React.Component` and use lifecycle methods like `componentDidMount`. Function components are plain functions and use hooks for state and side effects.
 
-```jsx
+```tsx
 // Class component
-class Counter extends React.Component {
+class Counter extends React.Component<{}, { count: number }> {
   state = { count: 0 };
   render() {
     return (
@@ -597,7 +597,7 @@ For new code you should use function components. They are shorter, easier to reu
 
 Write a function whose name starts with a capital letter and return JSX from it.
 
-```jsx
+```tsx
 export default function ProfileCard() {
   return (
     <div className="card">
@@ -614,8 +614,13 @@ You can also use an arrow function: `const ProfileCard = () => <div>...</div>;`
 
 Props (short for properties) are the inputs of a component. A parent passes them to a child, similar to HTML attributes.
 
-```jsx
-function Avatar({ name, size }) {
+```tsx
+type AvatarProps = {
+  name: string;
+  size: number;
+};
+
+function Avatar({ name, size }: AvatarProps) {
   return <img src={`/img/${name}.png`} width={size} alt={name} />;
 }
 
@@ -630,8 +635,8 @@ Props can be any JavaScript value: strings, numbers, objects, arrays, functions 
 
 No. Props are read-only. A component should never modify the props it receives. If something needs to change over time, it should be state, either in the component itself or in a parent that passes a new value down.
 
-```jsx
-function Price({ amount }) {
+```tsx
+function Price({ amount }: { amount: number }) {
   amount = amount * 2; // don't do this
   return <span>{amount}</span>;
 }
@@ -643,7 +648,7 @@ If you need a different value, create a new variable: `const doubled = amount * 
 
 State is data that belongs to a component and can change over time. When state changes, React renders the component again so the screen shows the new value.
 
-```jsx
+```tsx
 import { useState } from "react";
 
 function Counter() {
@@ -670,7 +675,7 @@ A common pattern is that one component holds a value in state and passes it to i
 
 `useState` is a hook that adds a state variable to a function component. It returns an array with two items: the current value and a function to update it.
 
-```jsx
+```tsx
 const [name, setName] = useState("");
 ```
 
@@ -680,7 +685,7 @@ The argument is the initial value. It's only used on the first render. When you 
 
 React doesn't watch your variables. It only knows something changed when you call the setter function. If you mutate state directly, React won't re-render, and even if something else causes a render, you can get bugs because the old and new values are the same object.
 
-```jsx
+```tsx
 // Wrong
 user.name = "Bob";
 setUser(user); // same object, React may skip the update
@@ -693,7 +698,7 @@ setUser({ ...user, name: "Bob" });
 
 Pass a function to the setter. React calls it with the latest state value.
 
-```jsx
+```tsx
 setCount((prev) => prev + 1);
 ```
 
@@ -713,7 +718,7 @@ Reconciliation is the process React uses to compare the new element tree with th
 
 A React element is a plain object that describes what you want to see on the screen. JSX creates elements.
 
-```jsx
+```tsx
 const element = <h1 className="title">Hello</h1>;
 // roughly: { type: "h1", props: { className: "title", children: "Hello" }, ... }
 ```
@@ -724,7 +729,7 @@ Elements are immutable. Once created you don't change them; React creates new on
 
 A component is a function (or class) that returns elements. An element is the object that comes out of it, describing one piece of UI.
 
-```jsx
+```tsx
 function Hello() {
   // component
   return <p>Hi</p>; // <p>Hi</p> is an element
@@ -739,11 +744,11 @@ Think of a component as a recipe and an element as one description that the reci
 
 Use `createRoot` from `react-dom/client` and call `render` on it.
 
-```jsx
+```tsx
 import { createRoot } from "react-dom/client";
 import App from "./App";
 
-const root = createRoot(document.getElementById("root"));
+const root = createRoot(document.getElementById("root")!);
 root.render(<App />);
 ```
 
@@ -757,7 +762,7 @@ It's a normal DOM node in your HTML file, usually `<div id="root"></div>`, where
 
 A component has to return a single parent element. If you don't want to add an extra `<div>` to the DOM, wrap the elements in a Fragment.
 
-```jsx
+```tsx
 function Columns() {
   return (
     <>
@@ -774,10 +779,12 @@ function Columns() {
 
 When you need to pass a `key`, for example when rendering a list where each item returns several elements. The short syntax doesn't accept props.
 
-```jsx
+```tsx
 import { Fragment } from "react";
 
-function Glossary({ items }) {
+type GlossaryItem = { id: string; term: string; description: string };
+
+function Glossary({ items }: { items: GlossaryItem[] }) {
   return (
     <dl>
       {items.map((item) => (
@@ -795,8 +802,10 @@ function Glossary({ items }) {
 
 Use `map` to turn an array of data into an array of elements. Give each item a `key`.
 
-```jsx
-function TodoList({ todos }) {
+```tsx
+type Todo = { id: number; title: string };
+
+function TodoList({ todos }: { todos: Todo[] }) {
   return (
     <ul>
       {todos.map((todo) => (
@@ -823,15 +832,15 @@ Using the index is OK only when the list is static and never reordered or filter
 
 You use normal JavaScript: `if`, the ternary operator, or `&&`.
 
-```jsx
-function Status({ isOnline }) {
+```tsx
+function Status({ isOnline }: { isOnline: boolean }) {
   if (!isOnline) {
     return <p>Offline</p>;
   }
   return <p>Online</p>;
 }
 
-function Message({ unread }) {
+function Message({ unread }: { unread: number }) {
   return (
     <div>
       {unread > 0 ? (
@@ -848,7 +857,7 @@ function Message({ unread }) {
 
 If `count` is `0`, the expression evaluates to `0`, and React renders the number `0` on the screen. `false`, `null` and `undefined` render nothing, but numbers do render.
 
-```jsx
+```tsx
 // Shows "0" when count is 0
 {
   count && <Badge count={count} />;
@@ -864,7 +873,7 @@ If `count` is `0`, the expression evaluates to `0`, and React renders the number
 
 Pass a function to an event prop written in camelCase, like `onClick` or `onChange`.
 
-```jsx
+```tsx
 function SaveButton() {
   function handleClick() {
     alert("Saved!");
@@ -883,8 +892,15 @@ React wraps the browser's native event in its own object called a SyntheticEvent
 
 Wrap the call in an arrow function.
 
-```jsx
-function List({ items, onDelete }) {
+```tsx
+type Item = { id: number; name: string };
+
+type ListProps = {
+  items: Item[];
+  onDelete: (id: number) => void;
+};
+
+function List({ items, onDelete }: ListProps) {
   return items.map((item) => (
     <button key={item.id} onClick={() => onDelete(item.id)}>
       Delete {item.name}
@@ -897,9 +913,9 @@ function List({ items, onDelete }) {
 
 Call `e.preventDefault()` in the handler. Returning `false` doesn't work in React.
 
-```jsx
+```tsx
 function SearchForm() {
-  function handleSubmit(e) {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); // stop the page reload
     // do the search
   }
@@ -916,8 +932,8 @@ function SearchForm() {
 
 `children` holds whatever you put between the opening and closing tag of a component. It lets you build wrapper components.
 
-```jsx
-function Card({ children }) {
+```tsx
+function Card({ children }: { children: React.ReactNode }) {
   return <div className="card">{children}</div>;
 }
 
@@ -941,7 +957,7 @@ There are several common options:
 - CSS-in-JS libraries (styled-components, Emotion), though runtime CSS-in-JS doesn't work well with Server Components
 - Inline styles with the `style` prop for small dynamic values
 
-```jsx
+```tsx
 import "./Button.css";
 
 function Button() {
@@ -957,8 +973,8 @@ JSX is JavaScript, and `class` is a reserved word in JavaScript. JSX also follow
 
 Pass an object to the `style` prop. Property names are camelCase and values are usually strings. Numbers are treated as pixels for most properties.
 
-```jsx
-function Box({ color }) {
+```tsx
+function Box({ color }: { color: string }) {
   return (
     <div style={{ backgroundColor: color, padding: 16, fontSize: "1.2rem" }}>
       Hello
@@ -973,7 +989,7 @@ The double braces are just a JavaScript object inside a JSX expression.
 
 A controlled component is a form input whose value comes from React state. Every change goes through an `onChange` handler that updates the state.
 
-```jsx
+```tsx
 function NameInput() {
   const [name, setName] = useState("");
   return <input value={name} onChange={(e) => setName(e.target.value)} />;
@@ -986,11 +1002,11 @@ React state is the single source of truth, so you can validate, format or reset 
 
 An uncontrolled input keeps its own value in the DOM. React doesn't track every keystroke. You set a starting value with `defaultValue` and read the value when you need it, for example on submit.
 
-```jsx
+```tsx
 function SignupForm() {
-  function handleSubmit(e) {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const formData = new FormData(e.target);
+    const formData = new FormData(e.currentTarget);
     console.log(formData.get("email"));
   }
   return (
@@ -1008,7 +1024,7 @@ Uncontrolled inputs are simpler and work well with React 19 form actions.
 
 The most common way is a controlled input: keep the value in state and update it in `onChange`.
 
-```jsx
+```tsx
 function Search() {
   const [query, setQuery] = useState("");
   return (
@@ -1024,7 +1040,7 @@ function Search() {
 
 For checkboxes use `checked` instead of `value`. For `<select>`, put `value` on the `<select>` itself, not `selected` on an `<option>`.
 
-```jsx
+```tsx
 function Settings() {
   const [agree, setAgree] = useState(false);
   const [color, setColor] = useState("red");
@@ -1049,7 +1065,7 @@ function Settings() {
 
 `useEffect` lets you run code after React has updated the screen. You use it to sync your component with something outside React: a network request, a subscription, a timer, or a browser API.
 
-```jsx
+```tsx
 useEffect(() => {
   document.body.style.overflow = isOpen ? "hidden" : "";
 }, [isOpen]);
@@ -1061,7 +1077,7 @@ The first argument is the effect function, the second is the dependency array.
 
 React runs the effect after the first render and then again only when one of the values in the array has changed since the last render. React compares each value with `Object.is`.
 
-```jsx
+```tsx
 useEffect(() => {
   fetchUser(userId);
 }, [userId]); // re-run when userId changes
@@ -1073,7 +1089,7 @@ You should list every reactive value (props, state, and values computed from the
 
 If the effect returns a function, React calls it before running the effect again and when the component is removed from the screen. You use it to undo what the effect did.
 
-```jsx
+```tsx
 useEffect(() => {
   const id = setInterval(() => setSeconds((s) => s + 1), 1000);
   return () => clearInterval(id);
@@ -1084,15 +1100,17 @@ Without cleanup you can get memory leaks, duplicate subscriptions or timers that
 
 ### 47: How do you fetch data with `useEffect`?
 
-```jsx
-function User({ id }) {
-  const [user, setUser] = useState(null);
+```tsx
+type User = { id: number; name: string };
+
+function User({ id }: { id: number }) {
+  const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
     let ignore = false;
     fetch(`/api/users/${id}`)
       .then((res) => res.json())
-      .then((data) => {
+      .then((data: User) => {
         if (!ignore) setUser(data);
       });
     return () => {
@@ -1126,7 +1144,7 @@ No. Hooks only work in function components and custom hooks. If you need hook-ba
 
 `useRef` gives you an object with a `current` property that keeps its value between renders. Changing `ref.current` does not cause a re-render.
 
-```jsx
+```tsx
 const countRef = useRef(0);
 countRef.current += 1; // no re-render
 ```
@@ -1137,14 +1155,14 @@ Common uses are holding a DOM node, a timer ID, or any value you need to keep bu
 
 Create a ref and pass it to the `ref` attribute of the element. After React puts the element on the page, `ref.current` points to the DOM node.
 
-```jsx
+```tsx
 function SearchBox() {
-  const inputRef = useRef(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   return (
     <>
       <input ref={inputRef} />
-      <button onClick={() => inputRef.current.focus()}>Focus</button>
+      <button onClick={() => inputRef.current?.focus()}>Focus</button>
     </>
   );
 }
@@ -1164,7 +1182,7 @@ Don't read or write `ref.current` during rendering (except for lazy initializati
 
 When two components need the same data, you move the state to their closest common parent and pass it down as props, along with functions to change it.
 
-```jsx
+```tsx
 function Parent() {
   const [value, setValue] = useState("");
   return (
@@ -1182,7 +1200,7 @@ Now both children always show the same value.
 
 Prop drilling is when you pass props through several layers of components that don't use them, only to get the data to a deeply nested child.
 
-```jsx
+```tsx
 <App user={user}>
   <Layout user={user}>
     <Sidebar user={user}>
@@ -1197,13 +1215,15 @@ Context lets a parent component make a value available to all components below i
 
 ### 57: How do you create and use Context?
 
-```jsx
+```tsx
 import { createContext, useContext, useState } from "react";
 
-const ThemeContext = createContext("light");
+type Theme = "light" | "dark";
+
+const ThemeContext = createContext<Theme>("light");
 
 function App() {
-  const [theme, setTheme] = useState("dark");
+  const [theme, setTheme] = useState<Theme>("dark");
   return (
     <ThemeContext value={theme}>
       <Toolbar />
@@ -1223,8 +1243,18 @@ In React 19 you can render `<ThemeContext>` directly as the provider. Before Rea
 
 Use default values in destructuring.
 
-```jsx
-function Button({ size = "medium", variant = "primary", children }) {
+```tsx
+type ButtonProps = {
+  size?: "small" | "medium" | "large";
+  variant?: "primary" | "secondary";
+  children: React.ReactNode;
+};
+
+function Button({
+  size = "medium",
+  variant = "primary",
+  children,
+}: ButtonProps) {
   return <button className={`${size} ${variant}`}>{children}</button>;
 }
 ```
@@ -1250,15 +1280,15 @@ function Button({ label, onClick }: ButtonProps) {
 
 Same as any other prop. This is how a child tells its parent that something happened.
 
-```jsx
+```tsx
 function Parent() {
-  function handleSelect(item) {
+  function handleSelect(item: string) {
     console.log("Selected", item);
   }
   return <ItemList onSelect={handleSelect} />;
 }
 
-function ItemList({ onSelect }) {
+function ItemList({ onSelect }: { onSelect: (item: string) => void }) {
   return <button onClick={() => onSelect("apple")}>Apple</button>;
 }
 ```
@@ -1273,8 +1303,8 @@ Data flows one way: from parent to child through props. A child can't change the
 
 `<StrictMode>` is a component that turns on extra checks in development. It doesn't render anything visible and has no effect in production.
 
-```jsx
-createRoot(document.getElementById("root")).render(
+```tsx
+createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />
   </StrictMode>,
@@ -1317,8 +1347,8 @@ A framework is built on top of React and gives you things React itself doesn't: 
 
 Use `dangerouslySetInnerHTML`. The name is long on purpose because it can open your app to XSS attacks if the HTML comes from users.
 
-```jsx
-function Article({ html }) {
+```tsx
+function Article({ html }: { html: string }) {
   return <div dangerouslySetInnerHTML={{ __html: html }} />;
 }
 ```
@@ -1329,7 +1359,7 @@ Only use it with HTML you trust or have sanitized, for example with DOMPurify.
 
 Inside JSX use curly braces with a JavaScript block comment.
 
-```jsx
+```tsx
 return (
   <div>
     {/* This is a comment */}
@@ -1342,8 +1372,8 @@ return (
 
 Put them in curly braces. Any expression works: variables, function calls, math, ternaries.
 
-```jsx
-const user = { first: "Ann", last: "Lee" };
+```tsx
+const user = { first: "Ann", last: "Lee", isAdmin: false };
 
 <p>
   {user.first} {user.last} is {2026 - 1990} years old.
@@ -1357,8 +1387,8 @@ Statements like `if` and `for` can't go inside JSX directly. Use them before the
 
 Yes. Returning `null` means the component renders nothing.
 
-```jsx
-function Warning({ show }) {
+```tsx
+function Warning({ show }: { show: boolean }) {
   if (!show) return null;
   return <div className="warning">Careful!</div>;
 }
@@ -1379,8 +1409,13 @@ Plain objects can't be rendered. You get the error "Objects are not valid as a R
 
 Composition means building bigger components out of smaller ones, often by passing components or JSX as props.
 
-```jsx
-function Layout({ sidebar, children }) {
+```tsx
+type LayoutProps = {
+  sidebar: React.ReactNode;
+  children: React.ReactNode;
+};
+
+function Layout({ sidebar, children }: LayoutProps) {
   return (
     <div className="layout">
       <aside>{sidebar}</aside>
@@ -1404,7 +1439,7 @@ JSX uses the first letter to decide what you mean. Lowercase tags like `<div>` a
 
 A pure component always returns the same JSX for the same props, state and context, and doesn't change anything outside itself while rendering. It doesn't modify variables that existed before rendering, doesn't mutate props, and doesn't make network requests during render.
 
-```jsx
+```tsx
 let guest = 0;
 
 // Impure: changes an outside variable
@@ -1414,7 +1449,7 @@ function Cup() {
 }
 
 // Pure
-function Cup({ guest }) {
+function Cup({ guest }: { guest: number }) {
   return <h2>Tea cup for guest #{guest}</h2>;
 }
 ```
@@ -1445,7 +1480,7 @@ An SPA loads one HTML page and then updates the content with JavaScript as the u
 
 React itself has no router. The most common choice is React Router. In a framework like Next.js, routing is based on files and folders.
 
-```jsx
+```tsx
 import { BrowserRouter, Routes, Route, Link } from "react-router";
 
 function App() {
@@ -1469,7 +1504,7 @@ In React Router v7 you import from `react-router` (the separate `react-router-do
 
 Use the spread syntax.
 
-```jsx
+```tsx
 const user = { name: "Ann", age: 30 };
 
 <Profile {...user} />;
@@ -1482,17 +1517,17 @@ It's handy for forwarding props, but don't overuse it, because it makes it harde
 
 Create a new object with the spread syntax and change only what you need.
 
-```jsx
+```tsx
 const [form, setForm] = useState({ name: "", email: "" });
 
-function handleNameChange(e) {
+function handleNameChange(e: React.ChangeEvent<HTMLInputElement>) {
   setForm({ ...form, name: e.target.value });
 }
 ```
 
 For nested objects you need to copy each level that changes:
 
-```jsx
+```tsx
 setUser({
   ...user,
   address: { ...user.address, city: "Paris" },
@@ -1503,7 +1538,7 @@ setUser({
 
 Use methods that return a new array instead of ones that mutate.
 
-```jsx
+```tsx
 // Add
 setTodos([...todos, newTodo]);
 
@@ -1520,7 +1555,7 @@ Avoid `push`, `splice`, `sort` and `reverse` on the state array directly. For so
 
 No. The setter schedules a re-render. Inside the current render the state variable keeps its old value.
 
-```jsx
+```tsx
 function handleClick() {
   setCount(count + 1);
   console.log(count); // still the old value
@@ -1533,7 +1568,7 @@ The new value shows up on the next render. If you need the new value right away 
 
 React groups several state updates into one re-render. Since React 18 this happens everywhere: in event handlers, timeouts, promises and native event listeners.
 
-```jsx
+```tsx
 function handleClick() {
   setName("Ann");
   setAge(30);
@@ -1557,7 +1592,7 @@ Yes, by default all children re-render, even if their props didn't change. This 
 
 Give it a different `key`. When the key changes, React treats it as a new component, throws away the old state and starts fresh.
 
-```jsx
+```tsx
 <ChatForm key={contactId} contact={contact} />
 ```
 
@@ -1567,15 +1602,17 @@ When the user switches contacts, the form's draft text is cleared automatically.
 
 Keep a loading flag in state, or use Suspense with a data source that supports it.
 
-```jsx
+```tsx
+type User = { id: number; name: string };
+
 function Users() {
-  const [users, setUsers] = useState([]);
+  const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetch("/api/users")
       .then((r) => r.json())
-      .then((data) => setUsers(data))
+      .then((data: User[]) => setUsers(data))
       .finally(() => setLoading(false));
   }, []);
 
@@ -1594,7 +1631,7 @@ function Users() {
 
 An error boundary is a component that catches errors thrown while rendering its children and shows a fallback UI instead of crashing the whole app. Without one, an error during rendering removes the whole React tree from the screen.
 
-```jsx
+```tsx
 <ErrorBoundary fallback={<p>Something went wrong.</p>}>
   <Profile />
 </ErrorBoundary>
@@ -1606,7 +1643,7 @@ Error boundaries have to be written as class components, or you can use the `rea
 
 `lazy` lets you load a component's code only when it's first rendered. This makes the initial bundle smaller.
 
-```jsx
+```tsx
 import { lazy, Suspense } from "react";
 
 const Settings = lazy(() => import("./Settings"));
@@ -1626,7 +1663,7 @@ Call `lazy` at the top level of a module, not inside a component.
 
 `<Suspense>` shows a fallback while something inside it is loading. That can be code loaded with `lazy`, data read with `use`, or data from a Suspense-enabled framework or library.
 
-```jsx
+```tsx
 <Suspense fallback={<Spinner />}>
   <Comments />
 </Suspense>
@@ -1638,10 +1675,10 @@ When everything inside is ready, React replaces the fallback with the real conte
 
 `use` is an API that reads the value of a promise or a context.
 
-```jsx
+```tsx
 import { use } from "react";
 
-function Message({ messagePromise }) {
+function Message({ messagePromise }: { messagePromise: Promise<string> }) {
   const message = use(messagePromise);
   return <p>{message}</p>;
 }
@@ -1653,7 +1690,7 @@ If the promise isn't resolved yet, the component suspends and the closest `<Susp
 
 `useId` generates a unique ID that is the same on the server and the client. It's mainly for linking labels and inputs or for ARIA attributes.
 
-```jsx
+```tsx
 function EmailField() {
   const id = useId();
   return (
@@ -1671,7 +1708,7 @@ Don't use it for list keys.
 
 Use `htmlFor` on the label (because `for` is a reserved word in JavaScript), or wrap the input inside the label.
 
-```jsx
+```tsx
 <label htmlFor="name">Name</label>
 <input id="name" />
 
@@ -1696,11 +1733,11 @@ The exceptions are `aria-*` and `data-*` attributes, which keep their dashes: `a
 
 Use the input's `name` attribute.
 
-```jsx
+```tsx
 function Form() {
   const [values, setValues] = useState({ first: "", last: "" });
 
-  function handleChange(e) {
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const { name, value } = e.target;
     setValues((prev) => ({ ...prev, [name]: value }));
   }
@@ -1718,9 +1755,9 @@ function Form() {
 
 In React 19 you can pass a function to the `action` prop of a `<form>`. React calls it with the form's `FormData` when the form is submitted. You don't need `e.preventDefault()`.
 
-```jsx
+```tsx
 function Newsletter() {
-  async function subscribe(formData) {
+  async function subscribe(formData: FormData) {
     await fetch("/api/subscribe", {
       method: "POST",
       body: formData,
@@ -1742,7 +1779,7 @@ After the action finishes successfully, React resets uncontrolled fields in the 
 
 A custom hook is a function whose name starts with `use` and that calls other hooks. It lets you reuse stateful logic between components.
 
-```jsx
+```tsx
 function useWindowWidth() {
   const [width, setWidth] = useState(window.innerWidth);
 
@@ -1763,13 +1800,13 @@ function Header() {
 
 ### 101: Write a simple `useToggle` hook.
 
-```jsx
+```tsx
 import { useState, useCallback } from "react";
 
 function useToggle(initial = false) {
   const [on, setOn] = useState(initial);
   const toggle = useCallback(() => setOn((v) => !v), []);
-  return [on, toggle];
+  return [on, toggle] as const; // a tuple: [boolean, () => void]
 }
 
 function Panel() {
@@ -1791,7 +1828,7 @@ The component body runs during rendering. React may render a component many time
 
 Use `useEffect` with an empty dependency array.
 
-```jsx
+```tsx
 useEffect(() => {
   console.log("Mounted");
   return () => console.log("Unmounted");
@@ -1810,10 +1847,16 @@ Keep in mind that in development, Strict Mode runs it twice (mount, unmount, mou
 
 `memo` wraps a component so it skips re-rendering when its props are the same as last time (compared with `Object.is` for each prop).
 
-```jsx
+```tsx
 import { memo } from "react";
 
-const ExpensiveList = memo(function ExpensiveList({ items }) {
+type Item = { id: number; name: string };
+
+const ExpensiveList = memo(function ExpensiveList({
+  items,
+}: {
+  items: Item[];
+}) {
   return items.map((item) => <Row key={item.id} item={item} />);
 });
 ```
@@ -1824,7 +1867,7 @@ It's a performance tool. Your code should work correctly without it.
 
 `useMemo` caches the result of a calculation between renders. It recalculates only when a dependency changes.
 
-```jsx
+```tsx
 const visibleTodos = useMemo(
   () => todos.filter((t) => t.status === filter),
   [todos, filter],
@@ -1837,9 +1880,9 @@ Use it for expensive calculations or to keep an object reference stable. Don't a
 
 `useCallback` caches a function between renders so you get the same function object until a dependency changes.
 
-```jsx
+```tsx
 const handleSubmit = useCallback(
-  (data) => {
+  (data: FormData) => {
     post(`/product/${productId}/buy`, data);
   },
   [productId],
@@ -1856,7 +1899,7 @@ The React Compiler is a build-time tool (a Babel plugin) that automatically adds
 
 Server Components are components that render ahead of time, on the server or at build time, and never ship their code to the browser. They can be `async` and read data directly from a database or file system.
 
-```jsx
+```tsx
 // Server Component (in a framework like Next.js)
 export default async function Posts() {
   const posts = await db.posts.findMany();
@@ -1876,7 +1919,7 @@ They can't use state, effects or browser APIs. You need a framework that support
 
 `"use client"` at the top of a file marks it as a client module. Components from that file (and everything it imports) are sent to the browser and can use state, effects and event handlers. It marks the boundary between Server Components and Client Components.
 
-```jsx
+```tsx
 "use client";
 
 import { useState } from "react";
@@ -1893,12 +1936,12 @@ It doesn't mean "render only on the client". Client Components still get rendere
 
 `"use server"` marks async functions as Server Functions that the client can call. When a Client Component calls one, the framework sends a request to the server, runs the function there, and returns the result.
 
-```jsx
-// actions.js
+```tsx
+// actions.ts
 "use server";
 
-export async function addComment(formData) {
-  const text = formData.get("text");
+export async function addComment(formData: FormData) {
+  const text = String(formData.get("text"));
   await db.comments.create({ text });
 }
 ```
@@ -1917,20 +1960,20 @@ With CSR the server sends an almost empty HTML file and a JavaScript bundle. The
 
 Hydration is when React takes HTML that was rendered on the server and attaches event handlers and state to it on the client, so it becomes interactive. React expects the HTML to match what the client would render. If it doesn't, you get a hydration mismatch error.
 
-```jsx
+```tsx
 import { hydrateRoot } from "react-dom/client";
 
-hydrateRoot(document.getElementById("root"), <App />);
+hydrateRoot(document.getElementById("root")!, <App />);
 ```
 
 ### 115: What is a portal?
 
 A portal renders children into a different DOM node, outside the parent component's DOM. The component still behaves like a normal child in the React tree (context and event bubbling work as usual).
 
-```jsx
+```tsx
 import { createPortal } from "react-dom";
 
-function Modal({ children }) {
+function Modal({ children }: { children: React.ReactNode }) {
   return createPortal(<div className="modal">{children}</div>, document.body);
 }
 ```
@@ -1939,7 +1982,7 @@ It's useful for modals, tooltips and dropdowns that would otherwise be clipped b
 
 ### 116: How do you build a simple modal?
 
-```jsx
+```tsx
 function App() {
   const [open, setOpen] = useState(false);
   return (
@@ -1954,7 +1997,12 @@ function App() {
   );
 }
 
-function Modal({ children, onClose }) {
+type ModalProps = {
+  children: React.ReactNode;
+  onClose: () => void;
+};
+
+function Modal({ children, onClose }: ModalProps) {
   return createPortal(
     <div className="backdrop" onClick={onClose}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
@@ -1973,8 +2021,10 @@ You can also use the native `<dialog>` element, which gives you focus handling a
 
 Render a `<title>` tag anywhere in your component. React 19 moves it into `<head>` for you. The same works for `<meta>` and `<link>`.
 
-```jsx
-function BlogPost({ post }) {
+```tsx
+type Post = { title: string; summary: string };
+
+function BlogPost({ post }: { post: Post }) {
   return (
     <article>
       <title>{post.title}</title>
@@ -1991,7 +2041,7 @@ Before React 19 you needed a library like `react-helmet` for this.
 
 The common setup is Vitest or Jest with React Testing Library. You render the component, find elements the way a user would, interact with them and check the result.
 
-```jsx
+```tsx
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Counter from "./Counter";
@@ -2079,12 +2129,16 @@ If you write the handler inline, TypeScript infers the type for you.
 
 No. React recommends composition over inheritance. Instead of a `SpecialButton extends Button`, you make a `Button` that accepts props and children, and then build other components that render it with specific props.
 
-```jsx
-function Button({ variant = "default", ...props }) {
+```tsx
+type ButtonProps = React.ComponentProps<"button"> & {
+  variant?: "default" | "danger";
+};
+
+function Button({ variant = "default", ...props }: ButtonProps) {
   return <button className={`btn btn-${variant}`} {...props} />;
 }
 
-function DangerButton(props) {
+function DangerButton(props: Omit<ButtonProps, "variant">) {
   return <Button variant="danger" {...props} />;
 }
 ```
@@ -2093,9 +2147,9 @@ function DangerButton(props) {
 
 A HOC is a function that takes a component and returns a new component with extra behavior.
 
-```jsx
-function withLogger(Component) {
-  return function Logged(props) {
+```tsx
+function withLogger<P extends object>(Component: React.ComponentType<P>) {
+  return function Logged(props: P) {
     useEffect(() => {
       console.log("Mounted", Component.name);
     }, []);
@@ -2112,9 +2166,15 @@ HOCs were common before hooks. Today custom hooks are usually a simpler way to s
 
 A component takes a function as a prop and calls it to decide what to render.
 
-```jsx
-function MouseTracker({ render }) {
-  const [pos, setPos] = useState({ x: 0, y: 0 });
+```tsx
+type Position = { x: number; y: number };
+
+function MouseTracker({
+  render,
+}: {
+  render: (pos: Position) => React.ReactNode;
+}) {
+  const [pos, setPos] = useState<Position>({ x: 0, y: 0 });
   return (
     <div onMouseMove={(e) => setPos({ x: e.clientX, y: e.clientY })}>
       {render(pos)}
@@ -2163,7 +2223,7 @@ React calls itself a library. It handles rendering the UI, but doesn't decide ho
 
 Put them in the `public` folder and reference them by path, or import them so the build tool handles them.
 
-```jsx
+```tsx
 import logo from "./logo.png";
 
 function Header() {
@@ -2182,7 +2242,7 @@ Always add an `alt` attribute. Frameworks like Next.js have their own `<Image>` 
 
 You rendered an array of elements without a `key` on each item, or some keys are duplicated. Add a stable unique key, usually the item's ID.
 
-```jsx
+```tsx
 {
   users.map((user) => <UserRow key={user.id} user={user} />);
 }
@@ -2194,7 +2254,7 @@ The key goes on the outermost element returned from `map`, not on an element ins
 
 Build the class string with a template literal, or use a small helper like `clsx`.
 
-```jsx
+```tsx
 <button className={`btn ${isActive ? "btn-active" : ""}`}>Save</button>;
 
 // with clsx
@@ -2210,11 +2270,11 @@ import clsx from "clsx";
 
 CSS Modules are CSS files where class names are scoped to the file. The build tool renames the classes so they don't clash with other components.
 
-```jsx
+```tsx
 // Button.module.css
 .primary { background: blue; }
 
-// Button.jsx
+// Button.tsx
 import styles from "./Button.module.css";
 
 function Button() {
@@ -2228,8 +2288,8 @@ Vite and Next.js support them out of the box.
 
 Tailwind gives you small utility classes that you put directly in `className`.
 
-```jsx
-function Alert({ children }) {
+```tsx
+function Alert({ children }: { children: React.ReactNode }) {
   return (
     <div className="rounded-md bg-yellow-100 p-4 text-yellow-800">
       {children}
@@ -2242,7 +2302,7 @@ There is no runtime cost because the CSS is generated at build time, so it works
 
 ### 135: Write a counter component with increment, decrement and reset.
 
-```jsx
+```tsx
 import { useState } from "react";
 
 export default function Counter() {
@@ -2263,7 +2323,7 @@ export default function Counter() {
 
 Because state in a render is a fixed snapshot. Calling `setState` asks React to render again with the new value. The variable in the current function call doesn't change.
 
-```jsx
+```tsx
 function handleClick() {
   setCount(count + 1);
   console.log(count); // old value
@@ -2276,7 +2336,7 @@ If you want to see the new value, log it during render or in an effect that depe
 
 An infinite loop usually happens when an effect sets state that is also in its dependency array, or when you have no dependency array and set state in the effect.
 
-```jsx
+```tsx
 // Infinite loop: runs after every render and causes a render
 useEffect(() => {
   setCount(count + 1);
@@ -2295,10 +2355,10 @@ Fixes: add correct dependencies, move objects inside the effect, or use primitiv
 
 One way is to store it in state and compare during render:
 
-```jsx
-function Price({ value }) {
+```tsx
+function Price({ value }: { value: number }) {
   const [prev, setPrev] = useState(value);
-  const [trend, setTrend] = useState(null);
+  const [trend, setTrend] = useState<"up" | "down" | null>(null);
 
   if (value !== prev) {
     setPrev(value);
@@ -2319,14 +2379,14 @@ You'll also see a `usePrevious` hook that writes to a ref in an effect. That wor
 
 Use the `autoFocus` prop, or a ref with an effect.
 
-```jsx
+```tsx
 <input autoFocus />;
 
 // or
 function Search() {
-  const ref = useRef(null);
+  const ref = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    ref.current.focus();
+    ref.current?.focus();
   }, []);
   return <input ref={ref} />;
 }
@@ -2340,8 +2400,8 @@ function Search() {
 
 In JavaScript class methods are not bound to the instance. When you pass `this.handleClick` as a callback, `this` is `undefined` when it's called. So people either bound methods in the constructor or used class field arrow functions:
 
-```jsx
-class Toggle extends React.Component {
+```tsx
+class Toggle extends React.Component<{}, { on: boolean }> {
   state = { on: false };
   handleClick = () => {
     this.setState({ on: !this.state.on });
@@ -2393,7 +2453,7 @@ If you pass `value` without `onChange`, the input becomes read-only and React wa
 
 Instead of a ref object, you can pass a function to `ref`. React calls it with the DOM node when it's attached. In React 19 the function can return a cleanup function, which React calls when the node is removed.
 
-```jsx
+```tsx
 <div
   ref={(node) => {
     console.log("attached", node);
@@ -2410,13 +2470,13 @@ Not in the sense of returning a promise. Calling the setter doesn't update the v
 
 Use `FormData`. Give each input a `name`.
 
-```jsx
+```tsx
 function LoginForm() {
-  function handleSubmit(e) {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const email = data.get("email");
-    const password = data.get("password");
+    const email = data.get("email") as string;
+    const password = data.get("password") as string;
     login(email, password);
   }
 
@@ -2436,13 +2496,13 @@ With React 19 form actions, the function receives `FormData` directly.
 
 The parent passes a callback function as a prop, and the child calls it with the data.
 
-```jsx
+```tsx
 function Parent() {
   const [color, setColor] = useState("red");
   return <ColorPicker onPick={setColor} />;
 }
 
-function ColorPicker({ onPick }) {
+function ColorPicker({ onPick }: { onPick: (color: string) => void }) {
   return <button onClick={() => onPick("blue")}>Blue</button>;
 }
 ```
@@ -2511,7 +2571,7 @@ Then the browser paints the screen. Rendering doesn't always lead to DOM changes
 
 Each render has its own fixed values of props and state. Event handlers and effects created in that render see those values, even if they run later.
 
-```jsx
+```tsx
 function Counter() {
   const [count, setCount] = useState(0);
 
@@ -2532,7 +2592,7 @@ This is why `setCount(count + 1)` three times in a row only adds 1.
 
 Since React 18, all state updates that happen in the same tick are grouped into a single re-render, no matter where they come from: event handlers, promises, `setTimeout` or native event listeners. Before React 18, updates were only batched inside React event handlers.
 
-```jsx
+```tsx
 setTimeout(() => {
   setCount((c) => c + 1);
   setFlag((f) => !f);
@@ -2544,7 +2604,7 @@ setTimeout(() => {
 
 `flushSync` from `react-dom` forces React to apply the updates inside it right away and update the DOM synchronously.
 
-```jsx
+```tsx
 import { flushSync } from "react-dom";
 
 function handleAdd() {
@@ -2552,7 +2612,7 @@ function handleAdd() {
     setTodos([...todos, newTodo]);
   });
   // DOM is updated here
-  listRef.current.lastChild.scrollIntoView();
+  listRef.current?.lastElementChild?.scrollIntoView();
 }
 ```
 
@@ -2560,7 +2620,7 @@ Use it rarely, for example when you need to measure or scroll the DOM right afte
 
 ### 158: What does this code render after one click, and why?
 
-```jsx
+```tsx
 function handleClick() {
   setNumber(number + 1);
   setNumber(number + 1);
@@ -2570,7 +2630,7 @@ function handleClick() {
 
 It adds 1, not 3. `number` is the same snapshot value in all three calls, so each call says "set it to 0 + 1". With updater functions it adds 3:
 
-```jsx
+```tsx
 setNumber((n) => n + 1);
 setNumber((n) => n + 1);
 setNumber((n) => n + 1);
@@ -2582,8 +2642,15 @@ React puts the updaters in a queue and runs them in order during the next render
 
 `useReducer` manages state with a reducer function: you dispatch actions, and the reducer returns the new state.
 
-```jsx
-function reducer(state, action) {
+```tsx
+type Todo = { id: number; text: string; done: boolean };
+
+type Action =
+  | { type: "added"; id: number; text: string }
+  | { type: "toggled"; id: number }
+  | { type: "deleted"; id: number };
+
+function reducer(state: Todo[], action: Action): Todo[] {
   switch (action.type) {
     case "added":
       return [...state, { id: action.id, text: action.text, done: false }];
@@ -2594,7 +2661,7 @@ function reducer(state, action) {
     case "deleted":
       return state.filter((t) => t.id !== action.id);
     default:
-      throw new Error("Unknown action: " + action.type);
+      throw new Error("Unknown action: " + JSON.stringify(action));
   }
 }
 
@@ -2619,11 +2686,17 @@ For a simple toggle or input value, `useState` is easier.
 
 Put the state and `dispatch` in context so any component in the tree can read and update it.
 
-```jsx
-const TasksContext = createContext(null);
-const TasksDispatchContext = createContext(null);
+```tsx
+type Task = { id: number; text: string };
+type TaskAction =
+  { type: "added"; text: string } | { type: "deleted"; id: number };
 
-function TasksProvider({ children }) {
+const TasksContext = createContext<Task[]>([]);
+const TasksDispatchContext = createContext<React.Dispatch<TaskAction>>(
+  () => {},
+);
+
+function TasksProvider({ children }: { children: React.ReactNode }) {
   const [tasks, dispatch] = useReducer(tasksReducer, initialTasks);
   return (
     <TasksContext value={tasks}>
@@ -2648,14 +2721,14 @@ Splitting state and dispatch into two contexts means components that only dispat
 
 If computing the initial state is expensive, pass a function to `useState`. React calls it only on the first render.
 
-```jsx
+```tsx
 // Runs on every render (the result is ignored after the first)
 const [todos, setTodos] = useState(createInitialTodos());
 
 // Runs only once
 const [todos, setTodos] = useState(createInitialTodos);
 const [data, setData] = useState(() =>
-  JSON.parse(localStorage.getItem("data")),
+  JSON.parse(localStorage.getItem("data") ?? "null"),
 );
 ```
 
@@ -2663,8 +2736,8 @@ const [data, setData] = useState(() =>
 
 Pass an init function as the third argument. React calls `init(initialArg)` once.
 
-```jsx
-function init(username) {
+```tsx
+function init(username: string) {
   return { username, todos: loadTodos(username) };
 }
 
@@ -2677,9 +2750,9 @@ const [state, dispatch] = useReducer(reducer, username, init);
 
 Use `useLayoutEffect` when you need to measure the DOM and change something before the user sees it, to avoid a flicker. For example, positioning a tooltip based on its size.
 
-```jsx
+```tsx
 useLayoutEffect(() => {
-  const { height } = ref.current.getBoundingClientRect();
+  const { height } = ref.current!.getBoundingClientRect();
   setTooltipHeight(height);
 }, []);
 ```
@@ -2700,7 +2773,7 @@ You don't need an effect when:
 - **Notifying a parent about a change**: call the callback in the same event handler.
 - **Chains of effects that update state based on other state**: compute in the event handler instead.
 
-```jsx
+```tsx
 // Unnecessary effect
 const [fullName, setFullName] = useState("");
 useEffect(() => {
@@ -2717,8 +2790,16 @@ Effects are for syncing with external systems: network, DOM APIs, third-party wi
 
 Derived state is a value you can calculate from props or other state. Don't store it in its own state, because then you have to keep two values in sync. Calculate it during render.
 
-```jsx
-function TodoList({ todos, filter }) {
+```tsx
+type Todo = { id: number; title: string; done: boolean };
+
+function TodoList({
+  todos,
+  filter,
+}: {
+  todos: Todo[];
+  filter: "all" | "done";
+}) {
   const visible = todos.filter((t) => (filter === "done" ? t.done : true));
   return <List items={visible} />;
 }
@@ -2730,8 +2811,8 @@ If the calculation is slow, wrap it in `useMemo` (or let the React Compiler hand
 
 Pass the prop as a `key` from the parent.
 
-```jsx
-function ProfilePage({ userId }) {
+```tsx
+function ProfilePage({ userId }: { userId: string }) {
   return <Profile userId={userId} key={userId} />;
 }
 ```
@@ -2742,9 +2823,11 @@ When `userId` changes, React unmounts the old `Profile` and mounts a new one wit
 
 Store the previous prop in state and compare during render. If it changed, set state right there. React will throw away the current output and re-render immediately, before the children render.
 
-```jsx
-function List({ items }) {
-  const [selection, setSelection] = useState(null);
+```tsx
+type Item = { id: number; name: string };
+
+function List({ items }: { items: Item[] }) {
+  const [selection, setSelection] = useState<Item | null>(null);
   const [prevItems, setPrevItems] = useState(items);
 
   if (items !== prevItems) {
@@ -2761,7 +2844,7 @@ This is better than an effect, which would render once with stale state first. B
 
 A function captures the variables from the render where it was created. If it runs later and those values have changed since, it still sees the old ones.
 
-```jsx
+```tsx
 function Timer() {
   const [count, setCount] = useState(0);
 
@@ -2784,7 +2867,7 @@ If the user changes a value quickly, several requests are in flight at once and 
 
 Fix it by ignoring stale responses in the cleanup:
 
-```jsx
+```tsx
 useEffect(() => {
   let cancelled = false;
   fetchResults(query).then((results) => {
@@ -2802,7 +2885,7 @@ Data fetching libraries like TanStack Query and SWR handle this for you.
 
 Use `AbortController`.
 
-```jsx
+```tsx
 useEffect(() => {
   const controller = new AbortController();
 
@@ -2823,10 +2906,10 @@ This also saves network bandwidth, unlike a simple `ignore` flag.
 
 `useEffectEvent` (stable since React 19.2) lets you pull logic out of an effect that should read the latest props or state but shouldn't make the effect re-run.
 
-```jsx
+```tsx
 import { useEffect, useEffectEvent } from "react";
 
-function ChatRoom({ roomId, theme }) {
+function ChatRoom({ roomId, theme }: { roomId: string; theme: string }) {
   const onConnected = useEffectEvent(() => {
     showNotification("Connected!", theme);
   });
@@ -2846,7 +2929,7 @@ Changing `theme` no longer reconnects to the chat, but the notification still us
 
 Don't try to stop it. Make the effect handle being set up, cleaned up and set up again. Usually that means adding the right cleanup:
 
-```jsx
+```tsx
 useEffect(() => {
   const connection = createConnection(roomId);
   connection.connect();
@@ -2872,7 +2955,7 @@ Wrapping every handler in `useCallback` just adds noise and some cost. If you us
 - You pass the result to a `memo` component and want to keep the reference stable
 - The value is a dependency of another hook
 
-```jsx
+```tsx
 const sorted = useMemo(
   () => [...products].sort((a, b) => a.price - b.price),
   [products],
@@ -2885,9 +2968,11 @@ const sorted = useMemo(
 
 Pass it as the second argument. It returns `true` if the props are equal (meaning skip the render).
 
-```jsx
+```tsx
+type ChartProps = { data: number[]; title: string };
+
 const Chart = memo(
-  function Chart({ data, title }) {
+  function Chart({ data, title }: ChartProps) {
     return <Canvas data={data} title={title} />;
   },
   (prev, next) =>
@@ -2901,7 +2986,7 @@ Be careful: if you skip a prop that's actually used (like a callback), the compo
 
 Because one of the props is a new object, array or function on every render.
 
-```jsx
+```tsx
 function Parent() {
   return (
     <MemoChild
@@ -2929,8 +3014,8 @@ Install the Babel plugin and add it to your build. With Vite:
 npm install -D babel-plugin-react-compiler
 ```
 
-```js
-// vite.config.js
+```ts
+// vite.config.ts
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -2963,9 +3048,9 @@ If the compiler detects code that breaks these rules, it skips that component in
 
 Every component that calls `useContext(SomeContext)` re-renders when the context value changes. A common mistake is creating a new object as the value on every render:
 
-```jsx
-function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
+```tsx
+function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [user, setUser] = useState<User | null>(null);
   // new object every time AuthProvider renders
   return <AuthContext value={{ user, setUser }}>{children}</AuthContext>;
 }
@@ -2973,7 +3058,7 @@ function AuthProvider({ children }) {
 
 Now every consumer re-renders whenever `AuthProvider` renders, even if `user` didn't change. Fix it with `useMemo` (or the compiler):
 
-```jsx
+```tsx
 const value = useMemo(() => ({ user, setUser }), [user]);
 return <AuthContext value={value}>{children}</AuthContext>;
 ```
@@ -2982,13 +3067,16 @@ return <AuthContext value={value}>{children}</AuthContext>;
 
 Put values that change at different rates in different contexts. A common split is state vs. actions:
 
-```jsx
-const CartStateContext = createContext(null);
-const CartActionsContext = createContext(null);
+```tsx
+type CartItem = { id: number; name: string; price: number };
+type CartActions = { add: (item: CartItem) => void; clear: () => void };
 
-function CartProvider({ children }) {
-  const [items, setItems] = useState([]);
-  const actions = useMemo(
+const CartStateContext = createContext<CartItem[]>([]);
+const CartActionsContext = createContext<CartActions | null>(null);
+
+function CartProvider({ children }: { children: React.ReactNode }) {
+  const [items, setItems] = useState<CartItem[]>([]);
+  const actions = useMemo<CartActions>(
     () => ({
       add: (item) => setItems((prev) => [...prev, item]),
       clear: () => setItems([]),
@@ -3022,7 +3110,7 @@ For server data (API responses), a data fetching library like TanStack Query is 
 
 Redux Toolkit is the official way to write Redux. You create slices with reducers, and RTK uses Immer so you can write "mutating" code that becomes immutable updates.
 
-```jsx
+```tsx
 import { createSlice, configureStore } from "@reduxjs/toolkit";
 import { Provider, useSelector, useDispatch } from "react-redux";
 
@@ -3038,8 +3126,10 @@ const counterSlice = createSlice({
 
 const store = configureStore({ reducer: { counter: counterSlice.reducer } });
 
+type RootState = ReturnType<typeof store.getState>;
+
 function Counter() {
-  const value = useSelector((state) => state.counter.value);
+  const value = useSelector((state: RootState) => state.counter.value);
   const dispatch = useDispatch();
   return (
     <button onClick={() => dispatch(counterSlice.actions.increment())}>
@@ -3059,10 +3149,18 @@ function Counter() {
 
 Zustand is a small state library. You create a store with a hook and select what you need. No provider is required.
 
-```jsx
+```tsx
 import { create } from "zustand";
 
-const useCartStore = create((set) => ({
+type CartItem = { id: number; name: string };
+
+type CartState = {
+  items: CartItem[];
+  add: (item: CartItem) => void;
+};
+
+// create<T>()(...) is the curried form zustand uses for TypeScript
+const useCartStore = create<CartState>()((set) => ({
   items: [],
   add: (item) => set((state) => ({ items: [...state.items, item] })),
 }));
@@ -3079,13 +3177,15 @@ Components re-render only when the selected value changes. Internally it uses `u
 
 Fetching in effects means you have to handle loading, errors, caching, race conditions, refetching, deduplication and retries yourself. TanStack Query does all of that.
 
-```jsx
+```tsx
 import { useQuery } from "@tanstack/react-query";
+
+type Todo = { id: number; title: string };
 
 function Todos() {
   const { data, isPending, error } = useQuery({
     queryKey: ["todos"],
-    queryFn: () => fetch("/api/todos").then((r) => r.json()),
+    queryFn: (): Promise<Todo[]> => fetch("/api/todos").then((r) => r.json()),
   });
 
   if (isPending) return <p>Loading...</p>;
@@ -3113,10 +3213,10 @@ Mixing them in one global store is a common source of bugs. A good setup is loca
 
 An Action is an async function that you run inside a transition. React tracks it for you: it gives you a pending state, handles errors through error boundaries, supports optimistic updates and works with forms.
 
-```jsx
+```tsx
 function UpdateName() {
   const [name, setName] = useState("");
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
   function handleSubmit() {
@@ -3148,17 +3248,22 @@ By convention, props that take actions are named `action` or end with `Action`.
 
 `useActionState` wraps an action and keeps the result of the last call as state. It also gives you a pending flag.
 
-```jsx
+```tsx
 import { useActionState } from "react";
 
-async function addToCart(prevState, formData) {
-  const itemId = formData.get("itemId");
+type CartState = { error: string | null; added?: string };
+
+async function addToCart(
+  prevState: CartState,
+  formData: FormData,
+): Promise<CartState> {
+  const itemId = formData.get("itemId") as string;
   const res = await fetch("/api/cart", { method: "POST", body: formData });
   if (!res.ok) return { error: "Could not add item" };
   return { error: null, added: itemId };
 }
 
-function AddToCartForm({ itemId }) {
+function AddToCartForm({ itemId }: { itemId: string }) {
   const [state, formAction, isPending] = useActionState(addToCart, {
     error: null,
   });
@@ -3179,7 +3284,7 @@ The action receives the previous state as the first argument and the form data a
 
 `useFormStatus` from `react-dom` gives a component the status of the parent `<form>` it's inside: `pending`, `data`, `method` and `action`.
 
-```jsx
+```tsx
 import { useFormStatus } from "react-dom";
 
 function SubmitButton() {
@@ -3207,17 +3312,27 @@ It only works in a component rendered inside a `<form>`. It doesn't track a form
 
 `useOptimistic` shows a temporary value while an async action is running. When the action finishes, the optimistic value is replaced by the real state.
 
-```jsx
+```tsx
 import { useOptimistic } from "react";
 
-function Thread({ messages, sendMessage }) {
+type Message = { text: string; sending?: boolean };
+
+type ThreadProps = {
+  messages: Message[];
+  sendMessage: (text: string) => Promise<void>;
+};
+
+function Thread({ messages, sendMessage }: ThreadProps) {
   const [optimisticMessages, addOptimistic] = useOptimistic(
     messages,
-    (current, newText) => [...current, { text: newText, sending: true }],
+    (current, newText: string) => [
+      ...current,
+      { text: newText, sending: true },
+    ],
   );
 
-  async function formAction(formData) {
-    const text = formData.get("message");
+  async function formAction(formData: FormData) {
+    const text = formData.get("message") as string;
     addOptimistic(text);
     await sendMessage(text);
   }
@@ -3245,12 +3360,12 @@ When you pass a function to `<form action>` and the action finishes successfully
 
 If you need to reset a form manually from inside a transition, use `requestFormReset`:
 
-```jsx
+```tsx
 import { requestFormReset } from "react-dom";
 
 startTransition(async () => {
   await save(formData);
-  requestFormReset(formRef.current);
+  requestFormReset(formRef.current!);
 });
 ```
 
@@ -3258,12 +3373,12 @@ startTransition(async () => {
 
 `useTransition` lets you mark a state update as non-urgent. React keeps the UI responsive (typing, clicking) while it renders the transition in the background, and it can interrupt the transition if something more urgent happens.
 
-```jsx
+```tsx
 function TabContainer() {
   const [tab, setTab] = useState("about");
   const [isPending, startTransition] = useTransition();
 
-  function selectTab(next) {
+  function selectTab(next: string) {
     startTransition(() => {
       setTab(next);
     });
@@ -3285,7 +3400,7 @@ Transitions can't be used for controlled text inputs, because input updates need
 
 Both mark updates as transitions. `useTransition` is a hook that also gives you `isPending`. `startTransition` is a standalone function you can import from `react` and call anywhere, including outside components (for example in a data library or router), but it doesn't tell you whether the transition is pending.
 
-```jsx
+```tsx
 import { startTransition } from "react";
 
 startTransition(() => {
@@ -3299,7 +3414,7 @@ In React 19 you can pass an async function to `startTransition`. `isPending` sta
 
 The caveat: state updates that happen after an `await` are not automatically marked as transitions, because JavaScript loses the context across `await`. You need to wrap them in another `startTransition`:
 
-```jsx
+```tsx
 startTransition(async () => {
   await updateQuantity(newQuantity);
   startTransition(() => {
@@ -3314,7 +3429,7 @@ This is a known limitation that should go away once JavaScript gets something li
 
 `useDeferredValue` gives you a version of a value that "lags behind". React first re-renders with the old deferred value (fast), then renders again in the background with the new value. If the value changes again, the background render is thrown away.
 
-```jsx
+```tsx
 function SearchPage() {
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
@@ -3337,7 +3452,7 @@ function SearchPage() {
 
 Added in React 19, it lets you give a value to use on the first render.
 
-```jsx
+```tsx
 const value = useDeferredValue(deferredValue, "");
 ```
 
@@ -3353,15 +3468,25 @@ Transitions and `useDeferredValue` don't use a fixed delay. React starts renderi
 
 `use(promise)` returns the resolved value. If the promise is still pending, the component suspends and the nearest `<Suspense>` shows its fallback. If the promise rejects, the nearest error boundary catches it.
 
-```jsx
+```tsx
 import { use, Suspense } from "react";
 
-function Comments({ commentsPromise }) {
+type CommentData = { id: number; text: string };
+
+function Comments({
+  commentsPromise,
+}: {
+  commentsPromise: Promise<CommentData[]>;
+}) {
   const comments = use(commentsPromise);
   return comments.map((c) => <p key={c.id}>{c.text}</p>);
 }
 
-function Page({ commentsPromise }) {
+function Page({
+  commentsPromise,
+}: {
+  commentsPromise: Promise<CommentData[]>;
+}) {
   return (
     <Suspense fallback={<p>Loading comments...</p>}>
       <Comments commentsPromise={commentsPromise} />
@@ -3376,8 +3501,8 @@ The promise must be created outside the component that reads it (for example in 
 
 They return the same value, but `use` can be called conditionally, inside `if` blocks and loops. `useContext` must follow the rules of hooks.
 
-```jsx
-function Heading({ children }) {
+```tsx
+function Heading({ children }: { children?: React.ReactNode }) {
   if (children == null) {
     return null;
   }
@@ -3393,7 +3518,7 @@ function Heading({ children }) {
 
 When a component tries to read data that isn't ready (through `use(promise)`, `lazy`, or a Suspense-enabled library), it "suspends". React stops rendering that part, shows the closest `<Suspense>` fallback, and tries again when the data is ready.
 
-```jsx
+```tsx
 <Suspense fallback={<ProfileSkeleton />}>
   <Profile /> {/* suspends while loading */}
 </Suspense>
@@ -3405,7 +3530,7 @@ Suspense does not detect data fetched in `useEffect`. It only works with data so
 
 Each boundary shows its own fallback for its own content, so you can reveal the page in steps.
 
-```jsx
+```tsx
 <Suspense fallback={<PageSpinner />}>
   <Header />
   <Suspense fallback={<PostsSkeleton />}>
@@ -3423,12 +3548,12 @@ Everything inside one boundary is shown together. If `Header` suspends, the whol
 
 Wrap the update that causes the suspension in a transition. React will then keep showing the old content until the new content is ready, instead of hiding it behind the fallback.
 
-```jsx
+```tsx
 function Router() {
   const [page, setPage] = useState("/");
   const [isPending, startTransition] = useTransition();
 
-  function navigate(url) {
+  function navigate(url: string) {
     startTransition(() => {
       setPage(url);
     });
@@ -3443,7 +3568,7 @@ Most routers that support Suspense already wrap navigations in transitions. Fall
 
 `lazy` expects a module with a default export. For a named export, map it in the import:
 
-```jsx
+```tsx
 const Chart = lazy(() =>
   import("./charts").then((module) => ({ default: module.Chart })),
 );
@@ -3453,7 +3578,7 @@ const Chart = lazy(() =>
 
 Lazy load each page and wrap the routes in Suspense.
 
-```jsx
+```tsx
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router";
 
@@ -3480,15 +3605,25 @@ Frameworks like Next.js and React Router (framework mode) split code by route au
 
 It's a class component that implements `static getDerivedStateFromError` (to render a fallback) and optionally `componentDidCatch` (to log the error).
 
-```jsx
-class ErrorBoundary extends React.Component {
-  state = { error: null };
+```tsx
+type ErrorBoundaryProps = {
+  fallback?: React.ReactNode;
+  children: React.ReactNode;
+};
 
-  static getDerivedStateFromError(error) {
+type ErrorBoundaryState = { error: Error | null };
+
+class ErrorBoundary extends React.Component<
+  ErrorBoundaryProps,
+  ErrorBoundaryState
+> {
+  state: ErrorBoundaryState = { error: null };
+
+  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
     return { error };
   }
 
-  componentDidCatch(error, info) {
+  componentDidCatch(error: Error, info: React.ErrorInfo) {
     logError(error, info.componentStack);
   }
 
@@ -3516,10 +3651,10 @@ They do catch errors from rendering, lifecycle methods, effects, and rejected pr
 
 It's a popular package that gives you a ready-made error boundary component with extra features like a reset function and resetting when certain values change.
 
-```jsx
-import { ErrorBoundary } from "react-error-boundary";
+```tsx
+import { ErrorBoundary, type FallbackProps } from "react-error-boundary";
 
-function Fallback({ error, resetErrorBoundary }) {
+function Fallback({ error, resetErrorBoundary }: FallbackProps) {
   return (
     <div role="alert">
       <p>Error: {error.message}</p>
@@ -3537,7 +3672,7 @@ function Fallback({ error, resetErrorBoundary }) {
 
 They are options for `createRoot` and `hydrateRoot` added in React 19 to control how errors are reported.
 
-```jsx
+```tsx
 const root = createRoot(container, {
   onCaughtError(error, errorInfo) {
     // error caught by an error boundary
@@ -3560,17 +3695,22 @@ In React 19, errors are no longer thrown twice. Uncaught errors go to `window.re
 
 In React 19 a function component can accept `ref` as a normal prop. You no longer need `forwardRef`.
 
-```jsx
-function TextInput({ placeholder, ref }) {
+```tsx
+type TextInputProps = {
+  placeholder?: string;
+  ref?: React.Ref<HTMLInputElement>;
+};
+
+function TextInput({ placeholder, ref }: TextInputProps) {
   return <input placeholder={placeholder} ref={ref} />;
 }
 
 function Form() {
-  const inputRef = useRef(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   return (
     <>
       <TextInput ref={inputRef} placeholder="Name" />
-      <button onClick={() => inputRef.current.focus()}>Focus</button>
+      <button onClick={() => inputRef.current?.focus()}>Focus</button>
     </>
   );
 }
@@ -3582,20 +3722,27 @@ function Form() {
 
 It lets you choose what a parent gets when it uses a ref on your component. Instead of the whole DOM node, you expose only certain methods.
 
-```jsx
+```tsx
 import { useRef, useImperativeHandle } from "react";
 
-function VideoPlayer({ src, ref }) {
-  const videoRef = useRef(null);
+export type VideoPlayerHandle = { play: () => void; pause: () => void };
+
+type VideoPlayerProps = {
+  src: string;
+  ref?: React.Ref<VideoPlayerHandle>;
+};
+
+function VideoPlayer({ src, ref }: VideoPlayerProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useImperativeHandle(
     ref,
     () => ({
       play() {
-        videoRef.current.play();
+        videoRef.current?.play();
       },
       pause() {
-        videoRef.current.pause();
+        videoRef.current?.pause();
       },
     }),
     [],
@@ -3604,7 +3751,8 @@ function VideoPlayer({ src, ref }) {
   return <video ref={videoRef} src={src} />;
 }
 
-// parent: playerRef.current.play()
+// parent: const playerRef = useRef<VideoPlayerHandle>(null);
+//         playerRef.current?.play()
 ```
 
 Use it only for things you can't express with props, like focus, scrolling or media playback.
@@ -3613,11 +3761,12 @@ Use it only for things you can't express with props, like focus, scrolling or me
 
 In React 19 a ref callback can return a cleanup function. React calls the cleanup when the element is removed or when the ref callback changes.
 
-```jsx
+```tsx
 function Box() {
   return (
     <div
       ref={(node) => {
+        if (!node) return;
         const observer = new ResizeObserver((entries) => {
           console.log(entries[0].contentRect.width);
         });
@@ -3637,7 +3786,7 @@ Use state for anything that should show on screen. Use a ref for values that eve
 
 Don't read or write `ref.current` during render (except initializing it once). The value can be out of date, and the React Compiler assumes you don't do this.
 
-```jsx
+```tsx
 // Allowed: lazy init
 if (ref.current === null) {
   ref.current = new ExpensiveObject();
@@ -3646,17 +3795,17 @@ if (ref.current === null) {
 
 ### 215: How do you build a stopwatch with refs?
 
-```jsx
+```tsx
 function Stopwatch() {
-  const [startTime, setStartTime] = useState(null);
-  const [now, setNow] = useState(null);
-  const intervalRef = useRef(null);
+  const [startTime, setStartTime] = useState<number | null>(null);
+  const [now, setNow] = useState<number | null>(null);
+  const intervalRef = useRef<number | undefined>(undefined);
 
   function handleStart() {
     setStartTime(Date.now());
     setNow(Date.now());
     clearInterval(intervalRef.current);
-    intervalRef.current = setInterval(() => setNow(Date.now()), 10);
+    intervalRef.current = window.setInterval(() => setNow(Date.now()), 10);
   }
 
   function handleStop() {
@@ -3679,8 +3828,8 @@ The interval ID isn't shown on screen, so it goes in a ref.
 
 ### 216: Write a `useDebounce` hook.
 
-```jsx
-function useDebounce(value, delay = 300) {
+```tsx
+function useDebounce<T>(value: T, delay = 300): T {
   const [debounced, setDebounced] = useState(value);
 
   useEffect(() => {
@@ -3702,12 +3851,12 @@ function Search() {
 
 ### 217: Write a `useLocalStorage` hook.
 
-```jsx
-function useLocalStorage(key, initialValue) {
-  const [value, setValue] = useState(() => {
+```tsx
+function useLocalStorage<T>(key: string, initialValue: T) {
+  const [value, setValue] = useState<T>(() => {
     try {
       const stored = localStorage.getItem(key);
-      return stored !== null ? JSON.parse(stored) : initialValue;
+      return stored !== null ? (JSON.parse(stored) as T) : initialValue;
     } catch {
       return initialValue;
     }
@@ -3717,7 +3866,7 @@ function useLocalStorage(key, initialValue) {
     localStorage.setItem(key, JSON.stringify(value));
   }, [key, value]);
 
-  return [value, setValue];
+  return [value, setValue] as const;
 }
 
 const [theme, setTheme] = useLocalStorage("theme", "light");
@@ -3729,10 +3878,10 @@ With SSR this needs extra care, because `localStorage` doesn't exist on the serv
 
 The right tool for subscribing to a browser value is `useSyncExternalStore`.
 
-```jsx
+```tsx
 import { useSyncExternalStore } from "react";
 
-function subscribe(callback) {
+function subscribe(callback: () => void) {
   window.addEventListener("online", callback);
   window.addEventListener("offline", callback);
   return () => {
@@ -3756,7 +3905,7 @@ export function useOnlineStatus() {
 
 It's a hook for reading data from a store outside React (a state library, a browser API, a global object) in a way that's safe with concurrent rendering.
 
-```jsx
+```tsx
 const snapshot = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot?);
 ```
 
@@ -3770,10 +3919,10 @@ State libraries like Zustand and Redux use it internally.
 
 No. Each call to a hook gets its own independent state. A custom hook shares logic, not data.
 
-```jsx
+```tsx
 function useCounter() {
   const [count, setCount] = useState(0);
-  return [count, () => setCount((c) => c + 1)];
+  return [count, () => setCount((c) => c + 1)] as const;
 }
 
 function A() {
@@ -3794,16 +3943,29 @@ Only functions that call hooks should start with `use`. The name tells React too
 
 A group of components that work together and share state through context, giving users a flexible API.
 
-```jsx
-const TabsContext = createContext(null);
+```tsx
+type TabsContextValue = {
+  active: string;
+  setActive: (value: string) => void;
+};
 
-function Tabs({ defaultValue, children }) {
+const TabsContext = createContext<TabsContextValue | null>(null);
+
+type TabProps = { value: string; children: React.ReactNode };
+
+function Tabs({
+  defaultValue,
+  children,
+}: {
+  defaultValue: string;
+  children: React.ReactNode;
+}) {
   const [active, setActive] = useState(defaultValue);
   return <TabsContext value={{ active, setActive }}>{children}</TabsContext>;
 }
 
-function Tab({ value, children }) {
-  const { active, setActive } = use(TabsContext);
+function Tab({ value, children }: TabProps) {
+  const { active, setActive } = use(TabsContext)!;
   return (
     <button aria-selected={active === value} onClick={() => setActive(value)}>
       {children}
@@ -3811,8 +3973,8 @@ function Tab({ value, children }) {
   );
 }
 
-function TabPanel({ value, children }) {
-  const { active } = use(TabsContext);
+function TabPanel({ value, children }: TabProps) {
+  const { active } = use(TabsContext)!;
   return active === value ? <div>{children}</div> : null;
 }
 
@@ -3840,8 +4002,14 @@ Less than before, but you still see them: `connect` in older Redux code, `withRo
 
 Accept `value`, `defaultValue` and `onChange`. If `value` is passed, use it; otherwise keep internal state.
 
-```jsx
-function Toggle({ value, defaultValue = false, onChange }) {
+```tsx
+type ToggleProps = {
+  value?: boolean;
+  defaultValue?: boolean;
+  onChange?: (on: boolean) => void;
+};
+
+function Toggle({ value, defaultValue = false, onChange }: ToggleProps) {
   const [internal, setInternal] = useState(defaultValue);
   const isControlled = value !== undefined;
   const on = isControlled ? value : internal;
@@ -3866,7 +4034,7 @@ This matches how native inputs behave and is common in component libraries.
 
 Events bubble through the React tree, not the DOM tree. So an event inside a portal reaches the parent component that rendered the portal, even though in the DOM the portal is attached somewhere else (like `document.body`).
 
-```jsx
+```tsx
 <div onClick={() => console.log("parent got the click")}>
   {createPortal(<button>Click</button>, document.body)}
 </div>
@@ -3880,7 +4048,7 @@ Yes. A portal only changes where the DOM nodes go. In the React tree it's still 
 
 ### 228: Why shouldn't you use random values as keys?
 
-```jsx
+```tsx
 {
   items.map((item) => <Row key={Math.random()} item={item} />);
 }
@@ -3892,7 +4060,7 @@ The key changes every render, so React thinks every item is new. It destroys and
 
 No. Keys only need to be unique among siblings in the same array. Two different lists can use the same keys. Also, the `key` is not passed to the component as a prop. If the component needs the ID, pass it separately:
 
-```jsx
+```tsx
 <Item key={item.id} id={item.id} />
 ```
 
@@ -3900,7 +4068,7 @@ No. Keys only need to be unique among siblings in the same array. Two different 
 
 State is tied to the position of a component in the tree. As long as the same component type is rendered at the same position, React keeps its state. If a different type appears at that position, or the component is removed, the state is gone.
 
-```jsx
+```tsx
 // Same position, same type: state is kept when isFancy changes
 {
   isFancy ? <Counter isFancy /> : <Counter />;
@@ -3919,7 +4087,7 @@ A different `key` also counts as a different component, which forces a reset.
 
 ### 231: Why shouldn't you define a component inside another component?
 
-```jsx
+```tsx
 function Parent() {
   function Child() {
     return <input />;
@@ -3934,7 +4102,7 @@ Every time `Parent` renders, `Child` is a new function, so React sees a differen
 
 The position of components matters, but React treats `false`, `null` and `undefined` as "empty slots" that keep their position. So this keeps the `Form` state:
 
-```jsx
+```tsx
 <div>
   {showBanner && <Banner />}
   <Form />
@@ -3953,7 +4121,7 @@ Alternatives:
 - Use render props
 - Use context so children read what they need (compound components)
 
-```jsx
+```tsx
 // Instead of cloning children to inject "isActive"
 <List
   items={items}
@@ -3965,8 +4133,10 @@ Alternatives:
 
 When you render these tags anywhere in your components, React 19 hoists them into the document `<head>`. This works in client rendering, SSR and Server Components.
 
-```jsx
-function ProductPage({ product }) {
+```tsx
+type Product = { name: string; description: string; slug: string };
+
+function ProductPage({ product }: { product: Product }) {
   return (
     <>
       <title>{`${product.name} | Shop`}</title>
@@ -3984,7 +4154,7 @@ Note that `<title>` should have a single string child, which is why a template l
 
 If you render `<link rel="stylesheet">` with a `precedence` prop, React manages it: it inserts it in the right order in `<head>`, removes duplicates, and during Suspense waits for the stylesheet to load before showing the content that needs it.
 
-```jsx
+```tsx
 function Widget() {
   return (
     <Suspense fallback="loading...">
@@ -4001,7 +4171,7 @@ Inline `<style>` tags with `href` and `precedence` are supported in the same way
 
 You can render `<script async src="...">` anywhere in the tree. React deduplicates it, so even if several components render the same script, it loads once. In SSR it's placed in `<head>` with lower priority than critical resources.
 
-```jsx
+```tsx
 function MapWidget() {
   return (
     <div>
@@ -4016,7 +4186,7 @@ function MapWidget() {
 
 They are functions from `react-dom` (React 19) that tell the browser about resources it will need soon.
 
-```jsx
+```tsx
 import { prefetchDNS, preconnect, preload, preinit } from "react-dom";
 
 function App() {
@@ -4034,7 +4204,7 @@ React puts the matching `<link>` tags in the document head (or in the SSR output
 
 You can render the context object itself as the provider:
 
-```jsx
+```tsx
 const LangContext = createContext("en");
 
 function App() {
@@ -4207,7 +4377,7 @@ Variants: `getBy` throws if not found, `queryBy` returns `null` (good for checki
 
 Use `@testing-library/user-event`. It simulates real events more closely than `fireEvent` (focus, keydown, input, keyup, and so on).
 
-```jsx
+```tsx
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
@@ -4227,7 +4397,7 @@ test("submits the form", async () => {
 
 Use `findBy*` queries or `waitFor`.
 
-```jsx
+```tsx
 test("shows users after loading", async () => {
   render(<UserList />);
   expect(screen.getByText(/loading/i)).toBeInTheDocument();
@@ -4245,7 +4415,7 @@ Avoid fixed `setTimeout` waits in tests. They make tests slow and flaky.
 
 A good option is Mock Service Worker (MSW). It intercepts requests at the network level, so your components use their real fetch code.
 
-```js
+```ts
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 
@@ -4264,7 +4434,7 @@ You can also mock `fetch` or a module with `vi.mock` / `jest.mock`, but that tie
 
 Use `renderHook` from React Testing Library.
 
-```jsx
+```tsx
 import { renderHook, act } from "@testing-library/react";
 
 test("useCounter increments", () => {
@@ -4286,7 +4456,7 @@ Often it's better to test the hook through a component that uses it, the way a u
 
 In React 19, `act` is imported from `react`:
 
-```js
+```tsx
 import { act } from "react";
 
 await act(async () => {
@@ -4304,19 +4474,19 @@ It's deprecated as of React 19 and prints a warning. The React team recommends R
 
 `<Profiler>` measures how often a part of the tree renders and how long it takes.
 
-```jsx
-import { Profiler } from "react";
+```tsx
+import { Profiler, type ProfilerOnRenderCallback } from "react";
 
-function onRender(
+const onRender: ProfilerOnRenderCallback = (
   id,
   phase,
   actualDuration,
   baseDuration,
   startTime,
   commitTime,
-) {
+) => {
   console.log(id, phase, actualDuration);
-}
+};
 
 <Profiler id="Sidebar" onRender={onRender}>
   <Sidebar />
@@ -4338,11 +4508,11 @@ Look for new object or function props, context values that change too often, or 
 
 Virtualization (or windowing) renders only the list items currently visible on screen plus a small buffer, instead of thousands of DOM nodes.
 
-```jsx
+```tsx
 import { useVirtualizer } from "@tanstack/react-virtual";
 
-function BigList({ rows }) {
-  const parentRef = useRef(null);
+function BigList({ rows }: { rows: { name: string }[] }) {
+  const parentRef = useRef<HTMLDivElement>(null);
   const virtualizer = useVirtualizer({
     count: rows.length,
     getScrollElement: () => parentRef.current,
@@ -4377,10 +4547,12 @@ Other libraries: `react-window`, `react-virtuoso`.
 
 Keep the input controlled for instant typing feedback, and debounce the value used for fetching.
 
-```jsx
+```tsx
+type Result = { id: number; title: string };
+
 function Search() {
   const [text, setText] = useState("");
-  const [results, setResults] = useState([]);
+  const [results, setResults] = useState<Result[]>([]);
 
   useEffect(() => {
     if (!text) {
@@ -4420,7 +4592,7 @@ The cleanup cancels both the pending timer and any request already sent.
 
 ### 258: What's wrong with chaining effects that set state?
 
-```jsx
+```tsx
 useEffect(() => {
   if (card.gold) setGoldCount((c) => c + 1);
 }, [card]);
@@ -4435,8 +4607,10 @@ useEffect(() => {
 
 Each effect causes another render, so one user action leads to several renders in a row. It's also hard to follow. Instead, calculate what you can during render and do all the updates in the event handler that started it:
 
-```jsx
-function handlePlaceCard(nextCard) {
+```tsx
+type Card = { id: number; gold: boolean };
+
+function handlePlaceCard(nextCard: Card) {
   setCard(nextCard);
   if (nextCard.gold) {
     if (goldCount < 3) {
@@ -4478,8 +4652,8 @@ Not allowed: regular functions, class instances, symbols that aren't registered 
 
 A Client Component can't import a Server Component, because everything it imports becomes client code. But a Server Component can pass another Server Component to it as `children` or another prop.
 
-```jsx
-// Layout.server.jsx (Server Component)
+```tsx
+// Layout.server.tsx (Server Component)
 import Sidebar from "./Sidebar"; // client component
 import Recommendations from "./Recommendations"; // server component
 
@@ -4492,10 +4666,10 @@ export default function Layout() {
 }
 ```
 
-```jsx
-// Sidebar.jsx
+```tsx
+// Sidebar.tsx
 "use client";
-export default function Sidebar({ children }) {
+export default function Sidebar({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(true);
   return open ? <aside>{children}</aside> : null;
 }
@@ -4507,17 +4681,17 @@ export default function Sidebar({ children }) {
 
 Server Functions are async functions that run on the server but can be called from Client Components. You mark them with `"use server"`, either at the top of a file or at the top of the function body.
 
-```jsx
-// actions.js
+```tsx
+// actions.ts
 "use server";
 
-export async function createTodo(formData) {
-  const title = formData.get("title");
+export async function createTodo(formData: FormData) {
+  const title = String(formData.get("title"));
   await db.todos.create({ title });
 }
 ```
 
-```jsx
+```tsx
 "use client";
 import { createTodo } from "./actions";
 
@@ -4543,10 +4717,10 @@ A Server Function is basically a public API endpoint. Anyone can call it with an
 - Don't return sensitive data you wouldn't put in an API response
 - Keep `react-server-dom-*` and your framework updated, since vulnerabilities in the RSC protocol have been found and patched (for example in December 2025)
 
-```js
+```ts
 "use server";
 
-export async function deletePost(postId) {
+export async function deletePost(postId: string) {
   const user = await getCurrentUser();
   if (!user) throw new Error("Not logged in");
   const post = await db.posts.find(postId);
@@ -4559,7 +4733,7 @@ export async function deletePost(postId) {
 
 Instead of waiting for the whole page to render, the server sends HTML in chunks. It sends the shell (layout and Suspense fallbacks) first, then streams each Suspense boundary's HTML when it's ready, along with a small inline script that swaps it into place.
 
-```js
+```tsx
 import { renderToPipeableStream } from "react-dom/server";
 
 app.get("/", (req, res) => {
@@ -4592,7 +4766,7 @@ In React 19 you get a single error with a diff showing what didn't match, which 
 
 It tells React not to warn when the text content or attributes of that one element differ between server and client. It only works one level deep.
 
-```jsx
+```tsx
 <time suppressHydrationWarning>{new Date().toLocaleTimeString()}</time>
 ```
 
@@ -4602,10 +4776,10 @@ It's an escape hatch for values that can't match, like timestamps. Don't use it 
 
 It's the client function used to hydrate server-rendered HTML.
 
-```jsx
+```tsx
 import { hydrateRoot } from "react-dom/client";
 
-hydrateRoot(document.getElementById("root"), <App />, {
+hydrateRoot(document.getElementById("root")!, <App />, {
   onRecoverableError(error) {
     console.warn("Hydration issue:", error);
   },
@@ -4618,7 +4792,7 @@ Unlike `createRoot`, it reuses the existing DOM. The `<App />` you pass must pro
 
 If you generate IDs with a counter or `Math.random()`, the server and client get different values, which causes hydration mismatches. `useId` creates IDs based on the component's position in the tree, so they're the same in both places.
 
-```jsx
+```tsx
 function PasswordField() {
   const hintId = useId();
   return (
@@ -4636,10 +4810,10 @@ If you have several React apps on one page, use the `identifierPrefix` option on
 
 `<Activity>` (stable in React 19.2) lets you hide part of the UI while keeping its state, instead of unmounting it.
 
-```jsx
+```tsx
 import { Activity } from "react";
 
-function App({ tab }) {
+function App({ tab }: { tab: "home" | "search" }) {
   return (
     <>
       <Activity mode={tab === "home" ? "visible" : "hidden"}>
@@ -4674,20 +4848,22 @@ React defines Server Components, Server Functions, the directives and the stream
 
 In framework mode (or data mode), each route can export a `loader` to fetch data before rendering and an `action` to handle form submissions.
 
-```jsx
-// routes/product.jsx
-export async function loader({ params }) {
+```tsx
+// routes/product.tsx
+import type { Route } from "./+types/product"; // generated route types
+
+export async function loader({ params }: Route.LoaderArgs) {
   const product = await getProduct(params.id);
   return { product };
 }
 
-export async function action({ request, params }) {
+export async function action({ request, params }: Route.ActionArgs) {
   const formData = await request.formData();
-  await addReview(params.id, formData.get("text"));
+  await addReview(params.id, String(formData.get("text")));
   return { ok: true };
 }
 
-export default function Product({ loaderData }) {
+export default function Product({ loaderData }: Route.ComponentProps) {
   return (
     <>
       <h1>{loaderData.product.name}</h1>
@@ -4714,7 +4890,7 @@ Modern frameworks and Server Components push you towards render-as-you-fetch.
 
 A waterfall is when requests happen one after another even though they could run in parallel.
 
-```jsx
+```tsx
 // Waterfall: Posts can't start fetching until User finished
 function Profile() {
   const user = useFetch("/api/user");
@@ -4734,7 +4910,7 @@ Ways to avoid it:
 
 Use Immer. It lets you write code that looks like mutation, and produces a new immutable object.
 
-```jsx
+```tsx
 import { useImmer } from "use-immer";
 
 function Profile() {
@@ -4743,7 +4919,7 @@ function Profile() {
     artwork: { title: "Blue Nana", city: "Hamburg" },
   });
 
-  function handleCityChange(e) {
+  function handleCityChange(e: React.ChangeEvent<HTMLInputElement>) {
     updatePerson((draft) => {
       draft.artwork.city = e.target.value;
     });
@@ -4762,7 +4938,7 @@ Redux Toolkit uses Immer internally. Another option is to flatten (normalize) yo
 - **Avoid duplication**: store the selected item's ID, not a copy of the item.
 - **Avoid deep nesting**: flat state is easier to update.
 
-```jsx
+```tsx
 // Instead of
 const [selectedItem, setSelectedItem] = useState(items[0]);
 // use
@@ -4774,7 +4950,7 @@ const selectedItem = items.find((i) => i.id === selectedId);
 
 Storing data like a database table: items by ID in an object, and arrays of IDs for order and relationships.
 
-```js
+```ts
 const state = {
   posts: {
     byId: {
@@ -4808,12 +4984,19 @@ Keeping state as close as possible to where it's used. If only one component nee
 
 When the modal opens, move focus inside it. Keep Tab inside it while open. When it closes, return focus to the element that opened it.
 
-```jsx
-function Modal({ open, onClose, children }) {
-  const dialogRef = useRef(null);
+```tsx
+type ModalProps = {
+  open: boolean;
+  onClose: () => void;
+  children: React.ReactNode;
+};
+
+function Modal({ open, onClose, children }: ModalProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
+    if (!dialog) return;
     if (open) {
       dialog.showModal(); // native focus handling and focus trapping
     } else if (dialog.open) {
@@ -4836,7 +5019,7 @@ The native `<dialog>` with `showModal()` traps focus, handles Escape and returns
 
 React events bubble up the component tree just like DOM events. You can stop them with `e.stopPropagation()`. To handle an event in the capture phase (from top to bottom, before children), add `Capture` to the event name.
 
-```jsx
+```tsx
 <div
   onClickCapture={() => console.log("1. capture on parent")}
   onClick={() => console.log("3. bubble on parent")}
@@ -4868,10 +5051,10 @@ Use controlled inputs when you need to react to each change: live validation, fo
 
 The value of `<input type="file">` can only be set by the user for security reasons. You can't set it from code. So you read the selected files in `onChange` or through a ref or `FormData`.
 
-```jsx
+```tsx
 function Upload() {
-  function handleChange(e) {
-    const file = e.target.files[0];
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
     if (file) uploadFile(file);
   }
   return <input type="file" onChange={handleChange} />;
@@ -4888,13 +5071,15 @@ Fixes: update the state synchronously in `onChange`, don't wrap input state upda
 
 A common approach is a provider with context and a portal.
 
-```jsx
-const ToastContext = createContext(null);
+```tsx
+type Toast = { id: string; message: string };
 
-function ToastProvider({ children }) {
-  const [toasts, setToasts] = useState([]);
+const ToastContext = createContext<((message: string) => void) | null>(null);
 
-  const show = useCallback((message) => {
+function ToastProvider({ children }: { children: React.ReactNode }) {
+  const [toasts, setToasts] = useState<Toast[]>([]);
+
+  const show = useCallback((message: string) => {
     const id = crypto.randomUUID();
     setToasts((t) => [...t, { id, message }]);
     setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3000);
@@ -4924,10 +5109,10 @@ Any component can call `useToast()("Saved!")`. Because the context value is a st
 
 Use a library such as `react-i18next`, `react-intl` (FormatJS) or Lingui. They give you translation lookups, plurals and formatting.
 
-```jsx
+```tsx
 import { useTranslation } from "react-i18next";
 
-function Greeting({ name }) {
+function Greeting({ name }: { name: string }) {
   const { t } = useTranslation();
   return <p>{t("greeting", { name })}</p>;
 }
@@ -4939,7 +5124,7 @@ For dates and numbers you can also use the built-in `Intl` APIs. Be careful with
 
 Check `process.env.NODE_ENV` (or `import.meta.env.DEV` in Vite). Bundlers replace it with a constant, and the dead branch is removed from the production build.
 
-```js
+```ts
 if (process.env.NODE_ENV !== "production") {
   console.warn("This prop is deprecated");
 }
@@ -4953,7 +5138,7 @@ if (import.meta.env.DEV) {
 
 Check auth state and redirect if the user isn't logged in.
 
-```jsx
+```tsx
 import { Navigate, Outlet, useLocation } from "react-router";
 
 function RequireAuth() {
@@ -4977,15 +5162,17 @@ Remember this only hides UI. Real protection has to happen on the server: every 
 
 Watch a sentinel element at the bottom of the list with `IntersectionObserver`, and load more when it becomes visible.
 
-```jsx
+```tsx
+type FeedItem = { id: number; title: string };
+
 function Feed() {
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState<FeedItem[]>([]);
   const [page, setPage] = useState(1);
-  const sentinelRef = useRef(null);
+  const sentinelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let ignore = false;
-    fetchPage(page).then((newItems) => {
+    fetchPage(page).then((newItems: FeedItem[]) => {
       if (!ignore) setItems((prev) => [...prev, ...newItems]);
     });
     return () => {
@@ -4997,7 +5184,7 @@ function Feed() {
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) setPage((p) => p + 1);
     });
-    observer.observe(sentinelRef.current);
+    observer.observe(sentinelRef.current!);
     return () => observer.disconnect();
   }, []);
 
@@ -5016,8 +5203,8 @@ In real apps, `useInfiniteQuery` from TanStack Query handles pages, loading stat
 
 ### 292: Write a hook that tracks the window size.
 
-```jsx
-function subscribe(callback) {
+```tsx
+function subscribe(callback: () => void) {
   window.addEventListener("resize", callback);
   return () => window.removeEventListener("resize", callback);
 }
@@ -5051,7 +5238,7 @@ React removes elements from the DOM immediately, so you need a way to keep them 
 - CSS transitions plus a library like `react-transition-group`
 - The browser View Transitions API (React has an experimental `<ViewTransition>` component for this)
 
-```jsx
+```tsx
 import { AnimatePresence, motion } from "motion/react";
 
 <AnimatePresence>
@@ -5074,21 +5261,21 @@ Stable keys are essential, otherwise the wrong items animate.
 
 Give the library a DOM node through a ref, create it in an effect, update it when props change, and destroy it in cleanup.
 
-```jsx
-function Chart({ data }) {
-  const containerRef = useRef(null);
-  const chartRef = useRef(null);
+```tsx
+function Chart({ data }: { data: number[] }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const chartRef = useRef<ChartLib | null>(null);
 
   useEffect(() => {
-    chartRef.current = new ChartLib(containerRef.current);
+    chartRef.current = new ChartLib(containerRef.current!);
     return () => {
-      chartRef.current.destroy();
+      chartRef.current?.destroy();
       chartRef.current = null;
     };
   }, []);
 
   useEffect(() => {
-    chartRef.current.setData(data);
+    chartRef.current?.setData(data);
   }, [data]);
 
   return <div ref={containerRef} />;
@@ -5107,7 +5294,7 @@ React escapes all values put in JSX, so `<p>{userInput}</p>` is safe. Risks come
 - Server rendering where you put JSON into a `<script>` tag without escaping `<`.
 - Spreading user-controlled objects as props, which could set unexpected attributes.
 
-```jsx
+```tsx
 import DOMPurify from "dompurify";
 
 <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(comment.html) }} />;
@@ -5121,15 +5308,15 @@ React 19 blocks `javascript:` URLs in attributes like `href` and `src`. It repla
 
 Error boundaries don't catch errors from event handlers or plain promises. Use `try/catch` and put the error in state:
 
-```jsx
+```tsx
 function SaveButton() {
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
 
   async function handleClick() {
     try {
       await save();
     } catch (err) {
-      setError(err.message);
+      setError(err instanceof Error ? err.message : "Could not save");
     }
   }
 
@@ -5244,8 +5431,8 @@ On the first render React creates the list. On later renders it walks the same l
 
 Because React identifies hooks by their position in the call order, not by a name. If a hook is skipped in one render because of an `if`, all later hooks get matched with the wrong stored data.
 
-```jsx
-function Form({ showName }) {
+```tsx
+function Form({ showName }: { showName: boolean }) {
   if (showName) {
     const [name, setName] = useState(""); // hook #1 sometimes
   }
@@ -5265,7 +5452,7 @@ Tearing is when different parts of the UI show different values for the same dat
 
 It's the third argument to `useSyncExternalStore`. React uses it during server rendering and during hydration on the client. It must return the same value on server and client, so the initial HTML matches.
 
-```jsx
+```tsx
 const isOnline = useSyncExternalStore(
   subscribe,
   () => navigator.onLine,
@@ -5279,7 +5466,7 @@ After hydration, React switches to `getSnapshot` and re-renders if the value dif
 
 The old pattern was:
 
-```jsx
+```tsx
 const [state, setState] = useState(store.getState());
 useEffect(() => store.subscribe(() => setState(store.getState())), []);
 ```
@@ -5300,8 +5487,8 @@ You shouldn't throw promises yourself. That was never a public API. Use `use(pro
 
 ### 313: Why can't you create the promise inside the component that calls `use`?
 
-```jsx
-function Profile({ id }) {
+```tsx
+function Profile({ id }: { id: number }) {
   const user = use(fetch(`/api/users/${id}`).then((r) => r.json())); // bad
 }
 ```
@@ -5310,16 +5497,16 @@ When the component suspends, React throws away that render. When the promise res
 
 The promise must be stable across renders. Create it outside the component (in a loader, a Server Component, an event handler) or store it in a cache keyed by its arguments:
 
-```js
-const cache = new Map();
-export function fetchUser(id) {
+```ts
+const cache = new Map<number, Promise<User>>();
+export function fetchUser(id: number): Promise<User> {
   if (!cache.has(id)) {
     cache.set(
       id,
       fetch(`/api/users/${id}`).then((r) => r.json()),
     );
   }
-  return cache.get(id);
+  return cache.get(id)!;
 }
 ```
 
@@ -5378,7 +5565,7 @@ If you pass a Server Function to `<form action>`, React renders the form in SSR 
 
 With `useActionState`, you can also pass a `permalink` as the third argument. If the form is submitted before hydration, the browser navigates to that URL, where the same form component is rendered so React can pass the state through.
 
-```jsx
+```tsx
 const [state, formAction] = useActionState(subscribe, null, "/newsletter");
 ```
 
@@ -5388,10 +5575,10 @@ Once JavaScript loads, the same form works without a full page reload.
 
 `cache` is a function for Server Components that memoizes a function's result for the duration of a single server request.
 
-```jsx
+```tsx
 import { cache } from "react";
 
-export const getUser = cache(async (id) => {
+export const getUser = cache(async (id: number) => {
   return db.users.find(id);
 });
 
@@ -5410,10 +5597,10 @@ The cache is reset for each request, so data doesn't leak between users. Argumen
 
 `cacheSignal` (React 19.2) returns an `AbortSignal` that is aborted when the current `cache()` lifetime ends. That happens when the render finishes, is aborted, or fails. You use it in Server Components to cancel work whose result is no longer needed.
 
-```jsx
+```tsx
 import { cache, cacheSignal } from "react";
 
-const getProduct = cache(async (id) => {
+const getProduct = cache(async (id: string) => {
   const res = await fetch(`https://api.example.com/products/${id}`, {
     signal: cacheSignal(),
   });
@@ -5427,7 +5614,7 @@ If the request is cancelled (for example the user navigated away), the fetch is 
 
 It lets you pre-render the static parts of a page ahead of time (at build time or on a CDN), and fill in the dynamic parts later.
 
-```js
+```tsx
 import { prerender } from "react-dom/static";
 import { resume } from "react-dom/server";
 
@@ -5461,7 +5648,7 @@ It's still OK for simple cases, like rendering an email template. For pages, use
 
 `renderToPipeableStream` gives you callbacks:
 
-```js
+```tsx
 let didError = false;
 
 const { pipe, abort } = renderToPipeableStream(<App />, {
@@ -5518,10 +5705,15 @@ A good test: if a value changes, should the effect re-synchronize? If yes, it's 
 
 With `useOptimistic` the rollback is automatic: the optimistic value only lives while the action is running. You just need to show the error.
 
-```jsx
-function LikeButton({ liked, onToggle }) {
+```tsx
+type LikeButtonProps = {
+  liked: boolean;
+  onToggle: (liked: boolean) => Promise<void>;
+};
+
+function LikeButton({ liked, onToggle }: LikeButtonProps) {
   const [optimisticLiked, setOptimisticLiked] = useOptimistic(liked);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<string | null>(null);
   const [, startTransition] = useTransition();
 
   function handleClick() {
@@ -5552,7 +5744,7 @@ Without `useOptimistic` (for example with TanStack Query), you'd save the previo
 
 React marks updates as transitions by setting a global flag while your callback runs synchronously. When your async function hits `await`, the callback returns, React resets the flag, and the code after `await` runs later in a microtask without the flag set. So `setState` there is treated as a normal update.
 
-```jsx
+```tsx
 startTransition(async () => {
   await save();
   setPage("done"); // not a transition
@@ -5572,10 +5764,10 @@ If you need parallel requests or cancelling old ones, `useActionState` isn't a g
 
 You need a cache so the same request returns the same promise across renders, and a way to invalidate it.
 
-```jsx
-const cache = new Map();
+```tsx
+const cache = new Map<string, Promise<unknown>>();
 
-export function getData(url) {
+export function getData<T>(url: string): Promise<T> {
   if (!cache.has(url)) {
     const promise = fetch(url).then((r) => {
       if (!r.ok) throw new Error(r.statusText);
@@ -5583,15 +5775,15 @@ export function getData(url) {
     });
     cache.set(url, promise);
   }
-  return cache.get(url);
+  return cache.get(url) as Promise<T>;
 }
 
-export function invalidate(url) {
+export function invalidate(url: string) {
   cache.delete(url);
 }
 
-function Product({ id }) {
-  const product = use(getData(`/api/products/${id}`));
+function Product({ id }: { id: string }) {
+  const product = use(getData<{ name: string }>(`/api/products/${id}`));
   return <h1>{product.name}</h1>;
 }
 ```
@@ -5602,8 +5794,8 @@ Problems you'd still need to solve: cache size limits, failed requests staying c
 
 Awaiting one after another in the same component creates a waterfall:
 
-```jsx
-async function Page({ id }) {
+```tsx
+async function Page({ id }: { id: string }) {
   const user = await getUser(id);
   const posts = await getPosts(id); // waits for getUser even though it doesn't need it
 }
@@ -5611,16 +5803,16 @@ async function Page({ id }) {
 
 Start independent requests together:
 
-```jsx
-async function Page({ id }) {
+```tsx
+async function Page({ id }: { id: string }) {
   const [user, posts] = await Promise.all([getUser(id), getPosts(id)]);
 }
 ```
 
 Or start promises early and let children await them inside their own Suspense boundaries:
 
-```jsx
-function Page({ id }) {
+```tsx
+function Page({ id }: { id: string }) {
   const postsPromise = getPosts(id); // not awaited
   return (
     <>
@@ -5639,11 +5831,11 @@ Also be careful with nested components that each fetch, because a child can't st
 
 Start the fetch on the server without awaiting, pass the promise as a prop, and read it on the client with `use`.
 
-```jsx
+```tsx
 // Server Component
 import Comments from "./Comments";
 
-export default async function Post({ id }) {
+export default async function Post({ id }: { id: string }) {
   const post = await getPost(id);
   const commentsPromise = getComments(id); // not awaited
 
@@ -5658,11 +5850,17 @@ export default async function Post({ id }) {
 }
 ```
 
-```jsx
+```tsx
 "use client";
 import { use } from "react";
 
-export default function Comments({ commentsPromise }) {
+type CommentData = { id: number; text: string };
+
+export default function Comments({
+  commentsPromise,
+}: {
+  commentsPromise: Promise<CommentData[]>;
+}) {
   const comments = use(commentsPromise);
   return comments.map((c) => <p key={c.id}>{c.text}</p>);
 }
@@ -5674,10 +5872,10 @@ The post content streams first. The comments stream in when the promise resolves
 
 Combine an error boundary that can reset with a way to clear the failed request from the cache.
 
-```jsx
+```tsx
 import { ErrorBoundary } from "react-error-boundary";
 
-function ProductSection({ id }) {
+function ProductSection({ id }: { id: string }) {
   return (
     <ErrorBoundary
       onReset={() => invalidate(`/api/products/${id}`)}
@@ -5739,7 +5937,7 @@ function Greeting({ name }) {
 - Use the `sources` option (or framework config) to compile only certain folders.
 - Put `"use no memo"` at the top of a component or file to opt it out, as a temporary escape hatch while you fix a problem.
 
-```jsx
+```tsx
 function LegacyWidget() {
   "use no memo";
   // compiler skips this component
@@ -5776,8 +5974,8 @@ You get these warnings even if you don't use the compiler. They point to code th
 
 React compares dependencies with `Object.is`. An object or array created during render is a new reference every time, so the effect runs after every render.
 
-```jsx
-function Chat({ roomId, serverUrl }) {
+```tsx
+function Chat({ roomId, serverUrl }: { roomId: string; serverUrl: string }) {
   const options = { roomId, serverUrl }; // new object every render
   useEffect(() => {
     const conn = createConnection(options);
@@ -5797,29 +5995,36 @@ Deep comparison hooks (`useDeepCompareEffect`) exist but they're slower and can 
 
 ### 344: How would you build a small global store with selectors using `useSyncExternalStore`?
 
-```jsx
+```tsx
 import { useSyncExternalStore } from "react";
 
-function createStore(initialState) {
+type Listener = () => void;
+
+function createStore<T>(initialState: T) {
   let state = initialState;
-  const listeners = new Set();
+  const listeners = new Set<Listener>();
 
   return {
     getState: () => state,
-    setState(updater) {
-      state = typeof updater === "function" ? updater(state) : updater;
+    setState(updater: T | ((prev: T) => T)) {
+      state =
+        typeof updater === "function"
+          ? (updater as (prev: T) => T)(state)
+          : updater;
       listeners.forEach((l) => l());
     },
-    subscribe(listener) {
+    subscribe(listener: Listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
   };
 }
 
-const store = createStore({ count: 0, user: null });
+type AppState = { count: number; user: User | null };
 
-function useStore(selector) {
+const store = createStore<AppState>({ count: 0, user: null });
+
+function useStore<S>(selector: (state: AppState) => S) {
   return useSyncExternalStore(
     store.subscribe,
     () => selector(store.getState()),
@@ -5856,7 +6061,7 @@ Workarounds:
 
 Move the state down, or lift the expensive content up and pass it as `children`.
 
-```jsx
+```tsx
 // Before: typing re-renders ExpensiveTree
 function App() {
   const [color, setColor] = useState("red");
@@ -5877,7 +6082,7 @@ function App() {
   );
 }
 
-function ColorPicker({ children }) {
+function ColorPicker({ children }: { children: React.ReactNode }) {
   const [color, setColor] = useState("red");
   return (
     <div style={{ color }}>
@@ -5901,15 +6106,15 @@ This makes it easier to connect React work with other browser activity like netw
 
 ### 348: What information does the Profiler's `onRender` callback give you?
 
-```js
-function onRender(
+```ts
+const onRender: React.ProfilerOnRenderCallback = (
   id,
   phase,
   actualDuration,
   baseDuration,
   startTime,
   commitTime,
-) {}
+) => {};
 ```
 
 - `id`: the `id` prop of the Profiler
@@ -5948,8 +6153,8 @@ Measure with the Profiler before and after each change.
 
 Every function created during render captures the variables of that render. If that function is stored somewhere long-lived, everything it references stays in memory.
 
-```jsx
-function Report({ hugeData }) {
+```tsx
+function Report({ hugeData }: { hugeData: Row[] }) {
   useEffect(() => {
     globalEmitter.on("export", () => exportData(hugeData)); // never removed
   }, [hugeData]);
@@ -5983,13 +6188,18 @@ Good uses: scrolling to a newly added item, updating the DOM before `window.prin
 
 Render it, measure it in `useLayoutEffect`, then set the position before the browser paints.
 
-```jsx
-function Tooltip({ targetRect, children }) {
-  const ref = useRef(null);
+```tsx
+type TooltipProps = {
+  targetRect: DOMRect;
+  children: React.ReactNode;
+};
+
+function Tooltip({ targetRect, children }: TooltipProps) {
+  const ref = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
 
   useLayoutEffect(() => {
-    const { height } = ref.current.getBoundingClientRect();
+    const { height } = ref.current!.getBoundingClientRect();
     setHeight(height);
   }, []);
 
@@ -6015,10 +6225,21 @@ React runs the first render, the layout effect sets state, and React re-renders 
 
 Keep it small and focused on actions that can't be expressed as props. Return stable methods, and include dependencies if they use props.
 
-```jsx
-function Carousel({ items, ref }) {
+```tsx
+export type CarouselHandle = {
+  next: () => void;
+  prev: () => void;
+  scrollToItem: (i: number) => void;
+};
+
+type CarouselProps = {
+  items: string[];
+  ref?: React.Ref<CarouselHandle>;
+};
+
+function Carousel({ items, ref }: CarouselProps) {
   const [index, setIndex] = useState(0);
-  const listRef = useRef(null);
+  const listRef = useRef<HTMLUListElement>(null);
 
   useImperativeHandle(
     ref,
@@ -6030,7 +6251,7 @@ function Carousel({ items, ref }) {
         setIndex((i) => Math.max(i - 1, 0));
       },
       scrollToItem(i) {
-        listRef.current.children[i]?.scrollIntoView({ behavior: "smooth" });
+        listRef.current?.children[i]?.scrollIntoView({ behavior: "smooth" });
         setIndex(i);
       },
     }),
@@ -6047,11 +6268,11 @@ Don't expose internal state setters that let parents control things that should 
 
 A ref callback with cleanup handles this well, because it runs when the node is attached and detached.
 
-```jsx
+```tsx
 function useElementSize() {
   const [size, setSize] = useState({ width: 0, height: 0 });
 
-  const ref = useCallback((node) => {
+  const ref = useCallback((node: HTMLElement | null) => {
     if (!node) return;
     const observer = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
@@ -6061,7 +6282,7 @@ function useElementSize() {
     return () => observer.disconnect();
   }, []);
 
-  return [ref, size];
+  return [ref, size] as const;
 }
 
 function Panel() {
@@ -6082,7 +6303,7 @@ The callback must be stable (with `useCallback` or the compiler). If it's a new 
 - Make the rest of the page unreachable: set the `inert` attribute on the main app container (React 19 supports `inert` as a boolean prop)
 - Prevent background scrolling
 
-```jsx
+```tsx
 <div id="app" inert={isModalOpen}>
   ...
 </div>
@@ -6115,7 +6336,7 @@ It doesn't change production behavior. Console logs from the second render are d
 
 Running setup → cleanup → setup should give the same visible result as running setup once. Patterns:
 
-```jsx
+```tsx
 // Subscriptions: subscribe and unsubscribe
 useEffect(() => {
   const unsub = store.subscribe(onChange);
@@ -6124,15 +6345,16 @@ useEffect(() => {
 
 // Widgets: create and destroy
 useEffect(() => {
-  const map = new MapWidget(ref.current);
+  const map = new MapWidget(ref.current!);
   return () => map.destroy();
 }, []);
 
 // Animations: reset on cleanup
 useEffect(() => {
-  ref.current.style.opacity = 1;
+  const node = ref.current!;
+  node.style.opacity = "1";
   return () => {
-    ref.current.style.opacity = 0;
+    node.style.opacity = "0";
   };
 }, []);
 ```
@@ -6145,7 +6367,7 @@ An owner stack shows which components rendered the component where a problem hap
 
 React 19.1 added `captureOwnerStack()`, available in development only, so you can include the owner stack in your own error logging.
 
-```js
+```ts
 import { captureOwnerStack } from "react";
 
 const root = createRoot(container, {
@@ -6192,8 +6414,10 @@ Writing to a ref during render is worse, because a render that gets thrown away 
 
 ### 366: What can go wrong if you mutate props or state?
 
-```jsx
-function List({ items }) {
+```tsx
+type Item = { id: number; name: string };
+
+function List({ items }: { items: Item[] }) {
   items.sort((a, b) => a.name.localeCompare(b.name)); // mutates the parent's array
   return items.map((i) => <Row key={i.id} item={i} />);
 }
@@ -6221,12 +6445,12 @@ React also has experimental "taint" APIs (`experimental_taintObjectReference`, `
 
 They're tiny packages that make the build fail when code is imported in the wrong environment.
 
-```js
-// lib/db.js
+```ts
+// lib/db.ts
 import "server-only";
 
 export async function getSecretData() {
-  return fetch(url, { headers: { Authorization: process.env.API_KEY } });
+  return fetch(url, { headers: { Authorization: process.env.API_KEY! } });
 }
 ```
 
@@ -6255,15 +6479,25 @@ No. Server Components can't create or read context, because context is part of t
 - For data needed by many Server Components in one request, use `cache()` functions, which act like request-scoped storage.
 - For context that Client Components need, create a Client Component provider and render it from a Server Component:
 
-```jsx
-// ThemeProvider.jsx
+```tsx
+// ThemeProvider.tsx
 "use client";
-export function ThemeProvider({ theme, children }) {
+export function ThemeProvider({
+  theme,
+  children,
+}: {
+  theme: string;
+  children: React.ReactNode;
+}) {
   return <ThemeContext value={theme}>{children}</ThemeContext>;
 }
 
-// layout.jsx (Server Component)
-export default async function Layout({ children }) {
+// layout.tsx (Server Component)
+export default async function Layout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const theme = await getUserTheme();
   return <ThemeProvider theme={theme}>{children}</ThemeProvider>;
 }
@@ -6275,7 +6509,7 @@ Server Components passed as `children` still render on the server; only Client C
 
 When a Server Component awaits slow data inside a Suspense boundary, React sends the rest of the tree immediately with the fallback in that spot. When the data resolves, React streams the rendered content for that boundary as another chunk of the RSC payload (and of the HTML during the initial SSR). The client puts it in place.
 
-```jsx
+```tsx
 export default function Page() {
   return (
     <>
@@ -6304,7 +6538,7 @@ The goal is one round trip: mutate and get fresh UI back, instead of a second fe
 
 Return them as state from the action, and render them with `useActionState`.
 
-```jsx
+```tsx
 "use server";
 import { z } from "zod";
 
@@ -6313,12 +6547,22 @@ const Schema = z.object({
   name: z.string().min(2),
 });
 
-export async function signup(prevState, formData) {
-  const result = Schema.safeParse(Object.fromEntries(formData));
+export type SignupState = {
+  errors: { email?: string[]; name?: string[] };
+  values?: Record<string, string>;
+  success?: boolean;
+};
+
+export async function signup(
+  prevState: SignupState,
+  formData: FormData,
+): Promise<SignupState> {
+  const values = Object.fromEntries(formData) as Record<string, string>;
+  const result = Schema.safeParse(values);
   if (!result.success) {
     return {
       errors: result.error.flatten().fieldErrors,
-      values: Object.fromEntries(formData),
+      values,
     };
   }
   await createUser(result.data);
@@ -6326,7 +6570,7 @@ export async function signup(prevState, formData) {
 }
 ```
 
-```jsx
+```tsx
 "use client";
 export function SignupForm() {
   const [state, action, pending] = useActionState(signup, { errors: {} });
@@ -6348,7 +6592,7 @@ Returning the submitted values matters because React resets uncontrolled fields 
 
 `useFormStatus` reads the status of the nearest parent `<form>` in the tree. If you call it in the same component that renders the `<form>`, there's no parent form, so it's always idle.
 
-```jsx
+```tsx
 // Doesn't work
 function Form() {
   const { pending } = useFormStatus();
@@ -6380,7 +6624,7 @@ It also only works with forms that use a function as `action`, not with `onSubmi
 
 Use `formAction` on the buttons. Each button can submit the form to a different action.
 
-```jsx
+```tsx
 function PostEditor() {
   return (
     <form action={publish}>
@@ -6398,16 +6642,18 @@ Both actions receive the same `FormData`. You can also give buttons a `name` and
 
 ### 377: How do you combine `useOptimistic` with `useActionState`?
 
-```jsx
-function TodoList({ todos }) {
+```tsx
+type Todo = { id: string; title: string; pending?: boolean };
+
+function TodoList({ todos }: { todos: Todo[] }) {
   const [optimisticTodos, addOptimisticTodo] = useOptimistic(
     todos,
-    (state, newTodo) => [...state, { ...newTodo, pending: true }],
+    (state, newTodo: Todo) => [...state, { ...newTodo, pending: true }],
   );
 
   const [state, formAction, isPending] = useActionState(
-    async (prev, formData) => {
-      const title = formData.get("title");
+    async (prev: { error: string | null }, formData: FormData) => {
+      const title = formData.get("title") as string;
       addOptimisticTodo({ id: crypto.randomUUID(), title });
       const result = await createTodo(title); // server function, revalidates todos
       return result.error ? { error: result.error } : { error: null };
@@ -6454,7 +6700,7 @@ In 19.2, React batches the reveal of server-rendered Suspense boundaries for a s
 
 `<ViewTransition>` is a React component that uses the browser's View Transitions API to animate changes in the UI, like page navigations, list reorders and Suspense reveals. React decides when to start the view transition based on transitions and Suspense, and applies the `view-transition-name` for you.
 
-```jsx
+```tsx
 import { unstable_ViewTransition as ViewTransition } from "react";
 
 <ViewTransition>
@@ -6479,8 +6725,8 @@ Next.js App Router and React Router both do this. That's why calling `startTrans
 
 Use `useTransition` when you control the state update and can wrap the `setState` call. Use `useDeferredValue` when you receive a value you don't control, like a prop or a value from a third-party hook, and want the slow part of the UI to lag behind it.
 
-```jsx
-function Results({ query }) {
+```tsx
+function Results({ query }: { query: string }) {
   // query comes from a parent
   const deferredQuery = useDeferredValue(query);
   return <SlowList query={deferredQuery} />;
@@ -6503,9 +6749,9 @@ Keep DOM reading in layout effects, event handlers or ref callbacks, never in th
 
 Render the same thing on the server and in the first client render, then update after hydration.
 
-```jsx
+```tsx
 function Greeting() {
-  const [name, setName] = useState(null);
+  const [name, setName] = useState<string | null>(null);
 
   useEffect(() => {
     setName(localStorage.getItem("name"));
@@ -6521,7 +6767,7 @@ This causes one extra render after hydration but no mismatch. For values from br
 
 Use `useSyncExternalStore` with different server and client snapshots.
 
-```jsx
+```tsx
 const emptySubscribe = () => () => {};
 
 function useIsClient() {
@@ -6532,7 +6778,12 @@ function useIsClient() {
   );
 }
 
-function ClientOnly({ children, fallback = null }) {
+type ClientOnlyProps = {
+  children: React.ReactNode;
+  fallback?: React.ReactNode;
+};
+
+function ClientOnly({ children, fallback = null }: ClientOnlyProps) {
   return useIsClient() ? children : fallback;
 }
 ```
@@ -6541,13 +6792,20 @@ During hydration React uses the server snapshot (`false`), so the HTML matches. 
 
 ### 386: How would you build a modal manager that can open modals from anywhere?
 
-```jsx
-const ModalContext = createContext(null);
+```tsx
+type RenderModal = (close: () => void) => React.ReactNode;
 
-export function ModalProvider({ children }) {
-  const [stack, setStack] = useState([]);
+type ModalApi = {
+  open: (render: RenderModal) => string;
+  close: (id: string) => void;
+};
 
-  const api = useMemo(
+const ModalContext = createContext<ModalApi | null>(null);
+
+export function ModalProvider({ children }: { children: React.ReactNode }) {
+  const [stack, setStack] = useState<{ id: string; render: RenderModal }[]>([]);
+
+  const api = useMemo<ModalApi>(
     () => ({
       open(render) {
         const id = crypto.randomUUID();
@@ -6576,7 +6834,7 @@ export function ModalProvider({ children }) {
   );
 }
 
-export const useModal = () => useContext(ModalContext);
+export const useModal = () => useContext(ModalContext)!;
 
 // usage
 const modal = useModal();
@@ -6595,10 +6853,24 @@ Points to discuss: stacking (only the top modal handles Escape), focus restorati
 
 ### 387: How would you build accessible Tabs as compound components?
 
-```jsx
-const TabsContext = createContext(null);
+```tsx
+type TabsContextValue = {
+  value: string;
+  setValue: (value: string) => void;
+  baseId: string;
+};
 
-function Tabs({ children, defaultValue }) {
+const TabsContext = createContext<TabsContextValue | null>(null);
+
+type TabProps = { value: string; children: React.ReactNode };
+
+function Tabs({
+  children,
+  defaultValue,
+}: {
+  children: React.ReactNode;
+  defaultValue: string;
+}) {
   const [value, setValue] = useState(defaultValue);
   const baseId = useId();
   return (
@@ -6606,10 +6878,12 @@ function Tabs({ children, defaultValue }) {
   );
 }
 
-function TabList({ children }) {
-  function handleKeyDown(e) {
-    const tabs = [...e.currentTarget.querySelectorAll('[role="tab"]')];
-    const i = tabs.indexOf(document.activeElement);
+function TabList({ children }: { children: React.ReactNode }) {
+  function handleKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
+    const tabs = [
+      ...e.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]'),
+    ];
+    const i = tabs.indexOf(document.activeElement as HTMLElement);
     if (e.key === "ArrowRight") tabs[(i + 1) % tabs.length].focus();
     if (e.key === "ArrowLeft")
       tabs[(i - 1 + tabs.length) % tabs.length].focus();
@@ -6621,8 +6895,8 @@ function TabList({ children }) {
   );
 }
 
-function Tab({ value, children }) {
-  const ctx = use(TabsContext);
+function Tab({ value, children }: TabProps) {
+  const ctx = use(TabsContext)!;
   const selected = ctx.value === value;
   return (
     <button
@@ -6639,8 +6913,8 @@ function Tab({ value, children }) {
   );
 }
 
-function TabPanel({ value, children }) {
-  const ctx = use(TabsContext);
+function TabPanel({ value, children }: TabProps) {
+  const ctx = use(TabsContext)!;
   if (ctx.value !== value) return null;
   return (
     <div
@@ -6775,7 +7049,7 @@ Note: if you destructure the props in the parameter list, TypeScript can lose th
 
 Render inside a `<Suspense>` boundary, pass a promise you control, and use async queries.
 
-```jsx
+```tsx
 import { Suspense } from "react";
 import { render, screen } from "@testing-library/react";
 
@@ -6819,7 +7093,7 @@ Test behavior, not implementation details like internal state or component names
 
 Render a component that throws and check that the fallback shows. Silence `console.error` for the test since React logs caught errors.
 
-```jsx
+```tsx
 function Bomb() {
   throw new Error("Boom");
 }
@@ -6852,9 +7126,9 @@ If parts truly need different React versions, mount each one in its own root on 
 
 Yes. Call `createRoot` on several DOM nodes. Each root is independent: separate trees, no shared context.
 
-```jsx
-createRoot(document.getElementById("header-widget")).render(<CartIcon />);
-createRoot(document.getElementById("product-page")).render(<AddToCart />);
+```tsx
+createRoot(document.getElementById("header-widget")!).render(<CartIcon />);
+createRoot(document.getElementById("product-page")!).render(<AddToCart />);
 ```
 
 To share state, use an external store (Zustand, Redux, or a custom `useSyncExternalStore` store) that both roots import. Updates in one root then show up in the other. Alternatively, use one root and render the other parts into those nodes with portals, which keeps a single tree and shared context.
@@ -6863,13 +7137,15 @@ To share state, use an external store (Zustand, Redux, or a custom `useSyncExter
 
 Install React, build your components, and mount them on specific elements.
 
-```jsx
+```tsx
 import { createRoot } from "react-dom/client";
 
-document.querySelectorAll("[data-react-comments]").forEach((node) => {
-  const postId = node.dataset.postId;
-  createRoot(node).render(<Comments postId={postId} />);
-});
+document
+  .querySelectorAll<HTMLElement>("[data-react-comments]")
+  .forEach((node) => {
+    const postId = node.dataset.postId;
+    createRoot(node).render(<Comments postId={postId} />);
+  });
 ```
 
 React only controls those nodes. The rest of the page keeps working as before. You can slowly move more of the page into React over time.
@@ -6878,7 +7154,7 @@ React only controls those nodes. The rest of the page keeps working as before. Y
 
 Call `root.unmount()`. React removes the tree, runs all effect cleanups, and clears the container.
 
-```jsx
+```tsx
 const root = createRoot(container);
 root.render(<Widget />);
 
@@ -6896,7 +7172,7 @@ React 19 fully supports custom elements. Before, React passed all props to custo
 - During SSR, primitive values are rendered as attributes, and objects/functions are skipped.
 - Event props are attached as listeners for custom events.
 
-```jsx
+```tsx
 <my-chart data={chartData} onpointselect={handleSelect} theme="dark" />
 ```
 
@@ -6918,10 +7194,10 @@ Since React 17, React registers `touchstart`, `touchmove` and `wheel` listeners 
 
 If you need to block scrolling (for example zooming a canvas with the wheel), add a non-passive listener yourself:
 
-```jsx
+```tsx
 useEffect(() => {
-  const node = ref.current;
-  function onWheel(e) {
+  const node = ref.current!;
+  function onWheel(e: WheelEvent) {
     e.preventDefault();
     zoom(e.deltaY);
   }
@@ -6934,14 +7210,14 @@ useEffect(() => {
 
 The input started with `value={undefined}` (uncontrolled) and later got a real value (controlled). React doesn't support switching modes during an input's lifetime.
 
-```jsx
-const [user, setUser] = useState({});
+```tsx
+const [user, setUser] = useState<{ name?: string }>({});
 <input value={user.name} onChange={...} /> // undefined at first
 ```
 
 Fix it by always passing a defined value:
 
-```jsx
+```tsx
 <input value={user.name ?? ""} onChange={...} />
 ```
 
@@ -6951,18 +7227,21 @@ The opposite warning ("controlled to uncontrolled") happens when the value becom
 
 Keep a history of states with a reducer.
 
-```jsx
-function undoable(reducer) {
-  const initial = { past: [], present: undefined, future: [] };
+```tsx
+type History<T> = { past: T[]; present: T; future: T[] };
+type HistoryAction = { type: "UNDO" } | { type: "REDO" };
 
-  return function (state = initial, action) {
+function undoable<T, A extends { type: string }>(
+  reducer: (state: T, action: A) => T,
+) {
+  return function (state: History<T>, action: A | HistoryAction): History<T> {
     const { past, present, future } = state;
     switch (action.type) {
       case "UNDO":
         if (past.length === 0) return state;
         return {
           past: past.slice(0, -1),
-          present: past.at(-1),
+          present: past.at(-1)!,
           future: [present, ...future],
         };
       case "REDO":
@@ -6973,7 +7252,7 @@ function undoable(reducer) {
           future: future.slice(1),
         };
       default: {
-        const next = reducer(present, action);
+        const next = reducer(present, action as A);
         if (next === present) return state;
         return { past: [...past, present], present: next, future: [] };
       }
@@ -6994,8 +7273,20 @@ Immutable updates make this cheap, since unchanged parts of the state are shared
 
 When a component has several states with strict rules about which transitions are allowed: multi-step forms, payment flows, media players, drag and drop. Booleans like `isLoading`, `isError`, `isSuccess` can end up in impossible combinations. A state machine makes the possible states explicit.
 
-```jsx
-function reducer(state, event) {
+```tsx
+type State =
+  | { status: "idle" }
+  | { status: "submitting" }
+  | { status: "success" }
+  | { status: "error"; error: string };
+
+type MachineEvent =
+  | { type: "SUBMIT" }
+  | { type: "SUCCESS" }
+  | { type: "FAILURE"; error: string }
+  | { type: "RETRY" };
+
+function reducer(state: State, event: MachineEvent): State {
   switch (state.status) {
     case "idle":
       if (event.type === "SUBMIT") return { status: "submitting" };
@@ -7025,11 +7316,13 @@ For complex cases, XState gives you visual tools, nested and parallel states, an
 - Store the derived value in an external store that recomputes on change
 - Use a `WeakMap` cache keyed by the input object
 
-```js
-const cache = new WeakMap();
-export function getStats(data) {
+```ts
+type Stats = { min: number; max: number; avg: number };
+
+const cache = new WeakMap<number[], Stats>();
+export function getStats(data: number[]): Stats {
   if (!cache.has(data)) cache.set(data, computeStats(data));
-  return cache.get(data);
+  return cache.get(data)!;
 }
 ```
 
@@ -7044,15 +7337,17 @@ A `WeakMap` lets the cache entry be garbage-collected when the data object is no
 - Use `useDeferredValue` for expensive previews based on form values
 - Virtualize very long repeated field lists
 
-```jsx
+```tsx
 import { useForm } from "react-hook-form";
+
+type ProfileFormValues = { email: string };
 
 function Profile() {
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm();
+  } = useForm<ProfileFormValues>();
   return (
     <form onSubmit={handleSubmit(save)}>
       <input {...register("email", { required: true })} />
@@ -7066,7 +7361,7 @@ function Profile() {
 
 React stopped an infinite loop where state is set during render, which triggers another render, which sets state again.
 
-```jsx
+```tsx
 function Counter() {
   const [count, setCount] = useState(0);
   setCount(count + 1); // runs on every render
@@ -7080,10 +7375,10 @@ Common causes: calling a setter at the top level of a component without a condit
 
 Only for the state of the component that's currently rendering, and only inside a condition that becomes false after the update. React supports this to adjust state based on changed props without an extra effect render.
 
-```jsx
-function CountLabel({ count }) {
+```tsx
+function CountLabel({ count }: { count: number }) {
   const [prevCount, setPrevCount] = useState(count);
-  const [trend, setTrend] = useState(null);
+  const [trend, setTrend] = useState<"increasing" | "decreasing" | null>(null);
 
   if (prevCount !== count) {
     setPrevCount(count);
@@ -7112,7 +7407,7 @@ It's the right tool when you really want a fresh instance (a different user's fo
 
 ### 412: Why does a component keep its state when you swap it with a ternary?
 
-```jsx
+```tsx
 {
   isPlayerA ? <Counter person="Taylor" /> : <Counter person="Sarah" />;
 }
@@ -7120,7 +7415,7 @@ It's the right tool when you really want a fresh instance (a different user's fo
 
 Both branches render `Counter` at the same position, so React sees the same component type in the same place and keeps the state. Only the `person` prop changes. To make them separate, either give them different keys or render them in different positions:
 
-```jsx
+```tsx
 {
   isPlayerA ? (
     <Counter key="Taylor" person="Taylor" />
@@ -7132,7 +7427,7 @@ Both branches render `Counter` at the same position, so React sees the same comp
 
 ### 413: Why is calling a HOC inside a component a bug?
 
-```jsx
+```tsx
 function Page() {
   const EnhancedList = withSorting(List); // new component type every render
   return <EnhancedList items={items} />;
@@ -7141,7 +7436,7 @@ function Page() {
 
 Every render creates a new function, so React sees a different component type and remounts the whole subtree, losing state and DOM. It's the same problem as defining a component inside another component. Call HOCs at module level:
 
-```jsx
+```tsx
 const EnhancedList = withSorting(List);
 function Page() {
   return <EnhancedList items={items} />;
@@ -7159,7 +7454,7 @@ function Page() {
 
 Start loading the code before the component renders, for example on hover or when the route is likely.
 
-```jsx
+```tsx
 const loadSettings = () => import("./Settings");
 const Settings = lazy(loadSettings);
 
@@ -7204,7 +7499,7 @@ Production builds strip all of that, are minified, and are much faster. Errors i
 - Pass only what the client needs (like the user's name), not the session token.
 - Rely on the framework's CSRF protections for Server Actions (for example Origin header checks), and keep the framework updated.
 
-```js
+```ts
 import "server-only";
 import { cache } from "react";
 
@@ -7225,11 +7520,11 @@ In production, the error message is replaced by a generic one so server details 
 
 Edge runtimes (Cloudflare Workers, Deno, Bun, Vercel Edge) use Web Streams instead of Node streams, so use `renderToReadableStream`:
 
-```js
+```tsx
 import { renderToReadableStream } from "react-dom/server";
 
 export default {
-  async fetch(request) {
+  async fetch(request: Request) {
     const stream = await renderToReadableStream(<App url={request.url} />, {
       bootstrapScripts: ["/client.js"],
       onError(error) {
@@ -7249,7 +7544,7 @@ The promise resolves when the shell is ready. If you need the complete HTML (for
 
 They tell the server rendering APIs which scripts to include in the HTML to start the client app (which calls `hydrateRoot`).
 
-```js
+```tsx
 renderToPipeableStream(<App />, {
   bootstrapScripts: ["/main.js"], // <script src="/main.js" async>
   bootstrapModules: ["/entry.mjs"], // <script type="module">
@@ -7269,10 +7564,10 @@ So in larger apps you still want one place that decides the final metadata for a
 
 Call React DOM's resource functions during render. In SSR they're added to the `<head>` of the HTML. In RSC, they're sent in the payload so the client preloads them.
 
-```jsx
+```tsx
 import { preload, preinit } from "react-dom";
 
-export default async function ProductPage({ id }) {
+export default async function ProductPage({ id }: { id: string }) {
   preload(`/images/products/${id}-large.webp`, {
     as: "image",
     fetchPriority: "high",
@@ -7289,7 +7584,7 @@ Because `preload` is called before `await`, the browser can start downloading th
 
 `fetchPriority` (`"high"`, `"low"`, `"auto"`) is a browser attribute on `<img>`, `<link>` and `<script>` that hints at loading priority. React 19 passes it through correctly.
 
-```jsx
+```tsx
 <img src={hero} alt="" fetchPriority="high" />          // LCP image
 <img src={thumb} alt="" loading="lazy" fetchPriority="low" />
 ```
@@ -7300,7 +7595,7 @@ Use `high` for the largest above-the-fold image to improve LCP, and lazy load im
 
 Yes, since React 18 with `createRoot`, updates are batched everywhere: in timeouts, promises, native event listeners and third-party callbacks. Updates in the same microtask are grouped into one render.
 
-```js
+```ts
 socket.on("message", (msg) => {
   setMessages((m) => [...m, msg]);
   setUnread((u) => u + 1);
@@ -7314,22 +7609,22 @@ The priority depends on the source: updates from discrete events (click, keydown
 
 Move heavy computations off the main thread so rendering stays smooth.
 
-```jsx
-// worker.js
-self.onmessage = (e) => {
+```tsx
+// worker.ts
+self.onmessage = (e: MessageEvent<number[]>) => {
   const result = expensiveCalculation(e.data);
   self.postMessage(result);
 };
 
 // component
-function Analysis({ data }) {
-  const [result, setResult] = useState(null);
+function Analysis({ data }: { data: number[] }) {
+  const [result, setResult] = useState<number[] | null>(null);
 
   useEffect(() => {
-    const worker = new Worker(new URL("./worker.js", import.meta.url), {
+    const worker = new Worker(new URL("./worker.ts", import.meta.url), {
       type: "module",
     });
-    worker.onmessage = (e) => setResult(e.data);
+    worker.onmessage = (e: MessageEvent<number[]>) => setResult(e.data);
     worker.postMessage(data);
     return () => worker.terminate();
   }, [data]);
@@ -7344,21 +7639,21 @@ Libraries like Comlink make the message passing feel like regular function calls
 
 Don't put per-frame values in state. Update the DOM directly through a ref inside `requestAnimationFrame`, or use CSS animations.
 
-```jsx
+```tsx
 function FollowCursor() {
-  const dotRef = useRef(null);
+  const dotRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let frame;
+    let frame = 0;
     let x = 0,
       y = 0;
 
-    function onMove(e) {
+    function onMove(e: PointerEvent) {
       x = e.clientX;
       y = e.clientY;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        dotRef.current.style.transform = `translate(${x}px, ${y}px)`;
+        dotRef.current!.style.transform = `translate(${x}px, ${y}px)`;
       });
     }
 
@@ -7381,14 +7676,18 @@ Two approaches:
 
 1. **Let React render, D3 calculates**: use D3 only for scales, layouts and path generators, and render SVG elements with JSX. This works well with React's model and SSR.
 
-```jsx
-function Bars({ data, width, height }) {
-  const x = scaleBand()
+```tsx
+type Datum = { label: string; value: number };
+
+type BarsProps = { data: Datum[]; width: number; height: number };
+
+function Bars({ data, width, height }: BarsProps) {
+  const x = scaleBand<string>()
     .domain(data.map((d) => d.label))
     .range([0, width])
     .padding(0.1);
   const y = scaleLinear()
-    .domain([0, max(data, (d) => d.value)])
+    .domain([0, max(data, (d) => d.value) ?? 0])
     .range([height, 0]);
   return (
     <svg width={width} height={height}>
@@ -7412,7 +7711,7 @@ function Bars({ data, width, height }) {
 
 It means a component keeps updating in a loop, usually from `useEffect` or `componentDidUpdate` setting state every time it runs.
 
-```jsx
+```tsx
 useEffect(() => {
   setItems(items.filter(Boolean)); // new array every time → effect runs again
 }, [items]);
@@ -7432,8 +7731,8 @@ Usually the fix is to derive the value during render instead of syncing it with 
 
 During one component's render, you set state in another component. This often happens when a child calls a parent's setter during render:
 
-```jsx
-function Child({ onLoaded }) {
+```tsx
+function Child({ onLoaded }: { onLoaded: (loaded: boolean) => void }) {
   onLoaded(true); // sets parent state during Child's render
   return <div />;
 }
@@ -7445,8 +7744,8 @@ Fixes: call it in an event handler or, if it's really a sync with something exte
 
 The number of hooks called changed between renders. Usually a hook is called after an early return or inside a condition:
 
-```jsx
-function Profile({ user }) {
+```tsx
+function Profile({ user }: { user: User | null }) {
   if (!user) return null;
   const [tab, setTab] = useState("posts"); // skipped when user is null
 }
@@ -7458,7 +7757,7 @@ Move all hooks above any early returns. The linter catches this with `rules-of-h
 
 You tried to render a plain object (or something like a `Date` or a `Map`) directly in JSX.
 
-```jsx
+```tsx
 <p>{user}</p>          // user is { name: "Ann" }
 <p>{new Date()}</p>    // Date object
 ```
@@ -7483,8 +7782,8 @@ Duplicate copies often happen with `npm link`, monorepos, or a library that list
 
 If you embed JSON in a `<script>` tag, a value like `"</script><script>alert(1)</script>"` can break out of the tag. Escape `<` (and ideally `>`, `&`, U+2028, U+2029):
 
-```js
-function safeJson(data) {
+```tsx
+function safeJson(data: unknown): string {
   return JSON.stringify(data)
     .replace(/</g, "\\u003c")
     .replace(/>/g, "\\u003e")
@@ -7514,7 +7813,7 @@ During mount, effects run from the bottom up: children's effects run before thei
 
 During an update, React runs all the cleanups that need to run first (for effects with changed dependencies), then all the new setups. During unmount, cleanup runs for the parent and its children (the exact order shouldn't be relied on).
 
-```jsx
+```tsx
 function Parent() {
   useEffect(() => console.log("parent effect"));
   return <Child />;
@@ -7532,7 +7831,7 @@ This is why a parent's effect can safely assume the child's DOM and ref are read
 
 Headless components (or hooks) provide behavior, state and accessibility logic but no styling or markup decisions. You bring your own UI.
 
-```jsx
+```tsx
 function useDisclosure(initial = false) {
   const [open, setOpen] = useState(initial);
   const id = useId();
@@ -7548,7 +7847,7 @@ function useDisclosure(initial = false) {
   };
 }
 
-function FAQItem({ q, a }) {
+function FAQItem({ q, a }: { q: string; a: string }) {
   const { buttonProps, panelProps } = useDisclosure();
   return (
     <div className="faq">
@@ -7576,9 +7875,9 @@ Libraries like Radix Primitives, React Aria, Headless UI, TanStack Table and Dow
 
 Load translations on the server and render text there, so translation files aren't sent to the browser for static content.
 
-```jsx
+```tsx
 // Server Component
-export default async function Page({ params }) {
+export default async function Page({ params }: { params: { locale: string } }) {
   const t = await getTranslations(params.locale);
   return <h1>{t("home.title")}</h1>;
 }
