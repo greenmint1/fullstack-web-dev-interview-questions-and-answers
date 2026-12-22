@@ -84,6 +84,7 @@ Table of contents anchors follow GitHub's heading slug rules: lowercase, drop ev
 - **Advanced (101-150):** internals, architecture, performance tuning, scalability, security, edge cases, design decisions, and scenario-based questions.
 - Add a code example wherever it helps the answer, in fenced code blocks with the correct language tag. Code must be correct, runnable, and use current APIs.
 - When the programming language for code examples has to be chosen (for example, for Redis, Docker, AWS SDKs, databases or algorithms), use JavaScript and Node.js, unless the topic itself is a specific language (for example, Python or Go).
+- Write those JavaScript snippets in TypeScript, unless the topic is plain JavaScript itself (for example, JavaScript language or vanilla DOM topics). For example, React, Node.js, Express or Redis Q&A use TypeScript.
 - Keep answers concise but complete: 2-6 sentences for conceptual answers, plus code where needed.
 - No duplicate or near-duplicate questions. Each question must cover a distinct topic.
 - Cover the technology broadly: every major feature area should appear at least once.
