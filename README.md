@@ -513,6 +513,28 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [TanStack Table](docs/front-end/libs-tanstack/tan-stack-table.md)
 - [TanStack Virtual](docs/front-end/libs-tanstack/tan-stack-virtual.md)
 
+#### UI Libs (Angular)
+
+- [Angular CDK](docs/front-end/ui-libs-angular/angular-cdk.md)
+- [Angular Material](docs/front-end/ui-libs-angular/angular-material.md)
+- [Carbon Components Angular](docs/front-end/ui-libs-angular/carbon-components-angular.md)
+- [Clarity Design System](docs/front-end/ui-libs-angular/clarity-design-system.md)
+- [daisyUI (Angular Integrations)](docs/front-end/ui-libs-angular/daisyui-angular-integrations.md)
+- [DevExtreme Angular](docs/front-end/ui-libs-angular/devextreme-angular.md)
+- [Flowbite Angular](docs/front-end/ui-libs-angular/flowbite-angular.md)
+- [Foundation for Sites](docs/front-end/ui-libs-angular/foundation-for-sites.md)
+- [Ignite UI for Angular](docs/front-end/ui-libs-angular/ignite-ui-for-angular.md)
+- [Ionic UI Components](docs/front-end/ui-libs-angular/ionic-ui-components.md)
+- [Kendo UI for Angular (Telerik)](docs/front-end/ui-libs-angular/kendo-ui-for-angular.md)
+- [Nebular](docs/front-end/ui-libs-angular/nebular.md)
+- [NG Bootstrap](docs/front-end/ui-libs-angular/ng-bootstrap.md)
+- [NG-ZORRO (Ant Design)](docs/front-end/ui-libs-angular/ng-zorro-ant-design.md)
+- [PrimeNG](docs/front-end/ui-libs-angular/primeng.md)
+- [Spartan UI](docs/front-end/ui-libs-angular/spartan-ui.md)
+- [Syncfusion Essential Studio](docs/front-end/ui-libs-angular/syncfusion-essential-studio.md)
+- [Taiga UI](docs/front-end/ui-libs-angular/taiga-ui.md)
+- [Wijmo](docs/front-end/ui-libs-angular/wijmo.md)
+
 #### UI Libs (React)
 
 - [Aceternity UI](docs/front-end/ui-libs-react/aceternity-ui.md)
