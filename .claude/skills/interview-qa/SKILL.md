@@ -15,7 +15,7 @@ If the user asks for a different count (for example "150 easy, 150 medium and 15
 - The folder structure must mirror the `README.md` categorization. Every `####` subcategory in the README has a matching kebab-case subfolder under its `###` category folder, for example `#### AWS` under `### Cloud` maps to `docs/cloud/aws/`, and `#### Libs` under `### Front End` maps to `docs/front-end/libs/`. Current subfolders:
   - `docs/back-end/`: `db/`, `languages/`, `frameworks/`, `libs/`, `other/`
   - `docs/cloud/`: `aws/`, `other/`
-  - `docs/front-end/`: `languages/`, `frameworks/`, `libs/`, `libs-angular/`, `libs-react/`, `libs-tanstack/`, `other/`
+  - `docs/front-end/`: `languages/`, `frameworks/`, `libs/`, `libs-angular/`, `libs-react/`, `libs-tanstack/`, `ui-libs-react/`, `other/`
   - `docs/ai-engineering/`: `apis/`, `agents/`, `frameworks/`, `rag/`, `tools/`, `other/`
   - `docs/system-design/`: `back-end/`, `data-and-infrastructure/`, `front-end/`
 - If a category has subcategories, put the file in the matching subfolder, never directly in the category folder. Use `other/` only if no other subcategory fits.

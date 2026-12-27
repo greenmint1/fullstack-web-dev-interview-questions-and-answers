@@ -202,9 +202,9 @@ These files exist in `docs/` but have no content yet.
 - [ ] VueUse
 - [ ] Valtio
 - [ ] Nanostores
-- [ ] Mantine
-- [ ] Headless UI
-- [ ] React Aria
+- [x] Mantine
+- [x] Headless UI
+- [x] React Aria
 - [ ] Bootstrap
 - [ ] Leaflet and Mapbox GL
 - [ ] ECharts

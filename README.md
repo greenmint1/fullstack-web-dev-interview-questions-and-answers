@@ -468,15 +468,12 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 
 #### Libs (React)
 
-- [Ant Design](docs/front-end/libs-react/ant-design.md)
 - [Apollo Client](docs/front-end/libs-react/apollo-client.md)
-- [Chakra UI](docs/front-end/libs-react/chakra-ui.md)
 - [dnd kit](docs/front-end/libs-react/dnd-kit.md)
 - [Formik](docs/front-end/libs-react/formik.md)
 - [Framer Motion](docs/front-end/libs-react/framer-motion.md)
 - [Jotai](docs/front-end/libs-react/jotai.md)
 - [Lucide React](docs/front-end/libs-react/lucide-react.md)
-- [Material UI](docs/front-end/libs-react/material-ui.md)
 - [MobX](docs/front-end/libs-react/mobx.md)
 - [nuqs](docs/front-end/libs-react/nuqs.md)
 - [React Hook Form](docs/front-end/libs-react/react-hook-form.md)
@@ -486,7 +483,6 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [react-window](docs/front-end/libs-react/react-window.md)
 - [Redux Toolkit](docs/front-end/libs-react/redux-toolkit.md)
 - [Redux-Saga](docs/front-end/libs-react/redux-saga.md)
-- [shadcn/ui and Radix](docs/front-end/libs-react/shadcn-ui-and-radix.md)
 - [SWR](docs/front-end/libs-react/swr.md)
 - [Zustand](docs/front-end/libs-react/zustand.md)
 
@@ -516,6 +512,31 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [TanStack Syntax Highlighting](docs/front-end/libs-tanstack/tan-stack-syntax-highlighting.md)
 - [TanStack Table](docs/front-end/libs-tanstack/tan-stack-table.md)
 - [TanStack Virtual](docs/front-end/libs-tanstack/tan-stack-virtual.md)
+
+#### UI Libs (React)
+
+- [Aceternity UI](docs/front-end/ui-libs-react/aceternity-ui.md)
+- [Ant Design](docs/front-end/ui-libs-react/ant-design.md)
+- [Base UI](docs/front-end/ui-libs-react/base-ui.md)
+- [Blueprint UI](docs/front-end/ui-libs-react/blueprint-ui.md)
+- [Carbon Design System](docs/front-end/ui-libs-react/carbon-design-system.md)
+- [Chakra UI](docs/front-end/ui-libs-react/chakra-ui.md)
+- [daisyUI](docs/front-end/ui-libs-react/daisyui.md)
+- [Evergreen UI](docs/front-end/ui-libs-react/evergreen-ui.md)
+- [Flowbite React](docs/front-end/ui-libs-react/flowbite-react.md)
+- [Fluent UI](docs/front-end/ui-libs-react/fluent-ui.md)
+- [Grommet](docs/front-end/ui-libs-react/grommet.md)
+- [Headless UI](docs/front-end/ui-libs-react/headless-ui.md)
+- [HeroUI (NextUI)](docs/front-end/ui-libs-react/heroui-nextui.md)
+- [Magic UI](docs/front-end/ui-libs-react/magic-ui.md)
+- [Mantine](docs/front-end/ui-libs-react/mantine.md)
+- [Material UI (MUI)](docs/front-end/ui-libs-react/material-ui.md)
+- [PrimeReact](docs/front-end/ui-libs-react/primereact.md)
+- [React Aria Components](docs/front-end/ui-libs-react/react-aria-components.md)
+- [React Bootstrap](docs/front-end/ui-libs-react/react-bootstrap.md)
+- [React Suite (RSuite)](docs/front-end/ui-libs-react/react-suite-rsuite.md)
+- [Semantic UI React](docs/front-end/ui-libs-react/semantic-ui-react.md)
+- [shadcn/ui and Radix UI](docs/front-end/ui-libs-react/shadcn-ui-and-radix.md)
 
 #### Other
 
