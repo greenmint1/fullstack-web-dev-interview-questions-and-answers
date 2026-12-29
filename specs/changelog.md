@@ -17,6 +17,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 
 - UI Libs (Angular) section: Q&A files for 19 Angular UI libraries in `docs/front-end/ui-libs-angular/`
 - UI Libs (React) section: Q&A files for 18 React UI libraries; Ant Design, Chakra UI, Material UI and shadcn/ui and Radix files moved there from `libs-react`
+- Chart Libs (JS), Chart Libs (Angular) and Chart Libs (React) sections: 27 new Q&A files in `docs/front-end/chart-libs-js/`, `chart-libs-angular/` and `chart-libs-react/`; the D3.js file moved there from `libs`
 
 ### Changed
 

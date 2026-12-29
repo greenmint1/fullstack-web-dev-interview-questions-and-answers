@@ -207,7 +207,7 @@ These files exist in `docs/` but have no content yet.
 - [x] React Aria
 - [ ] Bootstrap
 - [ ] Leaflet and Mapbox GL
-- [ ] ECharts
+- [x] ECharts
 - [ ] AG Grid
 - [ ] Tiptap and ProseMirror
 - [ ] Monaco Editor and CodeMirror

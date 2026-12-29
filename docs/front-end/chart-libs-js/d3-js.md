@@ -1,6 +1,6 @@
 # D3.js Interview Questions and Answers
 
-_Last updated: December 9, 2026_
+_Last updated: December 29, 2026_
 
 This file has 150 questions and answers about D3.js: 50 easy, 50 moderate and 50 advanced. The answers target D3 v7 (the 7.9.x line of the `d3` npm package), which is an ES module build that you import with `import * as d3 from "d3"`. Code examples use JavaScript that runs in the browser unless a question says otherwise.
 

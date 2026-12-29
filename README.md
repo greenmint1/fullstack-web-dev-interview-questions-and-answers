@@ -1,6 +1,6 @@
 # Full Stack Web Dev Interview Questions and Answers
 
-_Last updated: December 27, 2026_
+_Last updated: December 29, 2026_
 
 A collection of interview questions and answers for full stack web developers. Each file covers one technology or topic and has questions split into three levels: easy, moderate and advanced.
 
@@ -436,11 +436,47 @@ You can use it to prepare for interviews, to check what you know, or as a quick 
 - [React Micro Frontend](docs/front-end/frameworks/react-microfrontend.md)
 - [React Security](docs/front-end/frameworks/react-security.md)
 
+#### Chart Libs (Angular)
+
+- [AG Charts Angular](docs/front-end/chart-libs-angular/ag-charts-angular.md)
+- [angular-google-charts](docs/front-end/chart-libs-angular/angular-google-charts.md)
+- [highcharts-angular](docs/front-end/chart-libs-angular/highcharts-angular.md)
+- [ng-apexcharts](docs/front-end/chart-libs-angular/ng-apexcharts.md)
+- [ng2-charts (Chart.js)](docs/front-end/chart-libs-angular/ng2-charts.md)
+- [ngx-charts](docs/front-end/chart-libs-angular/ngx-charts.md)
+- [ngx-echarts](docs/front-end/chart-libs-angular/ngx-echarts.md)
+- [PrimeNG Charts (Chart.js)](docs/front-end/chart-libs-angular/primeng-charts.md)
+
+#### Chart Libs (JS)
+
+- [AG Charts](docs/front-end/chart-libs-js/ag-charts.md)
+- [amCharts](docs/front-end/chart-libs-js/amcharts.md)
+- [Apache ECharts](docs/front-end/chart-libs-js/apache-echarts.md)
+- [ApexCharts](docs/front-end/chart-libs-js/apexcharts.md)
+- [Chart.js](docs/front-end/chart-libs-js/chart-js.md)
+- [D3.js](docs/front-end/chart-libs-js/d3-js.md)
+- [Google Charts](docs/front-end/chart-libs-js/google-charts.md)
+- [Highcharts](docs/front-end/chart-libs-js/highcharts.md)
+- [Plotly.js](docs/front-end/chart-libs-js/plotly-js.md)
+- [uPlot](docs/front-end/chart-libs-js/uplot.md)
+
+#### Chart Libs (React)
+
+- [echarts-for-react](docs/front-end/chart-libs-react/echarts-for-react.md)
+- [highcharts-react-official](docs/front-end/chart-libs-react/highcharts-react-official.md)
+- [MUI X Charts](docs/front-end/chart-libs-react/mui-x-charts.md)
+- [Nivo](docs/front-end/chart-libs-react/nivo.md)
+- [react-apexcharts](docs/front-end/chart-libs-react/react-apexcharts.md)
+- [react-chartjs-2](docs/front-end/chart-libs-react/react-chartjs-2.md)
+- [react-plotly.js](docs/front-end/chart-libs-react/react-plotly-js.md)
+- [Recharts](docs/front-end/chart-libs-react/recharts.md)
+- [Victory](docs/front-end/chart-libs-react/victory.md)
+- [visx](docs/front-end/chart-libs-react/visx.md)
+
 #### Libs
 
 - [Babel](docs/front-end/libs/babel.md)
 - [Biome](docs/front-end/libs/biome.md)
-- [D3.js](docs/front-end/libs/d3-js.md)
 - [esbuild](docs/front-end/libs/esbuild.md)
 - [GSAP](docs/front-end/libs/gsap.md)
 - [Immer](docs/front-end/libs/immer.md)
